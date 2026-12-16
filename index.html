@@ -10,6 +10,12 @@
 <meta property="og:description" content="57 shipped works. Models, control, data pipelines and tools that ship live. Signed AZU.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://azu.qd.je/">
+<link rel="canonical" href="https://azu.qd.je/">
+<meta name="robots" content="index,follow">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="AZU — ML modeling and control optimization">
+<meta name="twitter:description" content="57 shipped works. Models, control, data pipelines and tools that ship live. Signed AZU.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"AZU","url":"https://azu.qd.je/","description":"ML modeling and control optimization. 57 shipped works.","areaServed":["China","Asia","Global"],"priceRange":"$5-$199"}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23060a13'/%3E%3Cpath d='M32 10 54 32 32 54 10 32Z' fill='none' stroke='%2314b8a6' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%2314b8a6'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@500;600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
@@ -64,6 +70,20 @@ footer{background:var(--night);color:var(--dim);border-top:1px solid var(--lined
 @media(max-width:980px){.hero-grid{grid-template-columns:1fr;gap:42px}.grid3,.grid4{grid-template-columns:repeat(2,1fr)}.prow{grid-template-columns:1fr auto}.prow p{grid-column:1/-1;order:3}.fgrid{grid-template-columns:1fr 1fr}.status{display:none}}
 @media(max-width:720px){nav.main{display:none;position:absolute;top:68px;left:0;right:0;flex-direction:column;background:rgba(6,10,19,.97);padding:14px 20px 20px}nav.main.open{display:flex}nav.main a{padding:12px 10px;font-size:16px}.burger{display:block}.hcta .btn{display:none}.hero .wrap{padding:56px 20px 52px}.page-hero .wrap{padding:52px 20px 46px}.wrap{padding:0 20px}section.blk{padding:58px 0}.grid3,.grid2,.grid4{grid-template-columns:1fr}.banner{padding:36px 26px}.fgrid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+/* AZU form + admin (DeepSeek build, lulu adapted to site tokens) */
+.azu-form,.azu-admin{background:linear-gradient(160deg,#0b1f35,#071426);border:1px solid var(--lined);border-radius:18px;padding:clamp(20px,3vw,32px);color:var(--star);font-size:16px;margin-bottom:28px}
+.azu-form h2,.azu-admin h2{color:#fff;margin-top:0}.azu-lede{color:var(--dim);font-size:16px;margin:0 0 18px}
+.azu-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px}.azu-field{display:flex;flex-direction:column;gap:6px;min-width:0}.azu-field--full{grid-column:1/-1}
+.azu-form label,.azu-admin label{font-size:14px;font-weight:700;color:var(--star)}
+.azu-form input,.azu-form select,.azu-form textarea,.azu-admin input{font:inherit;font-size:16px;color:var(--star);background:#06111f;border:1px solid rgba(148,163,184,.35);border-radius:10px;padding:12px 13px;width:100%;box-sizing:border-box}
+.azu-form textarea{min-height:120px;resize:vertical}.azu-form input[aria-invalid="true"],.azu-form select[aria-invalid="true"],.azu-form textarea[aria-invalid="true"]{border-color:#fb7185}
+.azu-field-error{min-height:18px;margin:0;color:#fb7185;font-size:13px}.azu-hp{position:absolute!important;left:-9999px!important;width:1px!important;height:1px!important;overflow:hidden!important;opacity:0!important}
+.azu-status{min-height:22px;margin:12px 0 0;color:var(--dim);font-size:15px}.azu-status.is-ok{color:#34d399}.azu-status.is-error{color:#fb7185}
+.azu-privacy{color:var(--dim);font-size:13.5px;margin:12px 0 0}
+.azu-admin-row{display:grid;grid-template-columns:1.1fr .55fr 1.5fr auto;gap:10px;align-items:end;background:#06111f;border:1px solid rgba(148,163,184,.3);border-radius:12px;padding:12px;margin-bottom:10px}
+.azu-admin-row .azu-head{grid-column:1/-1;color:var(--dim);font-size:13px}.azu-admin-row .azu-head code{color:var(--teal2)}
+.azu-admin h3{color:var(--teal2);margin:22px 0 12px;font-family:var(--disp)}
+@media(max-width:760px){.azu-form-grid{grid-template-columns:1fr}.azu-field--full{grid-column:auto}.azu-admin-row{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -94,7 +114,7 @@ ship.live(result)  <span class="c"># signed AZU</span></div></div>
 <section class="blk"><div class="wrap">
 <div class="head-row reveal"><div><p class="kicker">Selected work</p><h2>Live, playable, <span class="serif">checkable.</span></h2><p class="sub">Three public works you can open right now, before spending anything.</p></div><a class="btn btn-dark" href="#/cases">All case evidence →</a></div>
 <div class="grid3">
-<article class="card reveal"><p class="tag">Live demo</p><h3>Canyon Waterfall</h3><p>A 30-second browser demo with a shareable result card.</p><div class="price-row"><span class="price">Live</span><a class="btn btn-teal btn-sm" href="https://#/products" target="_blank" rel="noopener">Play the demo</a></div></article>
+<article class="card reveal"><p class="tag">Live demo</p><h3>Canyon Waterfall</h3><p>A 30-second browser demo with a shareable result card.</p><div class="price-row"><span class="price">Live</span><a class="btn btn-teal btn-sm" href="#/products">View the product</a></div></article>
 <article class="card reveal"><p class="tag">Data product</p><h3>Shoreprint Global</h3><p>Global shoreline change from satellite and tide data, sold as a Gumroad data product.</p><div class="price-row"><span class="price">$9</span><a class="btn btn-teal btn-sm" href="https://azuhanjun.gumroad.com/l/unvojv" target="_blank" rel="noopener">Buy on Gumroad</a></div></article>
 <article class="card reveal"><p class="tag">Games and solvers</p><h3>make.fun works</h3><p>Browser games, algorithms and solvers shipped in public.</p><div class="price-row"><span class="price">Live</span><a class="btn btn-line btn-sm" href="https://make.fun/" target="_blank" rel="noopener">Open make.fun</a></div></article>
 </div></div></section>
@@ -132,30 +152,31 @@ ship.live(result)  <span class="c"># signed AZU</span></div></div>
 <div class="page" data-page="products">
 <section class="page-hero"><div class="wrap"><p class="eyebrow">Digital products · Instant Gumroad delivery</p><h1>8 products. <em>57 works behind them.</em></h1><p class="lede">Bundles and tools from shipped work, founding prices $5–$19.</p></div></section>
 <section class="blk"><div class="wrap">
-<div class="filters" role="group" aria-label="Filter products"><button class="chip on" data-filter="all">All 全部 8</button><button class="chip" data-filter="ml">ML数据 ML &amp; Data 1</button><button class="chip" data-filter="web3">Web3 1</button><button class="chip" data-filter="gis">GIS科研 GIS &amp; Research 2</button><button class="chip" data-filter="games">游戏工具 Games &amp; Tools 2</button><button class="chip" data-filter="video">视频素材 Video 1</button><button class="chip" data-filter="templates">模板 Templates 1</button></div>
+<div class="filters" role="group" aria-label="Filter products"><button class="chip on" data-filter="all">All 8</button><button class="chip" data-filter="ml">ML &amp; Data 1</button><button class="chip" data-filter="web3">Web3 1</button><button class="chip" data-filter="gis">GIS &amp; Research 2</button><button class="chip" data-filter="games">Games &amp; Tools 2</button><button class="chip" data-filter="video">Video 1</button><button class="chip" data-filter="templates">Templates 1</button></div>
 <div class="grid3" id="product-grid">
-<article class="card product-card" data-cat="video"><p class="tag">01 · 视频素材 Video</p><h3>Canyon Waterfall — 30s Demo</h3><p>A 30-second playable browser demo with a shareable result card.</p><div class="price-row"><span class="price"><small>Founding</small>$9</span><a class="btn btn-teal btn-sm" href="https://azuhanjun.gumroad.com/l/leqaw" target="_blank" rel="noopener">Buy on Gumroad</a></div></article>
-<article class="card product-card" data-cat="gis"><p class="tag">02 · GIS科研 GIS &amp; Research</p><h3>Shoreprint Global</h3><p>Global shoreline change data from satellite and tide records.</p><div class="price-row"><span class="price"><small>Founding</small>$9</span><a class="btn btn-teal btn-sm" href="https://azuhanjun.gumroad.com/l/unvojv" target="_blank" rel="noopener">Buy on Gumroad</a></div></article>
-<article class="card product-card" data-cat="games"><p class="tag">03 · 游戏工具 Games &amp; Tools</p><h3>make.fun Games and Solvers</h3><p>Browser games, algorithm solvers and interactive tools.</p><div class="price-row"><span class="price"><small>Founding</small>$9</span><a class="btn btn-teal btn-sm" href="https://azuhanjun.gumroad.com/l/sehws" target="_blank" rel="noopener">Buy on Gumroad</a></div></article>
-<article class="card product-card" data-cat="ml"><p class="tag">04 · ML数据 ML &amp; Data · 16 works</p><h3>ML and Data Science Works Bundle</h3><p>Sixteen ML modeling and data science works.</p><div class="price-row"><span class="price"><small>Founding</small>$19</span><a class="btn btn-teal btn-sm" href="https://azuhanjun.gumroad.com/l/lynhoq" target="_blank" rel="noopener">Buy on Gumroad</a></div></article>
-<article class="card product-card" data-cat="web3"><p class="tag">05 · Web3 · 8 works</p><h3>Web3 and Crypto Tools Bundle</h3><p>Eight Web3 and crypto analytics tools.</p><div class="price-row"><span class="price"><small>Founding</small>$19</span><a class="btn btn-teal btn-sm" href="https://azuhanjun.gumroad.com/l/stcavk" target="_blank" rel="noopener">Buy on Gumroad</a></div></article>
-<article class="card product-card" data-cat="gis"><p class="tag">06 · GIS科研 GIS &amp; Research · 3 works</p><h3>Scientific Data and GIS Bundle</h3><p>Three scientific data and geospatial works.</p><div class="price-row"><span class="price"><small>Founding</small>$9</span><a class="btn btn-teal btn-sm" href="https://azuhanjun.gumroad.com/l/rqlky" target="_blank" rel="noopener">Buy on Gumroad</a></div></article>
-<article class="card product-card" data-cat="games"><p class="tag">07 · 游戏工具 Games &amp; Tools · 30 works</p><h3>Games, Algorithms and Dev Tools Bundle</h3><p>Thirty games, solvers and developer tools.</p><div class="price-row"><span class="price"><small>Founding</small>$9</span><a class="btn btn-teal btn-sm" href="https://azuhanjun.gumroad.com/l/udiwnc" target="_blank" rel="noopener">Buy on Gumroad</a></div></article>
-<article class="card product-card" data-cat="templates"><p class="tag">08 · 模板 Templates</p><h3>Scientific Figure Templates</h3><p>Publication-ready scientific figure templates.</p><div class="price-row"><span class="price"><small>Founding</small>$5</span><a class="btn btn-teal btn-sm" href="https://azuhanjun.gumroad.com/l/nthnzo" target="_blank" rel="noopener">Buy on Gumroad</a></div></article>
+<article class="card product-card" data-cat="ml"><p class="tag">Flagship · ML &amp; Data · 16 works</p><h3>ML and Data Science Works Bundle</h3><p>Sixteen ML modeling and data science works.</p><div class="price-row"><span class="price"><small>Founding</small>$19</span><a class="btn btn-teal btn-sm" href="https://azuhanjun.gumroad.com/l/lynhoq" target="_blank" rel="noopener">Buy on Gumroad</a></div></article>
+<article class="card product-card" data-cat="gis"><p class="tag">GIS &amp; Research</p><h3>Shoreprint Global</h3><p>Global shoreline change data from satellite and tide records.</p><div class="price-row"><span class="price"><small>Founding</small>$9</span><a class="btn btn-teal btn-sm" href="https://azuhanjun.gumroad.com/l/unvojv" target="_blank" rel="noopener">Buy on Gumroad</a></div></article>
+<article class="card product-card" data-cat="gis"><p class="tag">GIS &amp; Research · 3 works</p><h3>Scientific Data and GIS Bundle</h3><p>Three scientific data and geospatial works.</p><div class="price-row"><span class="price"><small>Founding</small>$9</span><a class="btn btn-teal btn-sm" href="https://azuhanjun.gumroad.com/l/rqlky" target="_blank" rel="noopener">Buy on Gumroad</a></div></article>
+<article class="card product-card" data-cat="web3"><p class="tag">Web3 · 8 works</p><h3>Web3 and Crypto Tools Bundle</h3><p>Eight Web3 and crypto analytics tools.</p><div class="price-row"><span class="price"><small>Founding</small>$19</span><a class="btn btn-teal btn-sm" href="https://azuhanjun.gumroad.com/l/stcavk" target="_blank" rel="noopener">Buy on Gumroad</a></div></article>
+<article class="card product-card" data-cat="games"><p class="tag">Games &amp; Tools · 30 works</p><h3>Games, Algorithms and Dev Tools Bundle</h3><p>Thirty games, solvers and developer tools.</p><div class="price-row"><span class="price"><small>Founding</small>$9</span><a class="btn btn-teal btn-sm" href="https://azuhanjun.gumroad.com/l/udiwnc" target="_blank" rel="noopener">Buy on Gumroad</a></div></article>
+<article class="card product-card" data-cat="games"><p class="tag">Games &amp; Tools</p><h3>make.fun Games and Solvers</h3><p>Browser games, algorithm solvers and interactive tools.</p><div class="price-row"><span class="price"><small>Founding</small>$9</span><a class="btn btn-teal btn-sm" href="https://azuhanjun.gumroad.com/l/sehws" target="_blank" rel="noopener">Buy on Gumroad</a></div></article>
+<article class="card product-card" data-cat="video"><p class="tag">Video</p><h3>Canyon Waterfall — 30s Demo</h3><p>A 30-second playable browser demo with a shareable result card.</p><div class="price-row"><span class="price"><small>Founding</small>$9</span><a class="btn btn-teal btn-sm" href="https://azuhanjun.gumroad.com/l/leqaw" target="_blank" rel="noopener">Buy on Gumroad</a></div></article>
+<article class="card product-card" data-cat="templates"><p class="tag">Templates</p><h3>Scientific Figure Templates</h3><p>Publication-ready scientific figure templates.</p><div class="price-row"><span class="price"><small>Founding</small>$5</span><a class="btn btn-teal btn-sm" href="https://azuhanjun.gumroad.com/l/nthnzo" target="_blank" rel="noopener">Buy on Gumroad</a></div></article>
 </div>
-<p class="note">Categories: ML数据 · Web3 · GIS科研 · 游戏工具 · 视频素材 · 模板 — add future products with one data-cat value and the filter scales. All 8 products delivered instantly by Gumroad, founding prices in USD. Signed AZU.</p>
+<p class="note">Six categories: ML &amp; Data, Web3, GIS &amp; Research, Games &amp; Tools, Video and Templates. All 8 products are delivered instantly by Gumroad at one-time founding prices in USD. Signed AZU.</p>
 <div class="banner" style="margin-top:48px"><div><h2>Need it adapted to your data?</h2><p>Founding service slots from $49, fixed scope.</p></div><a class="btn btn-teal" href="#/services">View services</a></div>
 </div></section></div>
 <div class="page" data-page="services">
-<section class="page-hero"><div class="wrap"><p class="eyebrow">Services · 3 founding slots · Fixed scope</p><h1>Engineering services, <em>priced up front.</em></h1><p class="lede">ML modeling, control optimization, and data analysis for China, Asia and global teams. Scope and price agreed before work begins.</p></div></section>
+<section class="page-hero"><div class="wrap"><p class="eyebrow">Services · 3 founding slots · Fixed scope</p><h1>Engineering services, <em>priced up front.</em></h1><p class="lede">ML modeling, control optimization, and data analysis for China, Asia and global teams. Every price below is a one-time founding price — the lowest AZU offers — not a subscription and not an hourly rate.</p></div></section>
 <section class="blk"><div class="wrap">
-<div class="ptable">
-<div class="prow"><h3>ML Modeling and Forecasting</h3><p>Regression, classification and time-series models with train/test validation and a written readout.</p><span class="price"><small>Founding</small>$49</span><a class="btn btn-dark btn-sm" href="https://www.fiverr.com/s/YReb4vB" target="_blank" rel="noopener">Book on Fiverr</a></div>
-<div class="prow"><h3>Control Optimization and MPC</h3><p>Model predictive control and constrained optimization for energy, building and process systems.</p><span class="price"><small>Founding</small>$79</span><a class="btn btn-dark btn-sm" href="https://www.fiverr.com/s/YReb4vB" target="_blank" rel="noopener">Book on Fiverr</a></div>
-<div class="prow"><h3>Data Analysis and Visualization</h3><p>Exploratory analysis, statistics and reproducible Python or R reporting pipelines.</p><span class="price"><small>Founding</small>$99</span><a class="btn btn-dark btn-sm" href="https://www.fiverr.com/s/YReb4vB" target="_blank" rel="noopener">Book on Fiverr</a></div>
+<div class="ptable" id="service-list">
+<div class="prow"><h3>ML Modeling and Forecasting</h3><p>Regression, classification and time-series models with train/test validation and a written readout.</p><span class="price"><small>Founding</small>$49</span><a class="btn btn-dark btn-sm" href="#/contact">Ask AZU</a></div>
+<div class="prow"><h3>Control Optimization and MPC</h3><p>Model predictive control and constrained optimization for energy, building and process systems.</p><span class="price"><small>Founding</small>$79</span><a class="btn btn-dark btn-sm" href="#/contact">Ask AZU</a></div>
+<div class="prow"><h3>Data Analysis and Visualization</h3><p>Exploratory analysis, statistics and reproducible Python or R reporting pipelines.</p><span class="price"><small>Founding</small>$99</span><a class="btn btn-dark btn-sm" href="#/contact">Ask AZU</a></div>
 <div class="prow"><h3>Geospatial Analytics and GIS</h3><p>Spatial risk, shoreline change and environmental data pipelines.</p><span class="price"><small>Founding</small>$149</span><a class="btn btn-dark btn-sm" href="https://azuhanjun.gumroad.com/l/rqlky" target="_blank" rel="noopener">Start via Gumroad</a></div>
 <div class="prow"><h3>Web3 and Crypto Analytics</h3><p>On-chain analytics tools and risk scoring on live data.</p><span class="price"><small>Founding</small>$199</span><a class="btn btn-dark btn-sm" href="https://azuhanjun.gumroad.com/l/stcavk" target="_blank" rel="noopener">Start via Gumroad</a></div>
 </div>
+<p class="note">How founding services work: deliverables, data needed, timeline and price are fixed in writing before work begins. Typical first delivery is agreed per scope (small founding scopes usually land within 1–2 weeks of receiving usable data). One revision round inside the agreed scope is included; anything beyond scope is quoted before it starts, never billed by surprise. Booking and payment stay on Fiverr, Contra or Gumroad.</p>
 <div class="grid2" style="margin-top:28px">
 <article class="card"><p class="tag">China / Asia bridge</p><h3>Selling into China and Asia</h3><p>Localization feedback, channel fit and payment-route planning for digital products and tools.</p><div class="price-row"><span class="price"><small>Founding</small>$99</span><a class="btn btn-teal btn-sm" href="#/contact">Ask AZU</a></div></article>
 <article class="card"><p class="tag">How pricing works</p><h3>Founding rates, honestly labeled</h3><p>Three founding slots. Scope fixed in writing, regional payment route confirmed first, quoted price does not move.</p><div class="price-row"><span class="price"><small>Range</small>$49–$199</span><a class="btn btn-line btn-sm" href="#/contact">Claim a slot</a></div></article>
@@ -182,23 +203,55 @@ ship.live(result)  <span class="c"># signed AZU</span></div></div>
 <article class="card"><p class="tag">Brand and music</p><h3>Deep navy, teal, soft piano</h3><p>Brand identity in deep navy and teal. Optional background music, Memory of Home: soft piano and strings, simple melody, no lyrics — press Music in the header.</p></article></div>
 <p class="note">Independent studio, English deliverables, async across Asia time zones. Signed AZU.</p></div></section></div>
 <div class="page" data-page="contact">
-<section class="page-hero"><div class="wrap"><p class="eyebrow">Contact · Async first</p><h1>Start where <em>you already are.</em></h1><p class="lede">Buy a product, book a founding slot, inspect the code, or check the live node.</p></div></section>
-<section class="blk"><div class="wrap"><div class="grid2">
+<section class="page-hero"><div class="wrap"><p class="eyebrow">Contact · Async first</p><h1>Start where <em>you already are.</em></h1><p class="lede">Send the project form, buy a product, inspect the code, or check the live node. AZU aims to reply within 24 hours.</p></div></section>
+<section class="blk"><div class="wrap"><form id="azu-lead-form" class="azu-form" novalidate>
+<h2>Send a project request</h2>
+<p class="azu-lede">Tell AZU about your project. AZU aims to reply within 24 hours. Scope, deliverables and the one-time founding price are agreed in writing before work begins.</p>
+<div class="azu-form-grid">
+<div class="azu-field"><label for="azu-name">Name</label><input id="azu-name" name="name" type="text" autocomplete="name" required maxlength="80"><p class="azu-field-error" data-error-for="name"></p></div>
+<div class="azu-field"><label for="azu-contact">Contact (email or handle)</label><input id="azu-contact" name="contact" type="text" autocomplete="email" required maxlength="120" placeholder="you@example.com"><p class="azu-field-error" data-error-for="contact"></p></div>
+<div class="azu-field"><label for="azu-project-type">Project type</label><select id="azu-project-type" name="project_type" required><option value="">Select one</option><option>ML modeling</option><option>Control optimization</option><option>Data science</option><option>China/Asia market bridge</option><option>Geospatial and GIS</option><option>Web3 analytics</option><option>Other</option></select><p class="azu-field-error" data-error-for="project_type"></p></div>
+<div class="azu-field"><label for="azu-budget">Budget (optional)</label><select id="azu-budget" name="budget"><option value="">Select if useful</option><option>Under $50</option><option>$50-$199</option><option>$200-$999</option><option>$1000+</option><option>Not sure yet</option></select><p class="azu-field-error" data-error-for="budget"></p></div>
+<div class="azu-field"><label for="azu-deadline">Deadline (optional)</label><input id="azu-deadline" name="deadline" type="text" maxlength="60" placeholder="e.g. 3 weeks, or flexible"><p class="azu-field-error" data-error-for="deadline"></p></div>
+<div class="azu-field azu-field--full"><label for="azu-message">Message</label><textarea id="azu-message" name="message" required minlength="5" maxlength="4000" placeholder="Your goal, your data situation, and what done looks like."></textarea><p class="azu-field-error" data-error-for="message"></p></div>
+<div class="azu-field azu-hp" aria-hidden="true"><label for="azu-website">Website</label><input id="azu-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+</div>
+<button class="btn btn-teal" type="submit" id="azu-lead-submit">Send request</button>
+<p id="azu-lead-status" class="azu-status" role="status" aria-live="polite"></p>
+<p class="azu-privacy">Used only to reply to your request. Payment and delivery stay on Gumroad, Fiverr or Contra — this site never collects card details. Signed AZU.</p>
+</form>
+<div class="grid2">
 <article class="card"><p class="tag">Products</p><h3>Gumroad store</h3><p>8 digital products, instant delivery, $5–$19.</p><div class="price-row"><span class="price">$5–$19</span><a class="btn btn-teal btn-sm" href="https://azuhanjun.gumroad.com/" target="_blank" rel="noopener">Open Gumroad</a></div></article>
-<article class="card"><p class="tag">Services</p><h3>Fiverr</h3><p>Founding service slots from $49, fixed scope.</p><div class="price-row"><span class="price">$49+</span><a class="btn btn-dark btn-sm" href="https://www.fiverr.com/s/YReb4vB" target="_blank" rel="noopener">Open Fiverr</a></div></article>
+<article class="card"><p class="tag">Services</p><h3>Fiverr and Contra</h3><p>Founding service slots from $49, fixed scope. Send the form above and AZU replies with the platform booking route.</p><div class="price-row"><span class="price">$49+</span><a class="btn btn-dark btn-sm" href="#/services">View services</a></div></article>
 <article class="card"><p class="tag">Code and social</p><h3>GitHub and X</h3><p>Public code on GitHub, updates on X at @hehanjun106.</p><div class="price-row"><span class="price">Open</span><span><a class="btn btn-line btn-sm" href="https://github.com/2002111hhj" target="_blank" rel="noopener">GitHub</a> <a class="btn btn-line btn-sm" href="https://x.com/hehanjun106" target="_blank" rel="noopener">X</a></span></div></article>
 <article class="card"><p class="tag">Live proof</p><h3>Tokyo node health demo</h3><p>Public health endpoint for the node serving this site.</p><div class="price-row"><span class="price">Live</span><a class="btn btn-line btn-sm" href="/api/health">Run health check</a></div></article>
 </div><p class="note">China / Asia inquiries welcome async. Signed AZU.</p></div></section></div>
+<div class="page" data-page="admin">
+<section class="page-hero"><div class="wrap"><p class="eyebrow">Admin · AZU only</p><h1>Edit prices <em>and links.</em></h1><p class="lede">Changes save to the Tokyo database and show on the public pages immediately. Token stays in this browser tab session only.</p></div></section>
+<section class="blk"><div class="wrap"><div class="azu-admin">
+<div class="azu-field"><label for="azu-admin-token">Admin token</label><input id="azu-admin-token" type="password" autocomplete="off" placeholder="Paste admin token"></div>
+<p style="margin:14px 0"><button class="btn btn-teal btn-sm" id="azu-admin-load" type="button">Load products and services</button></p>
+<p id="azu-admin-status" class="azu-status" role="status" aria-live="polite"></p>
+<h3>Products</h3><div id="azu-admin-products"></div>
+<h3>Services</h3><div id="azu-admin-services"></div>
+<h3>Export data</h3><p class="azu-lede">Downloads use the admin token above. Leads export contains contact details — store it privately.</p>
+<p style="display:flex;gap:10px;flex-wrap:wrap">
+<button class="btn btn-line btn-sm" type="button" data-export="leads:csv">Leads CSV</button>
+<button class="btn btn-line btn-sm" type="button" data-export="leads:json">Leads JSON</button>
+<button class="btn btn-line btn-sm" type="button" data-export="products:csv">Products CSV</button>
+<button class="btn btn-line btn-sm" type="button" data-export="services:csv">Services CSV</button>
+<button class="btn btn-line btn-sm" type="button" data-export="audit_log:csv">Audit CSV</button></p>
+</div></div></section></div>
 </main>
 <footer><div class="wrap"><div class="fgrid">
 <div class="fbrand"><a class="logo" href="#/home"><svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6 58 32 32 58 6 32Z" fill="none" stroke="#14b8a6" stroke-width="4"/><circle cx="32" cy="32" r="6" fill="#6bd8cb"/></svg><span>AZU<small>ML · CONTROL · ASIA</small></span></a><p>Independent ML modeling and control optimization studio. 57 shipped works for China, Asia and global teams.</p></div>
 <div><h4>Site</h4><a href="#/home">Home</a><a href="#/products">Products</a><a href="#/services">Services</a><a href="#/cases">Cases</a><a href="#/about">About</a><a href="#/contact">Contact</a></div>
-<div><h4>Buy and book</h4><a href="https://azuhanjun.gumroad.com/" target="_blank" rel="noopener">Gumroad store</a><a href="https://www.fiverr.com/s/YReb4vB" target="_blank" rel="noopener">Fiverr services</a><a href="https://#/products" target="_blank" rel="noopener">Canyon Waterfall product</a><a href="https://make.fun/" target="_blank" rel="noopener">make.fun</a></div>
+<div><h4>Buy and book</h4><a href="https://azuhanjun.gumroad.com/" target="_blank" rel="noopener">Gumroad store</a><a href="#/services">Services and pricing</a><a href="https://azuhanjun.gumroad.com/l/leqaw" target="_blank" rel="noopener">Canyon Waterfall product</a><a href="https://make.fun/" target="_blank" rel="noopener">make.fun</a></div>
 <div><h4>Verify</h4><a href="https://github.com/2002111hhj" target="_blank" rel="noopener">GitHub</a><a href="https://x.com/hehanjun106" target="_blank" rel="noopener">X @hehanjun106</a><a href="/api/health">Live health demo</a><a href="#/cases">Case numbers</a></div>
 </div><div class="fbot"><span>© <span id="year">2026</span> AZU · ML modeling and control optimization</span><span class="sig">AZU — Tokyo node · Signed AZU</span></div></div></footer>
 <script>
 (function(){
-var titles={home:'AZU — ML modeling and control optimization',products:'Products — AZU',services:'Services and Pricing — AZU',cases:'Cases — AZU',about:'About — AZU',contact:'Contact — AZU'};
+var titles={home:'AZU — ML modeling and control optimization',products:'Products — AZU',services:'Services and Pricing — AZU',cases:'Cases — AZU',about:'About — AZU',contact:'Contact — AZU',admin:'Admin — AZU'};
 function route(){var h=(location.hash||'#/home').replace('#/','').split('?')[0];if(!titles[h])h='home';
 document.querySelectorAll('.page').forEach(function(p){p.classList.toggle('on',p.getAttribute('data-page')===h);});
 document.querySelectorAll('nav.main a').forEach(function(a){var on=a.getAttribute('data-route')===h;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
@@ -218,7 +271,157 @@ function bar(){var t=ctx.currentTime+0.05,ch=chords[step%4];ch.forEach(function(
 document.getElementById('music').addEventListener('click',function(){
 if(timer){clearInterval(timer);timer=null;if(ctx)ctx.suspend();this.classList.remove('playing');this.setAttribute('aria-pressed','false');this.textContent='♪ Music';return;}
 if(!ctx)ctx=new (window.AudioContext||window.webkitAudioContext)();ctx.resume();bar();timer=setInterval(bar,3640);this.classList.add('playing');this.setAttribute('aria-pressed','true');this.textContent='♪ Playing';});
-window.addEventListener('hashchange',route);route();
+window.addEventListener('hashchange',route);
+/* AZU P0: lead form, privacy-light events, catalog from API with fallback,
+   hidden admin price/link editor. DeepSeek build, lulu reviewed. Signed AZU. */
+var FALLBACK_PRODUCTS=[{"slug": "ml-data-science-bundle", "name": "ML and Data Science Works Bundle", "category": "ml", "price_usd": 19, "purchase_url": "https://azuhanjun.gumroad.com/l/lynhoq", "platform": "Gumroad", "sort_order": 10, "blurb": "Sixteen ML modeling and data science works.", "tag": "Flagship \u00b7 ML & Data \u00b7 16 works"}, {"slug": "shoreprint-global", "name": "Shoreprint Global", "category": "gis", "price_usd": 9, "purchase_url": "https://azuhanjun.gumroad.com/l/unvojv", "platform": "Gumroad", "sort_order": 20, "blurb": "Global shoreline change data from satellite and tide records.", "tag": "GIS & Research"}, {"slug": "scientific-data-gis-bundle", "name": "Scientific Data and GIS Bundle", "category": "gis", "price_usd": 9, "purchase_url": "https://azuhanjun.gumroad.com/l/rqlky", "platform": "Gumroad", "sort_order": 30, "blurb": "Three scientific data and geospatial works.", "tag": "GIS & Research \u00b7 3 works"}, {"slug": "web3-crypto-tools-bundle", "name": "Web3 and Crypto Tools Bundle", "category": "web3", "price_usd": 19, "purchase_url": "https://azuhanjun.gumroad.com/l/stcavk", "platform": "Gumroad", "sort_order": 40, "blurb": "Eight Web3 and crypto analytics tools.", "tag": "Web3 \u00b7 8 works"}, {"slug": "games-algorithms-dev-tools", "name": "Games, Algorithms and Dev Tools Bundle", "category": "games", "price_usd": 9, "purchase_url": "https://azuhanjun.gumroad.com/l/udiwnc", "platform": "Gumroad", "sort_order": 50, "blurb": "Thirty games, solvers and developer tools.", "tag": "Games & Tools \u00b7 30 works"}, {"slug": "makefun-games-solvers", "name": "make.fun Games and Solvers", "category": "games", "price_usd": 9, "purchase_url": "https://azuhanjun.gumroad.com/l/sehws", "platform": "Gumroad", "sort_order": 60, "blurb": "Browser games, algorithm solvers and interactive tools.", "tag": "Games & Tools"}, {"slug": "canyon-waterfall", "name": "Canyon Waterfall \u2014 30s Demo", "category": "video", "price_usd": 9, "purchase_url": "https://azuhanjun.gumroad.com/l/leqaw", "platform": "Gumroad", "sort_order": 70, "blurb": "A 30-second cinematic waterfall video product with shareable result card.", "tag": "Video"}, {"slug": "scientific-figure-templates", "name": "Scientific Figure Templates", "category": "templates", "price_usd": 5, "purchase_url": "https://azuhanjun.gumroad.com/l/nthnzo", "platform": "Gumroad", "sort_order": 80, "blurb": "Publication-ready scientific figure templates.", "tag": "Templates"}],FALLBACK_SERVICES=[{"slug": "ml-modeling-forecasting", "title": "ML Modeling and Forecasting", "blurb": "Regression, classification and time-series models with train/test validation and a written readout.", "price_usd": 49, "platform_url": null, "platform": "Fiverr / Contra", "sort_order": 10}, {"slug": "control-optimization-mpc", "title": "Control Optimization and MPC", "blurb": "Model predictive control and constrained optimization for energy, building and process systems.", "price_usd": 79, "platform_url": null, "platform": "Fiverr / Contra", "sort_order": 20}, {"slug": "data-analysis-visualization", "title": "Data Analysis and Visualization", "blurb": "Exploratory analysis, statistics and reproducible Python or R reporting pipelines.", "price_usd": 99, "platform_url": null, "platform": "Fiverr / Contra", "sort_order": 30}, {"slug": "china-asia-bridge", "title": "China / Asia Market Bridge", "blurb": "Localization feedback, channel fit and payment-route planning for digital products and tools.", "price_usd": 99, "platform_url": null, "platform": "Fiverr / Contra", "sort_order": 40}, {"slug": "geospatial-gis", "title": "Geospatial Analytics and GIS", "blurb": "Spatial risk, shoreline change and environmental data pipelines.", "price_usd": 149, "platform_url": null, "platform": "Fiverr / Contra", "sort_order": 50}, {"slug": "web3-crypto-analytics", "title": "Web3 and Crypto Analytics", "blurb": "On-chain analytics tools and risk scoring on live data.", "price_usd": 199, "platform_url": null, "platform": "Fiverr / Contra", "sort_order": 60}];
+function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function price(v){var n=Number(v);if(!isFinite(n)||n<0)n=0;return '$'+(Number.isInteger(n)?n:n.toFixed(2));}
+function track(type,path){if(location.protocol.indexOf('http')!==0)return;try{fetch('/api/events',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({event_type:type,path:path||(location.pathname+location.hash),referrer:document.referrer||null}),keepalive:true}).catch(function(){});}catch(e){}}
+var lastPV='';function pageview(){var p=location.pathname+location.hash;if(p===lastPV)return;lastPV=p;track('pageview',p);}
+window.addEventListener('hashchange',pageview);pageview();
+document.addEventListener('click',function(e){var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;if(a&&/gumroad\.com\/l\//.test(a.getAttribute('href')||''))track('product_click',a.getAttribute('href'));});
+var musicBtn=document.getElementById('music');
+if(musicBtn)musicBtn.addEventListener('click',function(){setTimeout(function(){if(musicBtn.classList.contains('playing'))track('music_play','#/music');},50);});
+function renderProducts(list){
+ var grid=document.getElementById('product-grid');if(!grid||!list||!list.length)return;
+ var sorted=list.slice().sort(function(a,b){return(a.sort_order||100)-(b.sort_order||100);});
+ grid.innerHTML=sorted.map(function(p){
+  var buy=p.purchase_url&&p.purchase_url.indexOf('https://')===0
+   ?'<a class="btn btn-teal btn-sm" href="'+esc(p.purchase_url)+'" target="_blank" rel="noopener">Buy on '+esc(p.platform||'Gumroad')+'</a>'
+   :'<a class="btn btn-line btn-sm" href="#/contact">Ask AZU</a>';
+  return '<article class="card product-card" data-cat="'+esc(p.category)+'"><p class="tag">'+esc(p.tag||p.category)+'</p><h3>'+esc(p.name)+'</h3><p>'+esc(p.blurb||'')+'</p><div class="price-row"><span class="price"><small>Founding · one-time</small>'+price(p.price_usd)+'</span>'+buy+'</div></article>';
+ }).join('');
+ var on=document.querySelector('.chip.on');if(on)on.click();
+}
+function renderServices(list){
+ var box=document.getElementById('service-list');if(!box||!list||!list.length)return;
+ var sorted=list.slice().sort(function(a,b){return(a.sort_order||100)-(b.sort_order||100);});
+ box.innerHTML=sorted.map(function(s){
+  var book=s.platform_url&&s.platform_url.indexOf('https://')===0
+   ?'<a class="btn btn-dark btn-sm" href="'+esc(s.platform_url)+'" target="_blank" rel="noopener">Book on '+esc(s.platform||'platform')+'</a>'
+   :'<a class="btn btn-dark btn-sm" href="#/contact">Ask AZU</a>';
+  return '<div class="prow"><h3>'+esc(s.title)+'</h3><p>'+esc(s.blurb||'')+'</p><span class="price"><small>Founding · one-time</small>'+price(s.price_usd)+'</span>'+book+'</div>';
+ }).join('');
+}
+function loadCatalog(){
+ renderProducts(FALLBACK_PRODUCTS);renderServices(FALLBACK_SERVICES);
+ if(location.protocol.indexOf('http')!==0)return;
+ fetch('/api/products').then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){if(j.products&&j.products.length)renderProducts(j.products);}).catch(function(){});
+ fetch('/api/services').then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){if(j.services&&j.services.length)renderServices(j.services);}).catch(function(){});
+}
+loadCatalog();
+/* Lead form */
+(function(){
+ var form=document.getElementById('azu-lead-form');if(!form)return;
+ var status=document.getElementById('azu-lead-status'),btn=document.getElementById('azu-lead-submit');
+ function val(n){var el=form.elements.namedItem(n);return el?String(el.value||'').trim():'';}
+ function err(n,m){var s=form.querySelector('[data-error-for="'+n+'"]'),i=form.elements.namedItem(n);if(s)s.textContent=m||'';if(i){if(m)i.setAttribute('aria-invalid','true');else i.removeAttribute('aria-invalid');}}
+ function setStatus(m,cls){status.textContent=m||'';status.className='azu-status'+(cls?' '+cls:'');}
+ form.addEventListener('submit',function(e){
+  e.preventDefault();var ok=true;
+  [['name',val('name').length>=1,'Please add your name.'],
+   ['contact',val('contact').length>=5,'Add an email or handle AZU can reply to.'],
+   ['project_type',!!val('project_type'),'Select a project type.'],
+   ['message',val('message').length>=5,'Add a few words about the project.']
+  ].forEach(function(r){err(r[0],r[1]?'':r[2]);if(!r[1])ok=false;});
+  if(!ok){setStatus('Please fix the highlighted fields.','is-error');return;}
+  var data={name:val('name'),contact:val('contact'),project_type:val('project_type'),message:val('message'),website:val('website')};
+  if(val('budget'))data.budget=val('budget');if(val('deadline'))data.deadline=val('deadline');
+  btn.disabled=true;setStatus('Sending...');
+  fetch('/api/leads',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
+   .then(function(r){return r.json().catch(function(){return{};}).then(function(j){return{status:r.status,j:j};});})
+   .then(function(res){
+    btn.disabled=false;
+    if(res.status===201){form.reset();setStatus('Received. AZU aims to reply within 24 hours. Signed AZU.','is-ok');track('lead_submit','#/contact');}
+    else if(res.status===429)setStatus('Too many submissions from this connection. Please wait an hour, or use the platform links below.','is-error');
+    else if(res.status===422)setStatus('Some fields were not accepted. Check lengths and try again.','is-error');
+    else setStatus('Send failed. Please retry, or use the platform links below.','is-error');
+   })
+   .catch(function(){btn.disabled=false;setStatus('Network error. Please retry, or use the platform links below.','is-error');});
+ });
+})();
+/* Hidden admin editor: token in sessionStorage only, never in code or logs. */
+(function(){
+ var loadBtn=document.getElementById('azu-admin-load');if(!loadBtn)return;
+ var tokenInput=document.getElementById('azu-admin-token'),status=document.getElementById('azu-admin-status');
+ try{tokenInput.value=sessionStorage.getItem('azu_admin_token')||'';}catch(e){}
+ function setStatus(m,cls){status.textContent=m||'';status.className='azu-status'+(cls?' '+cls:'');}
+ function row(kind,it){
+  var title=kind==='products'?it.name:it.title,url=kind==='products'?it.purchase_url:it.platform_url;
+  return '<div class="azu-admin-row" data-kind="'+kind+'" data-slug="'+esc(it.slug)+'">'
+   +'<div class="azu-head"><code>'+esc(it.slug)+'</code> · '+esc(kind==='products'?it.category:(it.platform||''))+'</div>'
+   +'<div class="azu-field"><label>Title<input data-f="title" type="text" value="'+esc(title)+'"></label></div>'
+   +'<div class="azu-field"><label>Price USD<input data-f="price" type="number" min="0" step="0.01" value="'+esc(it.price_usd)+'"></label></div>'
+   +'<div class="azu-field"><label>Link (https)<input data-f="url" type="url" value="'+esc(url||'')+'" placeholder="https://..."></label></div>'
+   +(kind==='products'?'<div class="azu-field"><label>Category (ml/web3/gis/games/video/templates)<input data-f="category" type="text" value="'+esc(it.category||'')+'"></label></div>':'')
+   +'<div class="azu-field"><label>Status (active/hidden)<input data-f="status" type="text" value="'+esc(it.status||'active')+'"></label></div>'
+   +'<div class="azu-field"><label>Sort order<input data-f="sort" type="number" min="0" step="1" value="'+esc(it.sort_order)+'"></label></div>'
+   +'<button class="btn btn-teal btn-sm" type="button" data-save>Save</button>'
+   +'<p class="azu-status" data-row-status role="status"></p></div>';
+ }
+ function load(){
+  var token=tokenInput.value.trim();
+  if(!token){setStatus('Paste the admin token first.','is-error');return;}
+  try{sessionStorage.setItem('azu_admin_token',token);}catch(e){}
+  setStatus('Loading...');
+  Promise.all([
+   fetch('/api/products').then(function(r){return r.json();}),
+   fetch('/api/services').then(function(r){return r.json();})
+  ]).then(function(res){
+   document.getElementById('azu-admin-products').innerHTML=(res[0].products||[]).map(function(p){return row('products',p);}).join('');
+   document.getElementById('azu-admin-services').innerHTML=(res[1].services||[]).map(function(s){return row('services',s);}).join('');
+   setStatus('Loaded. Edit price or link, then Save each row.','is-ok');
+  }).catch(function(){setStatus('Load failed. Check the connection and retry.','is-error');});
+ }
+ loadBtn.addEventListener('click',load);
+ document.addEventListener('click',function(e){
+  var btn=e.target&&e.target.closest?e.target.closest('[data-save]'):null;if(!btn)return;
+  var rowEl=btn.closest('.azu-admin-row'),kind=rowEl.getAttribute('data-kind'),slug=rowEl.getAttribute('data-slug');
+  var rs=rowEl.querySelector('[data-row-status]');
+  var title=rowEl.querySelector('[data-f="title"]').value.trim();
+  var priceV=Number(rowEl.querySelector('[data-f="price"]').value);
+  var url=rowEl.querySelector('[data-f="url"]').value.trim();
+  function rset(m,cls){rs.textContent=m;rs.className='azu-status'+(cls?' '+cls:'');}
+  if(!title){rset('Title cannot be empty.','is-error');return;}
+  if(!isFinite(priceV)||priceV<0){rset('Price must be 0 or more.','is-error');return;}
+  if(url&&url.indexOf('https://')!==0){rset('Link must start with https://','is-error');return;}
+  var statusV=rowEl.querySelector('[data-f="status"]').value.trim();
+  var sortV=Number(rowEl.querySelector('[data-f="sort"]').value);
+  if(statusV!=='active'&&statusV!=='hidden'){rset('Status must be active or hidden.','is-error');return;}
+  if(!isFinite(sortV)||sortV<0){rset('Sort order must be 0 or more.','is-error');return;}
+  var body=kind==='products'
+   ?{name:title,price_usd:priceV,purchase_url:url,category:rowEl.querySelector('[data-f="category"]').value.trim(),status:statusV,sort_order:sortV}
+   :{title:title,price_usd:priceV,platform_url:url,status:statusV,sort_order:sortV};
+  btn.disabled=true;rset('Saving...');
+  fetch('/api/admin/'+kind+'/'+encodeURIComponent(slug),{method:'PATCH',
+   headers:{'Content-Type':'application/json','X-Admin-Token':tokenInput.value.trim()},
+   body:JSON.stringify(body)})
+   .then(function(r){return r.json().catch(function(){return{};}).then(function(j){return{status:r.status,j:j};});})
+   .then(function(res){
+    btn.disabled=false;
+    if(res.status===200){rset('Saved. Public pages now use the new value.','is-ok');loadCatalog();}
+    else if(res.status===401){try{sessionStorage.removeItem('azu_admin_token');}catch(e){}rset('Token rejected (401). Re-enter the admin token.','is-error');}
+    else rset('Save failed ('+res.status+'): '+((res.j&&res.j.error)||'check price and https link.'),'is-error');
+   })
+   .catch(function(){btn.disabled=false;rset('Network error. Nothing was saved; retry.','is-error');});
+ });
+ document.addEventListener('click',function(e){
+  var btn=e.target&&e.target.closest?e.target.closest('[data-export]'):null;if(!btn)return;
+  var parts=btn.getAttribute('data-export').split(':'),token=tokenInput.value.trim();
+  if(!token){setStatus('Paste the admin token first.','is-error');return;}
+  btn.disabled=true;setStatus('Preparing export...');
+  fetch('/api/admin/export/'+parts[0]+'?format='+parts[1],{headers:{'X-Admin-Token':token}})
+   .then(function(r){if(!r.ok)throw new Error('export '+r.status);return r.blob();})
+   .then(function(blob){var a=document.createElement('a');a.href=URL.createObjectURL(blob);
+    a.download='azu-'+parts[0]+'.'+parts[1];document.body.appendChild(a);a.click();a.remove();
+    setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
+    btn.disabled=false;setStatus('Export downloaded. Store leads privately.','is-ok');})
+   .catch(function(err){btn.disabled=false;setStatus('Export failed: '+err.message,'is-error');});
+ });
+})();
+
+route();
 })();
 </script>
 </body>
