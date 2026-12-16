@@ -1,0 +1,54 @@
+<!-- AZU light backend: paste into index.html Contact section + before </body>.
+     Payment stays on Gumroad; this only sends the lead form and visit stats. -->
+<form id="azu-lead-form">
+  <input name="name" required maxlength="80" placeholder="Your name">
+  <input name="contact" required maxlength="120" placeholder="Email or contact">
+  <select name="project_type" required>
+    <option value="ML modeling">ML modeling</option>
+    <option value="Control optimization">Control optimization</option>
+    <option value="Data science">Data science</option>
+    <option value="China/Asia market bridge">China/Asia market bridge</option>
+    <option value="Other">Other</option>
+  </select>
+  <input name="budget" maxlength="60" placeholder="Budget (optional)">
+  <input name="deadline" maxlength="60" placeholder="Deadline (optional)">
+  <textarea name="message" required minlength="5" maxlength="4000"
+            placeholder="Project type, data situation, goal"></textarea>
+  <input name="website" tabindex="-1" autocomplete="off" style="display:none">
+  <button type="submit">Send — reply within 24 hours</button>
+  <p id="azu-lead-status" role="status"></p>
+</form>
+<script>
+(function () {
+  var API = "/api";
+  function track(type, path) {
+    fetch(API + "/events", {method: "POST", headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({event_type: type, path: path || location.hash || "/",
+                            referrer: document.referrer || null}), keepalive: true})
+      .catch(function () {});
+  }
+  track("pageview");
+  window.addEventListener("hashchange", function () { track("pageview"); });
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a[href*='gumroad.com/l/']");
+    if (a) track("product_click", a.getAttribute("href"));
+  });
+  var form = document.getElementById("azu-lead-form");
+  if (form) form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var data = Object.fromEntries(new FormData(form).entries());
+    var status = document.getElementById("azu-lead-status");
+    status.textContent = "Sending...";
+    fetch(API + "/leads", {method: "POST", headers: {"Content-Type": "application/json"},
+                           body: JSON.stringify(data)})
+      .then(function (r) { return r.json().then(function (j) { return {ok: r.ok, j: j}; }); })
+      .then(function (res) {
+        status.textContent = res.ok
+          ? "Received. AZU will reply within 24 hours."
+          : "Send failed (" + (res.j.error || "error") + "). Please use the platform links instead.";
+        if (res.ok) { form.reset(); track("lead_submit", "#/contact"); }
+      })
+      .catch(function () { status.textContent = "Network error. Please retry."; });
+  });
+})();
+</script>
