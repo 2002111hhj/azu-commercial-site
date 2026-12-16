@@ -120,3 +120,61 @@ def test_p0_v2_export_dedupe_cache_version():
     # health reports db + catalog version, no-store
     r = client.get("/api/health")
     assert r.json()["db"] == "ok" and r.headers.get("cache-control") == "no-store"
+
+
+def test_create_disable_restore_and_menus():
+    h = {"X-Admin-Token": "test-token"}
+    # create product: no token 401, ok 201, duplicate 409, bad category/url 422
+    body = {"slug": "new-test-bundle", "name": "New Test Bundle", "category": "ml",
+            "price_usd": 9, "purchase_url": "https://example.com/buy",
+            "sort_order": 90, "blurb": "Test bundle."}
+    assert client.post("/api/admin/products", json=body).status_code == 401
+    r = client.post("/api/admin/products", json=body, headers=h)
+    assert r.status_code == 201 and r.json()["product"]["slug"] == "new-test-bundle"
+    assert client.post("/api/admin/products", json=body, headers=h).status_code == 409
+    assert client.post("/api/admin/products", headers=h, json={**body, "slug": "bad-cat", "category": "nope"}).status_code == 422
+    assert client.post("/api/admin/products", headers=h, json={**body, "slug": "bad-url", "purchase_url": "http://x.example"}).status_code == 422
+    assert client.get("/api/products").json()["count"] == 9
+    # disable -> public gone, admin list still sees it, restore -> back
+    r = client.patch("/api/admin/products/new-test-bundle", json={"status": "hidden"}, headers=h)
+    assert r.status_code == 200
+    assert client.get("/api/products").json()["count"] == 8
+    assert client.get("/api/products/new-test-bundle").status_code == 404
+    r = client.get("/api/admin/products", headers=h)
+    assert any(p["slug"] == "new-test-bundle" and p["status"] == "hidden" for p in r.json()["products"])
+    r = client.patch("/api/admin/products/new-test-bundle", json={"status": "active"}, headers=h)
+    assert r.status_code == 200 and client.get("/api/products").json()["count"] == 9
+    # create service + disable/restore
+    svc = {"slug": "new-test-service", "title": "New Test Service", "price_usd": 49,
+           "platform_url": "https://example.com/book", "sort_order": 90}
+    assert client.post("/api/admin/services", json=svc, headers=h).status_code == 201
+    assert client.get("/api/services").json()["count"] == 7
+    client.patch("/api/admin/services/new-test-service", json={"status": "hidden"}, headers=h)
+    assert client.get("/api/services").json()["count"] == 6
+    assert any(s["slug"] == "new-test-service" for s in client.get("/api/admin/services", headers=h).json()["services"])
+    client.patch("/api/admin/services/new-test-service", json={"status": "active"}, headers=h)
+    assert client.get("/api/services").json()["count"] == 7
+    # menus: seed 6, create hash + https, reject javascript/http/long label, patch, disable/restore
+    r = client.get("/api/menus")
+    assert r.status_code == 200 and r.json()["count"] == 6
+    assert r.json()["menus"][0]["label"] == "Home"
+    assert client.post("/api/admin/menus", json={"slug": "blog", "label": "Blog", "url": "#/cases", "sort_order": 70}).status_code == 401
+    r = client.post("/api/admin/menus", headers=h, json={"slug": "blog", "label": "Blog", "url": "#/cases", "sort_order": 70})
+    assert r.status_code == 201 and client.get("/api/menus").json()["count"] == 7
+    assert client.post("/api/admin/menus", headers=h, json={"slug": "blog", "label": "Blog2", "url": "#/about"}).status_code == 409
+    assert client.post("/api/admin/menus", headers=h, json={"slug": "evil", "label": "Evil", "url": "javascript:alert(1)"}).status_code == 422
+    assert client.post("/api/admin/menus", headers=h, json={"slug": "evil2", "label": "Evil", "url": "http://example.com"}).status_code == 422
+    assert client.post("/api/admin/menus", headers=h, json={"slug": "long", "label": "x" * 41, "url": "#/home"}).status_code == 422
+    r = client.patch("/api/admin/menus/blog", headers=h, json={"label": "Notes", "url": "https://example.com/notes"})
+    assert r.status_code == 200 and r.json()["menu"]["label"] == "Notes"
+    client.patch("/api/admin/menus/blog", headers=h, json={"status": "hidden"})
+    assert client.get("/api/menus").json()["count"] == 6
+    assert any(m["slug"] == "blog" for m in client.get("/api/admin/menus", headers=h).json()["menus"])
+    client.patch("/api/admin/menus/blog", headers=h, json={"status": "active"})
+    assert client.get("/api/menus").json()["count"] == 7
+    # audit + export menus
+    r = client.get("/api/admin/export/menus", headers=h)
+    assert r.status_code == 200 and len(r.json()["rows"]) == 7
+    r = client.get("/api/admin/export/audit_log", headers=h)
+    fields = [row["field"] for row in r.json()["rows"]]
+    assert fields.count("__create__") >= 3
