@@ -1,1905 +1,397 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>AZU — ML modeling &amp; control optimization</title>
-<meta name="description" content="AZU — ML modeling and control optimization engineer · environmental modeling researcher: MPC, risk scoring models and geospatial analytics. Smart Buildings MPC control error 0.03792 vs 0.05787 baseline (−34.5%)." />
-<meta name="color-scheme" content="dark light" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AZU — ML Modeling and Control Optimization</title>
+<meta name="description" content="AZU is an independent ML modeling and control optimization studio. Eight digital products, MPC, geospatial analytics, Web3 risk models, and China / Asia market support that ships live.">
+<meta name="theme-color" content="#060a13">
+<meta property="og:title" content="AZU — ML Modeling and Control Optimization">
+<meta property="og:description" content="ML modeling and control optimization that ships live. Signed AZU.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://azu.qd.je/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23060a13'/%3E%3Cpath d='M32 10 54 32 32 54 10 32Z' fill='none' stroke='%2314b8a6' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%2314b8a6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@500;600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
 <style>
-  *, *::before, *::after { box-sizing: border-box; }
-
-  :root {
-    --night: #060a13;
-    --night-2: #0b1120;
-    --night-panel: #0d1524;
-    --paper: #faf8f3;
-    --paper-2: #f3f0e8;
-    --ink: #14181f;
-    --ink-2: #434a55;
-    --muted: #6e7480;
-    --line: #e3ded2;
-    --line-dark: rgba(235, 240, 248, .12);
-    --star: #eef2f8;
-    --star-dim: rgba(220, 230, 245, .62);
-    --accent: #14b8a6;
-    --accent-deep: #0f766e;
-    --accent-ink: #0b5d56;
-    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
-    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, "Noto Sans", sans-serif;
-    --maxw: 1180px;
-    --ease: cubic-bezier(.22, .61, .36, 1);
-  }
-
-  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
-
-  body {
-    margin: 0;
-    background: var(--paper);
-    color: var(--ink);
-    font-family: var(--sans);
-    font-size: 17px;
-    line-height: 1.6;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-    overflow-x: hidden;
-  }
-
-  h1, h2, h3, p, figure { margin: 0; }
-  svg { display: block; }
-  a { color: inherit; }
-  ::selection { background: var(--accent); color: #04211d; }
-
-  :focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 3px;
-    border-radius: 4px;
-  }
-
-  .wrap {
-    width: 100%;
-    max-width: var(--maxw);
-    margin: 0 auto;
-    padding: 0 28px;
-  }
-
-  .skip-link {
-    position: absolute;
-    left: -9999px;
-    top: 10px;
-    z-index: 300;
-    background: #fff;
-    color: var(--ink);
-    padding: 10px 16px;
-    border-radius: 8px;
-    font-weight: 600;
-    text-decoration: none;
-  }
-  .skip-link:focus { left: 16px; }
-
-  /* scroll progress */
-  .progress {
-    position: fixed;
-    top: 0; left: 0;
-    height: 2px;
-    width: 100%;
-    transform-origin: 0 50%;
-    transform: scaleX(0);
-    background: var(--accent);
-    z-index: 120;
-    pointer-events: none;
-  }
-
-  /* ---------- header ---------- */
-  .site-header {
-    position: fixed;
-    top: 0; left: 0; right: 0;
-    z-index: 100;
-    transition: background-color .35s ease, border-color .35s ease, backdrop-filter .35s ease;
-    border-bottom: 1px solid transparent;
-  }
-  .site-header.scrolled {
-    background: rgba(6, 10, 19, .86);
-    -webkit-backdrop-filter: blur(14px);
-    backdrop-filter: blur(14px);
-    border-bottom-color: var(--line-dark);
-  }
-  .header-inner {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    height: 70px;
-    gap: 16px;
-  }
-  .brand {
-    display: inline-flex;
-    align-items: baseline;
-    gap: 10px;
-    text-decoration: none;
-    color: var(--star);
-    white-space: nowrap;
-  }
-  .brand-name {
-    font-family: var(--serif);
-    font-size: 24px;
-    font-weight: 700;
-    letter-spacing: .02em;
-  }
-  .brand-star {
-    color: var(--accent);
-    font-size: 15px;
-    display: inline-block;
-    transition: transform .6s var(--ease);
-  }
-  .brand:hover .brand-star { transform: rotate(72deg) scale(1.25); }
-  .brand-sub { font-size: 14px; color: var(--star-dim); }
-  .nav { display: flex; align-items: center; gap: 4px; }
-  .nav a {
-    font-size: 16px;
-    color: var(--star-dim);
-    text-decoration: none;
-    padding: 10px 13px;
-    border-radius: 999px;
-    transition: color .2s ease, background-color .2s ease;
-  }
-  .nav a:hover { color: #fff; background: rgba(255, 255, 255, .08); }
-  .nav a.nav-cta {
-    color: #04211d;
-    background: var(--accent);
-    font-weight: 650;
-    padding: 10px 18px;
-    margin-left: 8px;
-  }
-  .nav a.nav-cta:hover { background: #2dd4bf; color: #04211d; }
-
-  /* ---------- buttons ---------- */
-  .btn {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    min-height: 52px;
-    padding: 0 24px;
-    border-radius: 999px;
-    font-size: 17px;
-    font-weight: 650;
-    text-decoration: none;
-    border: 1px solid transparent;
-    cursor: pointer;
-    will-change: transform;
-    transition: background-color .2s ease, border-color .2s ease, color .2s ease;
-  }
-  .btn svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .25s var(--ease); }
-  .btn:hover svg { transform: translateX(3px); }
-  .btn-primary { background: var(--accent); color: #04211d; }
-  .btn-primary:hover { background: #2dd4bf; }
-  .btn-ghost-dark { background: transparent; color: var(--star); border-color: rgba(235, 240, 248, .32); }
-  .btn-ghost-dark:hover { border-color: var(--accent); color: #fff; }
-
-  /* ---------- hero / night sky ---------- */
-  .hero {
-    position: relative;
-    background:
-      radial-gradient(1100px 560px at 82% -10%, rgba(20, 184, 166, .13), rgba(20, 184, 166, 0) 62%),
-      radial-gradient(900px 520px at 8% 108%, rgba(56, 89, 150, .20), rgba(56, 89, 150, 0) 60%),
-      linear-gradient(180deg, #05080f 0%, var(--night) 46%, var(--night-2) 100%);
-    color: var(--star);
-    overflow: hidden;
-    isolation: isolate;
-  }
-  #stars {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 0;
-    pointer-events: none;
-  }
-  .hero-glow {
-    position: absolute;
-    width: 560px;
-    height: 560px;
-    border-radius: 50%;
-    left: 0; top: 0;
-    transform: translate(-50%, -50%);
-    background: radial-gradient(circle, rgba(45, 212, 191, .10), rgba(45, 212, 191, 0) 65%);
-    z-index: 0;
-    pointer-events: none;
-    opacity: 0;
-    transition: opacity .5s ease;
-  }
-  .hero:hover .hero-glow { opacity: 1; }
-  .hero-inner {
-    position: relative;
-    z-index: 1;
-    padding: 158px 0 0;
-  }
-  .hero-kicker {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    font-size: 16px;
-    color: var(--star-dim);
-    margin-bottom: 30px;
-  }
-  .hero-kicker .rule {
-    width: 46px;
-    height: 1px;
-    background: var(--accent);
-    flex: none;
-    transform-origin: 0 50%;
-    animation: ruleIn 1.1s var(--ease) .15s both;
-  }
-  @keyframes ruleIn { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-
-  .hero h1 {
-    font-family: var(--serif);
-    font-weight: 600;
-    font-size: clamp(46px, 7.2vw, 96px);
-    line-height: 1.02;
-    letter-spacing: -.015em;
-    max-width: 11.5ch;
-    text-wrap: balance;
-  }
-  .hero h1 .line { display: block; overflow: hidden; }
-  .hero h1 .line > span {
-    display: block;
-    animation: riseIn 1s var(--ease) both;
-  }
-  .hero h1 .line:nth-child(2) > span { animation-delay: .12s; }
-  .hero h1 .line:nth-child(3) > span { animation-delay: .24s; }
-  @keyframes riseIn {
-    from { transform: translateY(105%); }
-    to { transform: translateY(0); }
-  }
-  .hero h1 em {
-    font-style: italic;
-    color: #5eead4;
-  }
-  .hero-sub {
-    margin-top: 34px;
-    font-size: clamp(18px, 2vw, 21px);
-    line-height: 1.6;
-    color: rgba(226, 234, 246, .82);
-    max-width: 56ch;
-    animation: fadeUp .9s var(--ease) .45s both;
-  }
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(16px); }
-    to { opacity: 1; transform: none; }
-  }
-  .hero-cta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 14px;
-    margin-top: 38px;
-    animation: fadeUp .9s var(--ease) .58s both;
-  }
-  .hero-edu {
-    margin-top: 30px;
-    font-size: 15.5px;
-    line-height: 1.65;
-    color: var(--star-dim);
-    max-width: 58ch;
-    animation: fadeUp .9s var(--ease) .7s both;
-  }
-  .hero-edu strong { color: rgba(238, 242, 248, .92); font-weight: 600; }
-
-  /* chart panel inside the night */
-  .hero-panel-row {
-    position: relative;
-    z-index: 1;
-    margin-top: 64px;
-    animation: fadeUp 1s var(--ease) .82s both;
-  }
-  .panel {
-    background: rgba(13, 21, 36, .88);
-    border: 1px solid var(--line-dark);
-    border-radius: 20px;
-    padding: 22px 22px 16px;
-    box-shadow: 0 40px 80px -40px rgba(0, 0, 0, .8);
-  }
-  .panel-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    flex-wrap: wrap;
-    margin-bottom: 12px;
-  }
-  .panel-title {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    font-size: 16px;
-    font-weight: 600;
-    color: var(--star);
-  }
-  .live-dot {
-    position: relative;
-    width: 8px; height: 8px;
-    border-radius: 50%;
-    background: var(--accent);
-    flex: none;
-  }
-  .live-dot::after {
-    content: "";
-    position: absolute;
-    inset: -4px;
-    border-radius: 50%;
-    border: 1px solid rgba(20, 184, 166, .55);
-    animation: pulse 2.6s ease-out infinite;
-  }
-  @keyframes pulse {
-    0% { transform: scale(.55); opacity: .9; }
-    70% { transform: scale(1.7); opacity: 0; }
-    100% { transform: scale(1.7); opacity: 0; }
-  }
-  .legend { display: flex; align-items: center; gap: 16px; font-size: 14px; color: var(--star-dim); }
-  .legend-item { display: inline-flex; align-items: center; gap: 7px; }
-  .swatch-dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(45, 212, 191, .75); }
-  .swatch-line { width: 16px; height: 2px; border-radius: 2px; background: var(--accent); }
-  .chart-wrap { position: relative; width: 100%; height: 300px; }
-  #viz { display: block; width: 100%; height: 100%; touch-action: pan-y; cursor: crosshair; }
-  .chart-tip {
-    position: absolute;
-    left: 0; top: 0;
-    z-index: 3;
-    transform: translateX(-50%);
-    pointer-events: none;
-    opacity: 0;
-    transition: opacity .15s ease;
-    background: #f4f7fb;
-    color: #0b1220;
-    border-radius: 10px;
-    padding: 8px 12px;
-    box-shadow: 0 14px 30px -14px rgba(0, 0, 0, .75);
-    white-space: nowrap;
-  }
-  .tip-k { display: block; font-size: 13px; color: #667085; line-height: 1.35; }
-  .tip-v { display: block; font-size: 15px; font-weight: 650; line-height: 1.4; font-variant-numeric: tabular-nums; }
-  .panel-foot {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    flex-wrap: wrap;
-    margin-top: 10px;
-    font-size: 14px;
-    color: var(--star-dim);
-    font-variant-numeric: tabular-nums;
-  }
-  .panel-chip {
-    border: 1px solid rgba(45, 212, 191, .4);
-    color: #5eead4;
-    border-radius: 999px;
-    padding: 3px 12px;
-    font-size: 13.5px;
-    font-weight: 600;
-  }
-
-  /* discipline marquee */
-  .marquee {
-    position: relative;
-    z-index: 1;
-    margin-top: 58px;
-    border-top: 1px solid var(--line-dark);
-    padding: 20px 0 26px;
-    overflow: hidden;
-    -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-    mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-  }
-  .marquee-track {
-    display: flex;
-    width: max-content;
-    animation: marquee 36s linear infinite;
-  }
-  .marquee:hover .marquee-track { animation-play-state: paused; }
-  .marquee-track span {
-    font-family: var(--serif);
-    font-style: italic;
-    font-size: 21px;
-    color: rgba(226, 234, 246, .66);
-    padding-right: 18px;
-    white-space: nowrap;
-  }
-  .marquee-track b {
-    color: var(--accent);
-    font-weight: 400;
-    padding-right: 18px;
-    font-size: 14px;
-    align-self: center;
-  }
-  @keyframes marquee { to { transform: translateX(-50%); } }
+/* AZU Precision Control. Stitch design system, Pomelli brand DNA: deep navy, teal, warm paper.
+   Utility and component layers are inlined for the Tokyo single-file deploy, so the page needs
+   no runtime CSS framework request and stays fast for China / Asia visitors. Signed AZU. */
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--night:#060a13;--navy:#0b1324;--paper:#faf8f3;--ink:#14181f;--ink2:#434a55;--muted:#6e7480;--line:#e3ded2;--lined:rgba(220,235,245,.13);--star:#eef4f8;--dim:rgba(220,232,245,.66);--teal:#14b8a6;--teal2:#6bd8cb;--deep:#0f766e;--deep2:#00685f;--amber:#b97a2e;--serif:Georgia,'Times New Roman',serif;--sans:'Instrument Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;--disp:'Afacad Flux','Instrument Sans',sans-serif;--mono:'Spline Sans Mono',ui-monospace,SFMono-Regular,Menlo,monospace;--max:1200px;--r:16px;--ease:cubic-bezier(.22,.61,.36,1)}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);background:var(--paper);color:var(--ink);line-height:1.6;font-size:16px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--teal);color:#04211d}
+:focus-visible{outline:2px solid var(--teal);outline-offset:3px;border-radius:4px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+.skip{position:absolute;left:-999px;top:0;background:var(--teal);color:#04211d;padding:10px 16px;z-index:99;font-weight:700}
+.skip:focus{left:12px;top:12px}
+header{position:sticky;top:0;z-index:50;background:rgba(6,10,19,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--lined);color:var(--star)}
+.hbar{display:flex;align-items:center;gap:26px;height:68px}
+.logo{display:flex;align-items:center;gap:11px;font-family:var(--serif);font-size:25px;letter-spacing:.14em;font-weight:700;line-height:1}
+.logo small{display:block;font-family:var(--mono);font-size:8.5px;letter-spacing:.24em;color:var(--teal2);font-weight:500;margin-top:4px}
+nav.main{display:flex;gap:4px;margin-left:auto}
+nav.main a{padding:8px 13px;border-radius:8px;font-size:14.5px;font-weight:500;color:var(--dim);transition:.15s}
+nav.main a:hover{color:#fff;background:rgba(255,255,255,.06)}
+nav.main a.on{color:var(--teal2);background:rgba(20,184,166,.13)}
+.hcta{display:flex;align-items:center;gap:12px}
+.status{display:flex;align-items:center;gap:7px;font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--dim);border:1px solid var(--lined);padding:6px 11px;border-radius:999px;white-space:nowrap}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 0 rgba(20,184,166,.55);animation:pulse 2.4s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 7px rgba(20,184,166,0)}100%{box-shadow:0 0 0 0 rgba(20,184,166,0)}}
+.burger{display:none;margin-left:auto;background:none;border:1px solid var(--lined);color:var(--star);border-radius:8px;padding:8px 12px;font:600 14px var(--sans);cursor:pointer}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:13px 22px;border-radius:10px;font-weight:600;font-size:15px;transition:.18s var(--ease);border:1px solid transparent;cursor:pointer}
+.btn:hover{transform:translateY(-1px)}
+.btn-teal{background:linear-gradient(135deg,#17c3ae,#0f766e);color:#eafffb;box-shadow:0 8px 24px rgba(20,184,166,.28)}
+.btn-ghost{border-color:var(--lined);color:var(--star);background:rgba(255,255,255,.03)}
+.btn-ghost:hover{border-color:rgba(107,216,203,.5)}
+.btn-dark{background:var(--night);color:var(--star)}
+.btn-line{border-color:var(--line);color:var(--ink);background:#fff}
+.btn-line:hover{border-color:var(--teal)}
+.btn-sm{padding:9px 16px;font-size:14px;border-radius:8px}
+.page{display:none}
+.page.on{display:block;animation:fade .35s var(--ease)}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hero,.page-hero{background:radial-gradient(900px 520px at 82% -10%,rgba(20,184,166,.22),transparent 60%),radial-gradient(700px 500px at 8% 110%,rgba(15,118,110,.16),transparent 60%),linear-gradient(180deg,var(--night),var(--navy));color:var(--star);position:relative;overflow:hidden}
+.hero:before,.page-hero:before{content:'';position:absolute;inset:0;background:linear-gradient(rgba(140,190,220,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(140,190,220,.055) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(85% 75% at 50% 30%,#000,transparent);-webkit-mask-image:radial-gradient(85% 75% at 50% 30%,#000,transparent)}
+.hero .wrap{position:relative;padding:84px 24px 72px}
+.page-hero .wrap{position:relative;padding:70px 24px 60px}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.eyebrow{font-family:var(--mono);font-size:11.5px;letter-spacing:.26em;color:var(--teal2);text-transform:uppercase;display:flex;align-items:center;gap:10px}
+.eyebrow:before{content:'';width:26px;height:1px;background:var(--teal)}
+h1{font-family:var(--serif);font-weight:500;font-size:clamp(40px,5.4vw,68px);line-height:1.06;letter-spacing:-.01em;margin:20px 0 22px}
+h1 em{color:var(--teal2);font-style:italic}
+.lede{font-size:18px;color:var(--dim);max-width:580px}
+.cta-row{display:flex;gap:14px;flex-wrap:wrap;margin-top:32px}
+.proof{display:flex;gap:28px;flex-wrap:wrap;margin-top:42px;padding-top:26px;border-top:1px solid var(--lined)}
+.proof div b{display:block;font-family:var(--disp);font-size:28px;font-weight:700;color:#fff;font-variant-numeric:tabular-nums;line-height:1.1}
+.proof div span{font-size:12.5px;color:var(--dim)}
+.console{background:linear-gradient(160deg,rgba(23,36,60,.92),rgba(10,17,32,.94));border:1px solid rgba(140,200,220,.18);border-radius:18px;padding:22px;box-shadow:0 30px 70px rgba(0,0,0,.45)}
+.console-head{display:flex;justify-content:space-between;align-items:center;gap:14px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--dim);padding-bottom:14px;border-bottom:1px solid var(--lined)}
+.console-head .live{color:var(--teal2);display:flex;gap:7px;align-items:center;white-space:nowrap}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.kpi{background:rgba(255,255,255,.035);border:1px solid var(--lined);border-radius:12px;padding:14px 16px}
+.kpi b{font-family:var(--disp);font-size:29px;color:#fff;font-variant-numeric:tabular-nums;line-height:1.05;display:block}
+.kpi b i{color:var(--teal2);font-style:normal}
+.kpi span{font-size:12px;color:var(--dim)}
+.chart{width:100%;height:auto;display:block;margin:4px 0 14px}
+.code{font-family:var(--mono);font-size:12px;line-height:1.75;color:#a9c6d8;background:rgba(3,7,14,.55);border:1px solid var(--lined);border-radius:12px;padding:14px 16px;overflow-x:auto;white-space:pre}
+.code .k{color:var(--teal2)}.code .c{color:#5f7488}
+section.blk{padding:84px 0}
+section.alt{background:#fff;border-block:1px solid var(--line)}
+section.dark{background:linear-gradient(180deg,var(--navy),var(--night));color:var(--star)}
+.kicker{font-family:var(--mono);font-size:11.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--deep);display:flex;align-items:center;gap:10px}
+.kicker:before{content:'';width:26px;height:1px;background:var(--teal)}
+.dark .kicker{color:var(--teal2)}
+h2{font-family:var(--disp);font-size:clamp(30px,3.6vw,44px);font-weight:700;letter-spacing:-.015em;line-height:1.12;margin:14px 0}
+h2 .serif{font-family:var(--serif);font-style:italic;font-weight:500;color:var(--deep)}
+.dark h2 .serif{color:var(--teal2)}
+.sub{color:var(--ink2);max-width:700px;font-size:17px}
+.dark .sub{color:var(--dim)}
+.head-row{display:flex;justify-content:space-between;align-items:end;gap:28px;flex-wrap:wrap;margin-bottom:42px}
+.stack-strip{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;padding:26px 0;border-bottom:1px solid var(--line)}
+.stack-strip span{font-family:var(--mono);font-size:12.5px;letter-spacing:.05em;color:var(--ink2);border:1px solid var(--line);background:#fff;padding:7px 14px;border-radius:999px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:26px;transition:.2s var(--ease);display:flex;flex-direction:column}
+.card:hover{transform:translateY(-3px);border-color:rgba(20,184,166,.55);box-shadow:0 18px 40px rgba(11,19,36,.09)}
+.card.hide{display:none}
+.tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--deep);margin-bottom:12px}
+.card h3{font-family:var(--disp);font-size:21px;font-weight:700;line-height:1.25;margin-bottom:9px}
+.card p{color:var(--ink2);font-size:15px;flex:1}
+.card ul{list-style:none;margin:14px 0 4px;font-size:14px;color:var(--ink2)}
+.card ul li{padding:4px 0 4px 20px;position:relative}
+.card ul li:before{content:'✓';position:absolute;left:0;color:var(--deep);font-weight:700}
+.price-row{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.price{font-family:var(--disp);font-size:30px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.1}
+.price small{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--amber);text-transform:uppercase;font-weight:600}
+.dark .card{background:rgba(255,255,255,.035);border-color:var(--lined)}
+.dark .card p,.dark .card ul{color:var(--dim)}
+.dark .price-row{border-color:var(--lined)}
+.metric{font-family:var(--disp);font-size:46px;font-weight:700;color:var(--deep);font-variant-numeric:tabular-nums;line-height:1;margin-bottom:12px}
+.dark .metric{color:var(--teal2)}
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:30px}
+.chip{font:600 13.5px var(--sans);padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink2);cursor:pointer;transition:.15s}
+.chip:hover{border-color:var(--teal)}
+.chip.on{background:var(--night);color:var(--teal2);border-color:var(--night)}
+.ptable{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:#fff}
+.prow{display:grid;grid-template-columns:1.4fr 2fr auto auto;gap:22px;align-items:center;padding:22px 26px;border-bottom:1px solid var(--line);transition:.15s}
+.prow:last-child{border-bottom:0}
+.prow:hover{background:#fbfaf6}
+.prow h3{font-family:var(--disp);font-size:19px;font-weight:700}
+.prow p{color:var(--ink2);font-size:14.5px}
+.prow .price{font-size:26px;white-space:nowrap}
+.step{padding:26px;border:1px solid var(--lined);border-radius:var(--r);background:rgba(255,255,255,.03)}
+.step b{font-family:var(--mono);color:var(--teal2);font-size:12px;letter-spacing:.2em}
+.step h3{font-family:var(--disp);font-size:20px;margin:10px 0 8px}
+.step p{color:var(--dim);font-size:14.5px}
+details{border:1px solid var(--line);border-radius:12px;background:#fff;padding:18px 22px;margin-bottom:12px}
+summary{font-weight:600;cursor:pointer;font-size:16px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'+';color:var(--deep);font-size:20px;line-height:1}
+details[open] summary:after{content:'–'}
+details p{color:var(--ink2);margin-top:10px;font-size:15px}
+.banner{background:radial-gradient(700px 340px at 85% 0%,rgba(20,184,166,.3),transparent 60%),linear-gradient(135deg,var(--navy),var(--night));color:var(--star);border-radius:22px;padding:52px;display:flex;justify-content:space-between;align-items:center;gap:34px;flex-wrap:wrap}
+.banner h2{margin:0 0 10px}
+.banner p{color:var(--dim);max-width:540px}
+.note{font-size:13.5px;color:var(--muted);margin-top:18px}
+.reveal{opacity:0;transform:translateY(14px);transition:.55s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+footer{background:var(--night);color:var(--dim);border-top:1px solid var(--lined)}
+.fgrid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:36px;padding:60px 0 44px}
+footer h4{font-family:var(--mono);font-size:11px;letter-spacing:.22em;color:var(--star);text-transform:uppercase;margin-bottom:16px}
+footer a{display:block;padding:4px 0;font-size:14.5px;transition:.15s}
+footer a:hover{color:var(--teal2)}
+.fbrand p{font-size:14.5px;max-width:330px;margin-top:14px}
+.fbot{border-top:1px solid var(--lined);padding:20px 0;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;font-family:var(--mono);font-size:11.5px;letter-spacing:.08em}
+.fbot .sig{color:var(--teal2)}
+@media(max-width:980px){.hero-grid{grid-template-columns:1fr;gap:42px}.grid3,.grid4{grid-template-columns:repeat(2,1fr)}.prow{grid-template-columns:1fr auto}.prow p{grid-column:1/-1;order:3}.fgrid{grid-template-columns:1fr 1fr}.status{display:none}}
+@media(max-width:720px){nav.main{display:none;position:absolute;top:68px;left:0;right:0;flex-direction:column;background:rgba(6,10,19,.97);padding:14px 20px 20px;border-bottom:1px solid var(--lined)}nav.main.open{display:flex}nav.main a{padding:12px 10px;font-size:16px}.burger{display:block}.hcta .btn{display:none}.hero .wrap{padding:56px 20px 52px}.page-hero .wrap{padding:52px 20px 46px}.wrap{padding:0 20px}section.blk{padding:58px 0}.grid3,.grid2,.grid4{grid-template-columns:1fr}.banner{padding:36px 26px}.proof{gap:18px}.fgrid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
 </style>
 </head>
 <body>
-<a class="skip-link" href="#main">Skip to content</a>
-<div class="progress" id="progress" aria-hidden="true"></div>
-
-<header class="site-header" id="siteHeader">
-  <div class="wrap header-inner">
-    <a class="brand" href="#top" aria-label="AZU — back to top">
-      <span class="brand-name">AZU</span>
-      <span class="brand-star" aria-hidden="true">✦</span>
-      <span class="brand-sub">ML modeling &amp; control</span>
-    </a>
-    <nav class="nav" aria-label="Primary">
-      <a href="#work">Work</a>
-      <a href="#services">Services</a>
-      <a href="#products">Products</a>
-      <a class="nav-cta" href="https://azuhanjun.gumroad.com/" target="_blank" rel="noopener">Gumroad</a>
-    </nav>
-  </div>
+<a class="skip" href="#/home">Skip to content</a>
+<header>
+<div class="wrap hbar">
+<a class="logo" href="#/home" aria-label="AZU home"><svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6 58 32 32 58 6 32Z" fill="none" stroke="#14b8a6" stroke-width="4"/><circle cx="32" cy="32" r="6" fill="#6bd8cb"/></svg><span>AZU<small>ML · CONTROL · ASIA</small></span></a>
+<button class="burger" id="burger" aria-expanded="false" aria-controls="mainnav">Menu</button>
+<nav class="main" id="mainnav" aria-label="Primary">
+<a href="#/home" data-route="home">Home</a>
+<a href="#/products" data-route="products">Products</a>
+<a href="#/services" data-route="services">Services</a>
+<a href="#/cases" data-route="cases">Cases</a>
+<a href="#/about" data-route="about">About</a>
+<a href="#/contact" data-route="contact">Contact</a>
+</nav>
+<div class="hcta"><span class="status"><span class="dot"></span><span id="health-label">Tokyo node</span></span><a class="btn btn-teal btn-sm" href="https://azuhanjun.gumroad.com/" target="_blank" rel="noopener">Gumroad store</a></div>
+</div>
 </header>
-
-<main id="main">
-
-  <!-- ============ HERO ============ -->
-  <section class="hero" id="top">
-    <canvas id="stars" aria-hidden="true"></canvas>
-    <div class="hero-glow" id="heroGlow" aria-hidden="true"></div>
-    <div class="wrap hero-inner">
-      <p class="hero-kicker"><span class="rule" aria-hidden="true"></span>AZU · ML modeling &amp; control optimization</p>
-      <h1>
-        <span class="line"><span>ML modeling</span></span>
-        <span class="line"><span>&amp; <em>control optimization</em></span></span>
-        <span class="line"><span>that ships live.</span></span>
-      </h1>
-      <p class="hero-sub">Predictive HVAC control for the NeurIPS 2026 Smart Buildings competition (991 teams) — tuned baseline improved 34.5% in full-length simulation. Wildfire forecasting on a frozen HandoffLSTM, validation AUPRC +0.0100. Brain-signal image reconstruction, Statcast feature design over 7.6M pitches. Plus the full-stack and Web3 systems that ship it all live: Solana risk analytics, on-chain registries, APIs and dashboards.</p>
-      <div class="hero-cta">
-        <a class="btn btn-primary magnetic" href="https://azuhanjun.gumroad.com/" target="_blank" rel="noopener">
-          Gumroad tools
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
-        </a>
-        <a class="btn btn-ghost-dark magnetic" href="https://github.com/2002111hhj" target="_blank" rel="noopener">
-          GitHub
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
-        </a>
-      </div>
-      <p class="hero-edu"><strong>ML modeling and control optimization engineer · environmental modeling researcher.</strong> Background: BSc Computer Science; MSc Resources &amp; Environment — environmental modeling.</p>
-
-      <div class="hero-panel-row">
-        <div class="panel">
-          <div class="panel-head">
-            <div class="panel-title"><span class="live-dot" aria-hidden="true"></span>Registry analytics</div>
-            <div class="legend">
-              <span class="legend-item"><span class="swatch-dot" aria-hidden="true"></span>Observations</span>
-              <span class="legend-item"><span class="swatch-line" aria-hidden="true"></span>Trend</span>
-            </div>
-          </div>
-          <div class="chart-wrap">
-            <canvas id="viz" role="img" aria-label="Animated scatter plot of weekly field observations with a rising trend line. Move the pointer over the plot to read individual point values."></canvas>
-            <div class="chart-tip" id="vizTip" aria-hidden="true"></div>
-          </div>
-          <div class="panel-foot">
-            <span id="vizFoot">Interactive preview · sample dataset</span>
-            <span class="panel-chip">26 points · 12 weeks</span>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee-track" id="marqueeTrack">
-        <span>predictive control</span><b>✦</b>
-        <span>thermal dynamics + MPC</span><b>✦</b>
-        <span>wildfire forecasting</span><b>✦</b>
-        <span>environmental modeling</span><b>✦</b>
-        <span>brain-signal reconstruction</span><b>✦</b>
-        <span>feature engineering</span><b>✦</b>
-        <span>time-series modeling</span><b>✦</b>
-        <span>Web3 dashboards</span><b>✦</b>
-        <span>on-chain data</span><b>✦</b>
-        <span>Solana analytics</span><b>✦</b>
-        <span>field data</span><b>✦</b>
-      </div>
-    </div>
-  </section>
-
-<style>
-  /* ---------- stats on paper ---------- */
-  .stats-section { padding: 74px 0 6px; }
-  .stats {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    border-top: 1px solid var(--ink);
-  }
-  .stat {
-    padding: 30px 26px 8px 0;
-    border-right: 1px solid var(--line);
-    margin-right: 26px;
-  }
-  .stat:last-child { border-right: 0; margin-right: 0; padding-right: 0; }
-  .stat-num {
-    font-family: var(--serif);
-    font-size: clamp(46px, 5vw, 68px);
-    font-weight: 600;
-    letter-spacing: -.02em;
-    line-height: 1;
-    font-variant-numeric: tabular-nums;
-  }
-  .stat-num .plus { color: var(--accent-deep); }
-  .stat-label { font-size: 16px; color: var(--muted); margin-top: 12px; line-height: 1.5; max-width: 24ch; }
-
-  /* ---------- sections ---------- */
-  .section { padding: 96px 0 30px; scroll-margin-top: 80px; }
-  .section-head {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    gap: 26px;
-    align-items: baseline;
-    margin-bottom: 18px;
-  }
-  .section-index {
-    font-family: var(--serif);
-    font-style: italic;
-    font-size: 19px;
-    color: var(--accent-deep);
-    white-space: nowrap;
-  }
-  .section h2 {
-    font-family: var(--serif);
-    font-weight: 600;
-    font-size: clamp(38px, 5vw, 60px);
-    line-height: 1.05;
-    letter-spacing: -.018em;
-  }
-  .section h2 em { font-style: italic; color: var(--accent-ink); }
-  .section-sub {
-    margin: 16px 0 44px;
-    font-size: 18.5px;
-    color: var(--ink-2);
-    max-width: 62ch;
-  }
-
-  /* constellation divider */
-  .constellation { margin: 26px 0 6px; opacity: .9; }
-  .constellation svg { width: 100%; height: auto; }
-  .constellation .c-line {
-    stroke: #c9c2ae;
-    stroke-width: 1;
-    stroke-dasharray: 3 5;
-  }
-  .constellation .c-star { fill: var(--accent-deep); }
-  .constellation .c-star.dim { fill: #b7ad93; }
-  .constellation .twinkle { animation: twinkle 3.4s ease-in-out infinite; transform-origin: center; transform-box: fill-box; }
-  .constellation .twinkle.d1 { animation-delay: .8s; }
-  .constellation .twinkle.d2 { animation-delay: 1.7s; }
-  @keyframes twinkle {
-    0%, 100% { opacity: .35; transform: scale(.8); }
-    50% { opacity: 1; transform: scale(1.35); }
-  }
-
-  /* ---------- work: editorial index rows ---------- */
-  .work-list { border-top: 1px solid var(--ink); }
-  .work-row {
-    position: relative;
-    display: grid;
-    grid-template-columns: 64px minmax(0, 1.05fr) minmax(0, .95fr);
-    gap: 34px;
-    align-items: center;
-    padding: 36px 10px;
-    border-bottom: 1px solid var(--line);
-    text-decoration: none;
-    color: inherit;
-    transition: background-color .3s ease;
-  }
-  a.work-row:hover { background: rgba(20, 184, 166, .055); }
-  .work-no {
-    font-family: var(--serif);
-    font-style: italic;
-    font-size: 20px;
-    color: var(--muted);
-    transition: color .3s ease, transform .35s var(--ease);
-  }
-  .work-row:hover .work-no { color: var(--accent-deep); transform: translateX(4px); }
-  .work-tag {
-    font-size: 14.5px;
-    font-weight: 650;
-    color: var(--accent-ink);
-    letter-spacing: .02em;
-    margin-bottom: 8px;
-  }
-  .work-row h3 {
-    font-family: var(--serif);
-    font-weight: 600;
-    font-size: clamp(28px, 3.4vw, 42px);
-    line-height: 1.08;
-    letter-spacing: -.015em;
-  }
-  .work-row h3 .arrow {
-    display: inline-block;
-    font-family: var(--sans);
-    font-size: .62em;
-    color: var(--accent-deep);
-    margin-left: 10px;
-    opacity: 0;
-    transform: translate(-6px, 4px);
-    transition: opacity .3s ease, transform .35s var(--ease);
-    vertical-align: baseline;
-  }
-  a.work-row:hover h3 .arrow { opacity: 1; transform: none; }
-  .work-desc { margin-top: 12px; font-size: 17.5px; color: var(--ink-2); line-height: 1.6; max-width: 46ch; }
-  .work-meta { margin-top: 16px; font-size: 15px; color: var(--muted); }
-  .work-meta b { color: var(--ink); font-weight: 650; }
-  .work-chart { min-width: 0; }
-  .work-chart svg { width: 100%; height: auto; overflow: visible; }
-  .work-chart .bar {
-    transform-origin: bottom;
-    transform-box: fill-box;
-    transform: scaleY(0);
-    transition: transform 1s var(--ease);
-  }
-  .is-visible .work-chart .bar { transform: scaleY(1); }
-  .work-chart .bar.b2 { transition-delay: .1s; }
-  .work-chart .bar.b3 { transition-delay: .2s; }
-  .work-chart .bar.b4 { transition-delay: .3s; }
-  .work-chart .bar.b5 { transition-delay: .4s; }
-  .work-chart .bar.b6 { transition-delay: .5s; }
-  .draw-line { stroke-dasharray: 1; stroke-dashoffset: 1; }
-  .is-visible .draw-line { animation: drawIn 1.4s var(--ease) .15s forwards; }
-  @keyframes drawIn { to { stroke-dashoffset: 0; } }
-  .work-chart .pt {
-    opacity: 0;
-    transition: opacity .5s ease;
-  }
-  .is-visible .work-chart .pt { opacity: 1; }
-
-  /* ---------- services: expanding rows ---------- */
-  .service-list { border-top: 1px solid var(--ink); }
-  .service-row { border-bottom: 1px solid var(--line); }
-  .service-btn {
-    width: 100%;
-    display: grid;
-    grid-template-columns: 64px 1fr auto;
-    gap: 26px;
-    align-items: center;
-    padding: 30px 10px;
-    background: none;
-    border: 0;
-    cursor: pointer;
-    text-align: left;
-    font-family: inherit;
-    color: inherit;
-  }
-  .service-no {
-    font-family: var(--serif);
-    font-style: italic;
-    font-size: 20px;
-    color: var(--muted);
-    transition: color .3s ease;
-  }
-  .service-row.open .service-no, .service-btn:hover .service-no { color: var(--accent-deep); }
-  .service-btn h3 {
-    font-family: var(--serif);
-    font-weight: 600;
-    font-size: clamp(24px, 3vw, 36px);
-    line-height: 1.15;
-    letter-spacing: -.012em;
-    transition: transform .35s var(--ease);
-  }
-  .service-btn:hover h3 { transform: translateX(6px); }
-  .service-plus {
-    width: 42px; height: 42px;
-    border: 1px solid var(--line);
-    border-radius: 50%;
-    display: grid;
-    place-items: center;
-    font-size: 22px;
-    font-weight: 300;
-    color: var(--ink-2);
-    transition: transform .45s var(--ease), background-color .3s ease, color .3s ease, border-color .3s ease;
-    flex: none;
-  }
-  .service-row.open .service-plus {
-    transform: rotate(45deg);
-    background: var(--accent-deep);
-    border-color: var(--accent-deep);
-    color: #fff;
-  }
-  .service-body {
-    display: grid;
-    grid-template-rows: 0fr;
-    transition: grid-template-rows .55s var(--ease);
-  }
-  .service-row.open .service-body { grid-template-rows: 1fr; }
-  .service-body-inner { overflow: hidden; }
-  .service-detail {
-    display: grid;
-    grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
-    gap: 40px;
-    padding: 4px 10px 38px 90px;
-    align-items: start;
-  }
-  .service-detail p { font-size: 18px; color: var(--ink-2); line-height: 1.65; max-width: 52ch; }
-  .service-tags { display: flex; flex-wrap: wrap; gap: 9px; }
-  .service-tags span {
-    font-size: 15px;
-    font-weight: 600;
-    color: var(--accent-ink);
-    border: 1px solid #cfe3de;
-    background: #eef6f3;
-    border-radius: 999px;
-    padding: 6px 14px;
-    transition: transform .25s var(--ease), background-color .25s ease;
-  }
-  .service-tags span:hover { transform: translateY(-2px); background: #dff0ea; }
-
-
-  /* ---------- products ---------- */
-  .product-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px; }
-  .product-card { display:flex; flex-direction:column; gap:14px; padding:34px; border:1px solid var(--line); border-radius:22px; background:#fffdf8; text-decoration:none; color:inherit; transition:transform .3s var(--ease),border-color .3s ease,box-shadow .3s ease; }
-  .product-card:hover { transform:translateY(-5px); border-color:#b9d8d1; box-shadow:0 24px 48px -32px rgba(15,118,110,.45); }
-  .product-top { display:flex; justify-content:space-between; align-items:baseline; gap:18px; }
-  .product-kicker { font-size:15px; font-weight:700; color:var(--accent-ink); }
-  .product-price { font-family:var(--serif); font-size:44px; font-weight:700; line-height:1; color:var(--ink); }
-  .product-card h3 { font-family:var(--serif); font-size:clamp(28px,3vw,38px); line-height:1.1; font-weight:600; letter-spacing:-.015em; }
-  .product-card p { font-size:17.5px; line-height:1.6; color:var(--ink-2); }
-  .product-meta { margin-top:auto; padding-top:8px; font-size:16px; font-weight:700; color:var(--accent-ink); }
-  .product-note { margin-top:24px; font-size:16px; color:var(--muted); }
-  @media (max-width:760px){ .product-grid{grid-template-columns:1fr} .product-card{padding:28px 24px} .nav a[href="#products"]{display:none} }
-
-  /* ---------- founding: night bookend ---------- */
-  .founding-section { padding: 110px 0 0; }
-  .founding {
-    position: relative;
-    background:
-      radial-gradient(820px 420px at 88% -20%, rgba(20, 184, 166, .16), rgba(20, 184, 166, 0) 62%),
-      linear-gradient(180deg, var(--night-2), var(--night));
-    color: var(--star);
-    border-radius: 28px;
-    padding: 68px 60px;
-    overflow: hidden;
-    isolation: isolate;
-  }
-  #stars2 {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 0;
-    pointer-events: none;
-  }
-  .founding-grid {
-    position: relative;
-    z-index: 1;
-    display: grid;
-    grid-template-columns: minmax(0, 1.3fr) auto;
-    gap: 48px;
-    align-items: center;
-  }
-  .founding-label { font-size: 16px; color: #5eead4; font-weight: 600; margin-bottom: 16px; }
-  .founding h2 {
-    font-family: var(--serif);
-    font-weight: 600;
-    font-size: clamp(36px, 4.6vw, 58px);
-    line-height: 1.06;
-    letter-spacing: -.015em;
-    max-width: 15ch;
-  }
-  .founding h2 em { font-style: italic; color: #5eead4; }
-  .founding p {
-    margin-top: 20px;
-    font-size: 18.5px;
-    line-height: 1.65;
-    color: rgba(226, 234, 246, .8);
-    max-width: 54ch;
-  }
-  .founding-cta { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
-  .founding-note { font-size: 15px; color: var(--star-dim); margin-top: 0; }
-
-  /* ---------- footer ---------- */
-  .site-footer {
-    margin-top: 110px;
-    background: var(--night);
-    color: var(--star);
-    padding: 56px 0 64px;
-  }
-  .footer-inner {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 28px;
-    flex-wrap: wrap;
-  }
-  .footer-name { font-family: var(--serif); font-size: 26px; font-weight: 700; }
-  .footer-name .brand-star { color: var(--accent); font-size: 16px; }
-  .footer-line { font-size: 16px; color: var(--star-dim); margin-top: 8px; max-width: 44ch; line-height: 1.6; }
-  .footer-links { display: flex; gap: 10px; flex-wrap: wrap; }
-  .footer-links a {
-    font-size: 16px;
-    font-weight: 600;
-    color: var(--star);
-    text-decoration: none;
-    padding: 11px 18px;
-    border-radius: 999px;
-    border: 1px solid rgba(235, 240, 248, .28);
-    transition: border-color .2s ease, color .2s ease, background-color .2s ease, transform .25s var(--ease);
-  }
-  .footer-links a:hover {
-    border-color: var(--accent);
-    color: #5eead4;
-    transform: translateY(-2px);
-  }
-  .footer-base {
-    margin-top: 44px;
-    padding-top: 24px;
-    border-top: 1px solid var(--line-dark);
-    display: flex;
-    justify-content: space-between;
-    gap: 16px;
-    flex-wrap: wrap;
-    font-size: 14.5px;
-    color: rgba(220, 230, 245, .48);
-  }
-
-  /* ---------- reveal ---------- */
-  .reveal {
-    opacity: 0;
-    transform: translateY(26px);
-    transition: opacity .85s var(--ease), transform .85s var(--ease);
-    will-change: opacity, transform;
-  }
-  .reveal.is-visible { opacity: 1; transform: none; }
-
-  /* ---------- responsive ---------- */
-  @media (max-width: 980px) {
-    .hero-inner { padding-top: 132px; }
-    .stats { grid-template-columns: 1fr 1fr; }
-    .stat { border-right: 0; margin-right: 0; padding-right: 18px; }
-    .work-row { grid-template-columns: 48px 1fr; }
-    .work-chart { grid-column: 2; max-width: 520px; }
-    .service-detail { grid-template-columns: 1fr; padding-left: 74px; gap: 22px; }
-    .founding-grid { grid-template-columns: 1fr; }
-    .founding { padding: 48px 36px; }
-  }
-  @media (max-width: 640px) {
-    .wrap { padding: 0 20px; }
-    .brand-sub { display: none; }
-    .nav a { font-size: 15px; padding: 9px 10px; }
-    .nav a.nav-cta { padding: 9px 14px; margin-left: 2px; }
-    .hero-inner { padding-top: 118px; }
-    .chart-wrap { height: 252px; }
-    .panel { padding: 16px 14px 12px; border-radius: 16px; }
-    .section { padding: 68px 0 20px; }
-    .section-head { grid-template-columns: 1fr; gap: 8px; }
-    .work-row { grid-template-columns: 1fr; gap: 18px; padding: 30px 2px; }
-    .work-chart { grid-column: 1; }
-    .service-btn { grid-template-columns: 40px 1fr auto; gap: 14px; padding: 24px 2px; }
-    .service-detail { padding-left: 2px; }
-    .founding { padding: 40px 26px; border-radius: 22px; }
-    .hero-cta .btn { flex: 1 1 100%; }
-    .stat-num { font-size: 44px; }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    .reveal { opacity: 1; transform: none; transition: none; }
-    .hero h1 .line > span, .hero-sub, .hero-cta, .hero-edu, .hero-panel-row, .hero-kicker .rule { animation: none; }
-    .marquee-track { animation: none; }
-    .live-dot::after, .constellation .twinkle { animation: none; }
-    .draw-line { stroke-dashoffset: 0; animation: none !important; }
-    .work-chart .bar { transform: none; transition: none; }
-    .work-chart .pt { opacity: 1; transition: none; }
-    .service-body { transition: none; }
-    .brand:hover .brand-star { transform: none; }
-  }
-</style>
-
-  <!-- ============ STATS ============ -->
-  <section class="stats-section" aria-label="Key facts">
-    <div class="wrap">
-      <div class="stats reveal">
-        <div class="stat">
-          <div class="stat-num">−34.5%</div>
-          <div class="stat-label">Smart Buildings MPC control error vs baseline (0.03792 vs 0.05787)</div>
-        </div>
-        <div class="stat">
-          <div class="stat-num" data-count="57">57</div>
-          <div class="stat-label">Shipped works across the four bundles below</div>
-        </div>
-        <div class="stat">
-          <div class="stat-num" data-count="2">2</div>
-          <div class="stat-label">Disciplines: ML modeling &amp; control, environmental modeling</div>
-        </div>
-        <div class="stat">
-          <div class="stat-num" data-count="5">5</div>
-          <div class="stat-label">Services: ML modeling, control optimization, data science, geospatial analytics, risk scoring</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ WORK ============ -->
-  <section class="section" id="work">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <span class="section-index">No. 01 — Work</span>
-        <h2>Things I have <em>shipped</em></h2>
-      </div>
-      <p class="section-sub reveal">Six builds across full-stack web products, Web3 dashboards and on-chain registries, Solana risk analytics, GIS tooling and biological field research. Every one of them runs.</p>
-
-      <div class="work-list">
-
-        <a class="work-row reveal" href="https://azu.qd.je/fieldproof/" target="_blank" rel="noopener">
-          <span class="work-no">01</span>
-          <div>
-            <p class="work-tag">DoraHacks hackathon · live registry</p>
-            <h3>FieldProof<span class="arrow" aria-hidden="true">↗</span></h3>
-            <p class="work-desc">On-chain field-observation registry with peer attestation. 500+ entries recorded, with a live leaderboard.</p>
-            <p class="work-meta"><b>500+</b> entries · solo build · on-chain attestation</p>
-          </div>
-          <div class="work-chart">
-            <svg viewBox="0 0 380 190" role="img" aria-label="Leaderboard bar chart with four ranked entries">
-              <g stroke="#ece7da" stroke-width="1">
-                <line x1="130" y1="14" x2="130" y2="158"/>
-                <line x1="202" y1="14" x2="202" y2="158"/>
-                <line x1="274" y1="14" x2="274" y2="158"/>
-                <line x1="346" y1="14" x2="346" y2="158"/>
-              </g>
-              <line x1="56" y1="14" x2="56" y2="158" stroke="#ddd6c6" stroke-width="1"/>
-              <line x1="56" y1="158" x2="360" y2="158" stroke="#ddd6c6" stroke-width="1"/>
-              <rect class="bar" x="62" y="24" width="252" height="19" rx="4" fill="#0f766e"/>
-              <rect class="bar b2" x="62" y="59" width="198" height="19" rx="4" fill="#0f766e" opacity="0.66"/>
-              <rect class="bar b3" x="62" y="94" width="150" height="19" rx="4" fill="#0f766e" opacity="0.46"/>
-              <rect class="bar b4" x="62" y="129" width="104" height="19" rx="4" fill="#0f766e" opacity="0.3"/>
-            </svg>
-          </div>
-        </a>
-
-        <article class="work-row reveal">
-          <span class="work-no">02</span>
-          <div>
-            <p class="work-tag">Web3 · Superteam hackathons · Solana risk analytics</p>
-            <h3>SolLens &amp; Lookout</h3>
-            <p class="work-desc">Solana token risk analytics — real-time risk scoring across dozens of liquidity pools.</p>
-            <p class="work-meta">Solo build · on-chain data · risk scoring</p>
-          </div>
-          <div class="work-chart">
-            <svg viewBox="0 0 380 190" role="img" aria-label="Risk score line chart crossing a dashed threshold">
-              <g stroke="#ece7da" stroke-width="1">
-                <line x1="34" y1="46" x2="356" y2="46"/>
-                <line x1="34" y1="92" x2="356" y2="92"/>
-                <line x1="34" y1="138" x2="356" y2="138"/>
-              </g>
-              <line x1="34" y1="18" x2="34" y2="162" stroke="#ddd6c6" stroke-width="1"/>
-              <line x1="34" y1="162" x2="356" y2="162" stroke="#ddd6c6" stroke-width="1"/>
-              <line x1="34" y1="70" x2="356" y2="70" stroke="#c4bda6" stroke-width="1.5" stroke-dasharray="6 6"/>
-              <path class="draw-line" pathLength="1" d="M34 140 L76 124 L118 132 L160 98 L202 108 L244 76 L286 88 L356 42" fill="none" stroke="#0f766e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-              <circle class="pt" cx="356" cy="42" r="5" fill="#0f766e"/>
-            </svg>
-          </div>
-        </article>
-
-        <a class="work-row reveal" href="https://shoreprint.amplify.app" target="_blank" rel="noopener">
-          <span class="work-no">03</span>
-          <div>
-            <p class="work-tag">AWS Amplify · tidal coastline</p>
-            <h3>Shoreprint<span class="arrow" aria-hidden="true">↗</span></h3>
-            <p class="work-desc">Tidal-coastline tool deployed on AWS Amplify — tide data and GIS in one working page.</p>
-            <p class="work-meta">Solo build · AWS Amplify · tide data + GIS</p>
-          </div>
-          <div class="work-chart">
-            <svg viewBox="0 0 380 190" role="img" aria-label="Tidal curve chart with a dashed mean level line">
-              <g stroke="#ece7da" stroke-width="1">
-                <line x1="34" y1="52" x2="356" y2="52"/>
-                <line x1="34" y1="128" x2="356" y2="128"/>
-              </g>
-              <line x1="34" y1="18" x2="34" y2="162" stroke="#ddd6c6" stroke-width="1"/>
-              <line x1="34" y1="162" x2="356" y2="162" stroke="#ddd6c6" stroke-width="1"/>
-              <line x1="34" y1="90" x2="356" y2="90" stroke="#ddd6c6" stroke-width="1" stroke-dasharray="4 5"/>
-              <path class="draw-line" pathLength="1" d="M34 90 C46 38 72 38 84 90 S122 142 134 90 S172 38 184 90 S222 142 234 90 S272 38 284 90 S322 142 334 90 S360 52 356 66" fill="none" stroke="#0f766e" stroke-width="2.6" stroke-linecap="round"/>
-            </svg>
-          </div>
-        </a>
-
-        <article class="work-row reveal">
-          <span class="work-no">04</span>
-          <div>
-            <p class="work-tag">Web3 · token ranking dashboard</p>
-            <h3>Token Radar</h3>
-            <p class="work-desc">Token launch ranking dashboard for scanning new listings at a glance.</p>
-            <p class="work-meta">Solo build · ranking dashboard</p>
-          </div>
-          <div class="work-chart">
-            <svg viewBox="0 0 380 190" role="img" aria-label="Ranking bar chart with six descending bars">
-              <g stroke="#ece7da" stroke-width="1">
-                <line x1="34" y1="46" x2="356" y2="46"/>
-                <line x1="34" y1="92" x2="356" y2="92"/>
-                <line x1="34" y1="138" x2="356" y2="138"/>
-              </g>
-              <line x1="34" y1="18" x2="34" y2="162" stroke="#ddd6c6" stroke-width="1"/>
-              <line x1="34" y1="162" x2="356" y2="162" stroke="#ddd6c6" stroke-width="1"/>
-              <rect class="bar" x="58" y="48" width="30" height="114" rx="4" fill="#0f766e" opacity="0.92"/>
-              <rect class="bar b2" x="110" y="70" width="30" height="92" rx="4" fill="#0f766e" opacity="0.74"/>
-              <rect class="bar b3" x="162" y="86" width="30" height="76" rx="4" fill="#0f766e" opacity="0.58"/>
-              <rect class="bar b4" x="214" y="102" width="30" height="60" rx="4" fill="#0f766e" opacity="0.45"/>
-              <rect class="bar b5" x="266" y="118" width="30" height="44" rx="4" fill="#0f766e" opacity="0.33"/>
-              <rect class="bar b6" x="318" y="132" width="30" height="30" rx="4" fill="#0f766e" opacity="0.23"/>
-            </svg>
-          </div>
-        </article>
-
-        <article class="work-row reveal">
-          <span class="work-no">05</span>
-          <div>
-            <p class="work-tag">Biological research · field tool</p>
-            <h3>Environmental field log</h3>
-            <p class="work-desc">Environmental modeling from field observations and literature parameters — built from my own fieldwork.</p>
-            <p class="work-meta">Solo build · field data tool</p>
-          </div>
-          <div class="work-chart">
-            <svg viewBox="0 0 380 190" role="img" aria-label="Scatter plot of field observations with a fitted trend line">
-              <g stroke="#ece7da" stroke-width="1">
-                <line x1="34" y1="46" x2="356" y2="46"/>
-                <line x1="34" y1="92" x2="356" y2="92"/>
-                <line x1="34" y1="138" x2="356" y2="138"/>
-              </g>
-              <line x1="34" y1="18" x2="34" y2="162" stroke="#ddd6c6" stroke-width="1"/>
-              <line x1="34" y1="162" x2="356" y2="162" stroke="#ddd6c6" stroke-width="1"/>
-              <line class="draw-line" pathLength="1" x1="34" y1="146" x2="356" y2="44" stroke="#0f766e" stroke-width="2.4" stroke-linecap="round"/>
-              <g fill="#0f766e" opacity="0.55">
-                <circle class="pt" cx="52" cy="146" r="4"/><circle class="pt" cx="74" cy="136" r="4"/>
-                <circle class="pt" cx="96" cy="142" r="4"/><circle class="pt" cx="116" cy="120" r="4"/>
-                <circle class="pt" cx="138" cy="112" r="4"/><circle class="pt" cx="158" cy="124" r="4"/>
-                <circle class="pt" cx="180" cy="100" r="4"/><circle class="pt" cx="202" cy="108" r="4"/>
-                <circle class="pt" cx="224" cy="86" r="4"/><circle class="pt" cx="246" cy="94" r="4"/>
-                <circle class="pt" cx="268" cy="76" r="4"/><circle class="pt" cx="290" cy="82" r="4"/>
-                <circle class="pt" cx="312" cy="60" r="4"/><circle class="pt" cx="334" cy="66" r="4"/>
-              </g>
-            </svg>
-          </div>
-        </article>
-
-        <article class="work-row reveal">
-          <span class="work-no">06</span>
-          <div>
-            <p class="work-tag">Data competitions</p>
-            <h3>Kaggle &amp; Zindi</h3>
-            <p class="work-desc">Data competitions with end-to-end modelling pipelines — from raw tables to scored submissions.</p>
-            <p class="work-meta">Python · modelling pipelines</p>
-          </div>
-          <div class="work-chart">
-            <svg viewBox="0 0 380 190" role="img" aria-label="Model score progression line with node markers">
-              <g stroke="#ece7da" stroke-width="1">
-                <line x1="34" y1="46" x2="356" y2="46"/>
-                <line x1="34" y1="92" x2="356" y2="92"/>
-                <line x1="34" y1="138" x2="356" y2="138"/>
-              </g>
-              <line x1="34" y1="18" x2="34" y2="162" stroke="#ddd6c6" stroke-width="1"/>
-              <line x1="34" y1="162" x2="356" y2="162" stroke="#ddd6c6" stroke-width="1"/>
-              <path class="draw-line" pathLength="1" d="M34 146 L82 132 L130 138 L178 106 L226 96 L274 72 L322 60 L356 44" fill="none" stroke="#0f766e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-              <g fill="#faf8f3" stroke="#0f766e" stroke-width="2.4">
-                <circle class="pt" cx="130" cy="138" r="4"/>
-                <circle class="pt" cx="226" cy="96" r="4"/>
-                <circle class="pt" cx="322" cy="60" r="4"/>
-                <circle class="pt" cx="356" cy="44" r="4"/>
-              </g>
-            </svg>
-          </div>
-        </article>
-
-      </div>
-
-      <div class="constellation reveal" aria-hidden="true">
-        <svg viewBox="0 0 1124 90" preserveAspectRatio="none">
-          <polyline class="c-line" points="30,64 210,30 392,56 560,22 742,52 920,28 1094,58" fill="none"/>
-          <circle class="c-star twinkle" cx="30" cy="64" r="3.4"/>
-          <circle class="c-star dim twinkle d1" cx="210" cy="30" r="2.6"/>
-          <circle class="c-star twinkle d2" cx="392" cy="56" r="3.4"/>
-          <circle class="c-star dim twinkle" cx="560" cy="22" r="2.6"/>
-          <circle class="c-star twinkle d1" cx="742" cy="52" r="3.4"/>
-          <circle class="c-star dim twinkle d2" cx="920" cy="28" r="2.6"/>
-          <circle class="c-star twinkle" cx="1094" cy="58" r="3.4"/>
-        </svg>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ SERVICES ============ -->
-  <section class="section" id="services">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <span class="section-index">No. 02 — Services</span>
-        <h2>What I can build <em>for you</em></h2>
-      </div>
-      <p class="section-sub reveal">ML modeling, control optimization, data science, geospatial analytics and risk scoring — one builder, working deliverables, not mockups. Open a row to see what is inside.</p>
-
-      <div class="service-list">
-
-        <div class="service-row reveal open">
-          <button class="service-btn" type="button" aria-expanded="true">
-            <span class="service-no">01</span>
-            <h3>ML modeling &amp; time-series forecasting</h3>
-            <span class="service-plus" aria-hidden="true">+</span>
-          </button>
-          <div class="service-body"><div class="service-body-inner">
-            <div class="service-detail">
-              <p>Time-series forecasting and competition-grade modeling in Python — feature engineering, model validation and scored submissions. The same pipeline behind the wildfire HandoffLSTM model, brain-signal classification and Statcast feature engineering, shipped as working models, not notebooks.</p>
-              <div class="service-tags">
-                <span>Python</span><span>LSTM / time series</span><span>Feature engineering</span><span>Model validation</span>
-              </div>
-            </div>
-          </div></div>
-        </div>
-
-        <div class="service-row reveal">
-          <button class="service-btn" type="button" aria-expanded="false">
-            <span class="service-no">02</span>
-            <h3>Control optimization &amp; model predictive control</h3>
-            <span class="service-plus" aria-hidden="true">+</span>
-          </button>
-          <div class="service-body"><div class="service-body-inner">
-            <div class="service-detail">
-              <p>Model predictive control and control optimization for building energy systems — thermal-dynamics models, simulation and tuning. In full simulation for the NeurIPS 2026 Smart Buildings Challenge, the tuned baseline cut control error by 34.5% (0.03792 vs 0.05787).</p>
-              <div class="service-tags">
-                <span>MPC</span><span>Thermal dynamics</span><span>HVAC control</span><span>Simulation &amp; tuning</span>
-              </div>
-            </div>
-          </div></div>
-        </div>
-
-        <div class="service-row reveal">
-          <button class="service-btn" type="button" aria-expanded="false">
-            <span class="service-no">03</span>
-            <h3>Data science &amp; statistical analysis</h3>
-            <span class="service-plus" aria-hidden="true">+</span>
-          </button>
-          <div class="service-body"><div class="service-body-inner">
-            <div class="service-detail">
-              <p>End-to-end data science in Python/R — cleaning, statistics, significance-annotated charts and publication-ready figures, from raw tables to scored submissions and reusable templates.</p>
-              <div class="service-tags">
-                <span>Python / R</span><span>Statistics</span><span>Data cleaning</span><span>Publication figures</span>
-              </div>
-            </div>
-          </div></div>
-        </div>
-
-        <div class="service-row reveal">
-          <button class="service-btn" type="button" aria-expanded="false">
-            <span class="service-no">04</span>
-            <h3>Geospatial analytics &amp; GIS tools</h3>
-            <span class="service-plus" aria-hidden="true">+</span>
-          </button>
-          <div class="service-body"><div class="service-body-inner">
-            <div class="service-detail">
-              <p>Geospatial analytics with satellite imagery and NOAA tide data — shoreline change tools, sampling-site maps and field-data cleaning. Shoreprint maps tidal shorelines from satellite imagery, live on AWS Amplify.</p>
-              <div class="service-tags">
-                <span>GIS maps</span><span>Satellite imagery</span><span>NOAA tide data</span><span>Environmental modeling</span>
-              </div>
-            </div>
-          </div></div>
-        </div>
-
-        <div class="service-row reveal">
-          <button class="service-btn" type="button" aria-expanded="false">
-            <span class="service-no">05</span>
-            <h3>Risk scoring &amp; on-chain analytics</h3>
-            <span class="service-plus" aria-hidden="true">+</span>
-          </button>
-          <div class="service-body"><div class="service-body-inner">
-            <div class="service-detail">
-              <p>Risk scoring and on-chain analytics — Solana token risk scored 0-100 across dozens of liquidity pools, plus on-chain registries with peer attestation. The stack behind SolLens, Lookout, Token Radar and FieldProof, built and shipped end to end.</p>
-              <div class="service-tags">
-                <span>Risk scoring (0-100)</span><span>Solana analytics</span><span>On-chain registries</span><span>Live dashboards</span>
-              </div>
-            </div>
-          </div></div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-
-  <!-- ============ PRODUCTS ============ -->
-  <section class="section" id="products">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <span class="section-index">No. 03 — Products</span>
-        <h2>Works bundles, <em>ready to download</em></h2>
-      </div>
-      <p class="section-sub reveal">Eight Gumroad downloads at founding prices: three new standalone editions, four works bundles and the scientific figure template pack. API keys are not included — bring your own where a live tool needs one.</p>
-      <div class="product-grid">
-        <a class="product-card reveal" href="https://azuhanjun.gumroad.com/l/leqaw" target="_blank" rel="noopener">
-          <div class="product-top"><span class="product-kicker">New · 30s video</span><span class="product-price">$9</span></div>
-          <h3>Canyon Waterfall — 30s Cinematic Video</h3>
-          <p>A colossal waterfall filling the frame: 720p MP4 plus poster frame, top-down camera move, ethereal mist, no people. One-time payment, instant download.</p>
-          <span class="product-meta">Get it on Gumroad ↗</span>
-        </a>
-        <a class="product-card reveal" href="https://azuhanjun.gumroad.com/l/unvojv" target="_blank" rel="noopener">
-          <div class="product-top"><span class="product-kicker">New · Standalone</span><span class="product-price">$9</span></div>
-          <h3>Shoreprint Global — Tide-Verified Satellite Stories</h3>
-          <p>Four coasts checked against tide readings: Wadden Sea, Ariake Sea, Roebuck Bay and Ravenswood, with the honesty panel included. One-time payment.</p>
-          <span class="product-meta">Get it on Gumroad ↗</span>
-        </a>
-        <a class="product-card reveal" href="https://azuhanjun.gumroad.com/l/sehws" target="_blank" rel="noopener">
-          <div class="product-top"><span class="product-kicker">New · Standalone</span><span class="product-price">$9</span></div>
-          <h3>make.fun Sellable Games &amp; Solvers</h3>
-          <p>Four playable browser games plus seven fast solvers. Runs offline, no key needed. One-time payment, instant download.</p>
-          <span class="product-meta">Get it on Gumroad ↗</span>
-        </a>
-        <a class="product-card reveal" href="https://azuhanjun.gumroad.com/l/lynhoq" target="_blank" rel="noopener">
-          <div class="product-top"><span class="product-kicker">16 works</span><span class="product-price">$19</span></div>
-          <h3>ML &amp; Data Science Works Bundle</h3>
-          <p>Competition-grade ML modeling: Smart Buildings MPC at −34.5% control error (0.03792 vs 0.05787 baseline), MeDiTwin wildfire modeling (0.87593), brain-signal reconstruction and Statcast feature engineering.</p>
-          <span class="product-meta">Get it on Gumroad ↗</span>
-        </a>
-        <a class="product-card reveal" href="https://azuhanjun.gumroad.com/l/stcavk" target="_blank" rel="noopener">
-          <div class="product-top"><span class="product-kicker">8 works</span><span class="product-price">$19</span></div>
-          <h3>Web3 &amp; Crypto Tools Bundle</h3>
-          <p>SolLens risk scoring model (0–100), Token Radar on-chain analytics, autonomous market agents, scam-message checking and on-chain registries.</p>
-          <span class="product-meta">Get it on Gumroad ↗</span>
-        </a>
-        <a class="product-card reveal" href="https://azuhanjun.gumroad.com/l/rqlky" target="_blank" rel="noopener">
-          <div class="product-top"><span class="product-kicker">3 works</span><span class="product-price">$9</span></div>
-          <h3>Scientific Figures + GIS Bundle</h3>
-          <p>Shoreprint shoreline modeling from satellite imagery + NOAA tide data, 12 publication figure templates and an environmental field-log app.</p>
-          <span class="product-meta">Get it on Gumroad ↗</span>
-        </a>
-        <a class="product-card reveal" href="https://azuhanjun.gumroad.com/l/udiwnc" target="_blank" rel="noopener">
-          <div class="product-top"><span class="product-kicker">30 works</span><span class="product-price">$9</span></div>
-          <h3>Games, Algorithms &amp; Dev Tools Bundle</h3>
-          <p>30 works: playable browser games, fastest-solver algorithm entries, code golf, audit tools and phone-game experiments.</p>
-          <span class="product-meta">Get it on Gumroad ↗</span>
-        </a>
-        <a class="product-card reveal" href="https://azuhanjun.gumroad.com/l/nthnzo" target="_blank" rel="noopener">
-          <div class="product-top"><span class="product-kicker">Template pack</span><span class="product-price">$5</span></div>
-          <h3>Scientific Figure Templates</h3>
-          <p>12 publication-ready figure types, 4 themes and sample data — journal-grade charts in Python.</p>
-          <span class="product-meta">Get it on Gumroad ↗</span>
-        </a>
-      </div>
-      <p class="product-note reveal">Founding-user pricing during launch. Digital delivery through Gumroad.</p>
-    </div>
-  </section>
-
-  <!-- ============ CHINA / ASIA MARKET BRIDGE ============ -->
-  <section class="section" id="china-asia">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <span class="section-index">No. 04 — China / Asia · For overseas startups</span>
-        <h2>China / Asia market bridge for overseas startups</h2>
-      </div>
-      <p class="section-sub reveal">For overseas startups entering China/Asia, I am your local market bridge. Based in China, I help you explore and promote your product in the China / Asia market: localization feedback, Chinese user behavior insights, competitor and channel research, and hands-on promotion support. Technical delivery plus a local market bridge — win-win.</p>
-      <p class="section-sub reveal">— AZU</p>
-    </div>
-  </section>
-
-  <!-- ============ FOUNDING PRICING ============ -->
-  <section class="founding-section" id="pricing">
-    <div class="wrap">
-      <div class="founding reveal">
-        <canvas id="stars2" aria-hidden="true"></canvas>
-        <div class="founding-grid">
-          <div>
-            <p class="founding-label">✦ Founding pricing</p>
-            <h2>Founding-client slots are <em>open.</em></h2>
-            <p>Limited founding-client slots and founding-user pricing while the portfolio and tool suite launch. Early access to full-stack and Web3 builds, research data work, maps and tools at entry rates.</p>
-          </div>
-          <div class="founding-cta">
-            <a class="btn btn-primary magnetic" href="https://azuhanjun.gumroad.com/" target="_blank" rel="noopener">
-              See tools on Gumroad
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
-            </a>
-            <p class="founding-note">Services on Fiverr · Digital tools on Gumroad</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
+<main id="app">
+<!-- ============ HOME ============ -->
+<div class="page" data-page="home">
+<section class="hero"><div class="wrap"><div class="hero-grid">
+<div>
+<p class="eyebrow">Independent studio · Live-shipping code and models</p>
+<h1>ML modeling and control optimization <em>that ships live.</em></h1>
+<p class="lede">AZU builds machine learning models, model predictive control, geospatial analytics, and Web3 risk tools — delivered as ready-to-run digital products and focused engineering services for teams in China, Asia, and beyond.</p>
+<div class="cta-row"><a class="btn btn-teal" href="#/products">Browse 8 products →</a><a class="btn btn-ghost" href="#/services">Services and pricing</a></div>
+<div class="proof">
+<div><b>8</b><span>Digital products</span></div>
+<div><b>$5–$19</b><span>Founding product prices</span></div>
+<div><b>$49–$199</b><span>Service tiers</span></div>
+<div><b>-34.5%</b><span>MPC control error vs baseline</span></div>
+</div>
+</div>
+<div class="console" aria-label="AZU system panel">
+<div class="console-head"><span>AZU // SYSTEM PANEL</span><span class="live"><span class="dot"></span>OPERATIONAL</span></div>
+<div class="kpis">
+<div class="kpi"><b>0.03792</b><span>MPC control error, vs 0.05787 baseline</span></div>
+<div class="kpi"><b>0.94<i> / </i>0.82</b><span>Air-quality LASSO R², train / test</span></div>
+<div class="kpi"><b>8<i> kits</i></b><span>Instant delivery on Gumroad</span></div>
+<div class="kpi"><b>Tokyo</b><span>Public node, live health demo</span></div>
+</div>
+<svg class="chart" viewBox="0 0 520 150" role="img" aria-label="Model error converging below baseline">
+<defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0f766e"/><stop offset="1" stop-color="#6bd8cb"/></linearGradient></defs>
+<g stroke="rgba(140,190,220,.14)"><path d="M0 37H520M0 75H520M0 112H520"/></g>
+<path d="M0 58 C120 52 260 60 520 54" fill="none" stroke="#5f7488" stroke-width="2" stroke-dasharray="6 6"/>
+<path d="M0 34 C90 40 150 92 240 108 C340 126 430 118 520 122" fill="none" stroke="url(#g1)" stroke-width="3.5" stroke-linecap="round"/>
+<circle cx="520" cy="122" r="5" fill="#6bd8cb"/>
+<text x="8" y="48" fill="#8fa6b8" font-family="monospace" font-size="11">baseline 0.05787</text>
+<text x="392" y="108" fill="#6bd8cb" font-family="monospace" font-size="11">AZU MPC 0.03792</text>
+</svg>
+<div class="code"><span class="c"># reproducible by default</span>
+<span class="k">from</span> azu <span class="k">import</span> model, control, ship
+result = control.mpc(model.fit(data))
+ship.live(result)  <span class="c"># signed AZU</span></div>
+</div>
+</div></div></section>
+<div class="wrap"><div class="stack-strip"><span>Python</span><span>R</span><span>scikit-learn</span><span>XGBoost</span><span>SciPy</span><span>GeoPandas</span><span>NOAA data</span><span>Gumroad</span><span>GitHub</span><span>Fiverr</span></div></div>
+<section class="blk"><div class="wrap">
+<div class="head-row reveal"><div><p class="kicker">Digital products</p><h2>Start with a kit, <span class="serif">not a blank page.</span></h2><p class="sub">Eight focused starter kits and pro bundles, priced for independent builders and small teams. Instant delivery through Gumroad.</p></div><a class="btn btn-dark" href="#/products">View all 8 products →</a></div>
+<div class="grid3">
+<article class="card reveal"><p class="tag">Machine learning</p><h3>ML Modeling Starter Kit</h3><p>Python and R templates for regression, classification, and time-series forecasting with scikit-learn and XGBoost.</p><div class="price-row"><span class="price"><small>Founding</small>$9</span><a class="btn btn-teal btn-sm" href="https://azuhanjun.gumroad.com/l/leqaw" target="_blank" rel="noopener">Buy on Gumroad</a></div></article>
+<article class="card reveal"><p class="tag">Pro bundle</p><h3>Geospatial Analytics Pro Bundle</h3><p>Spatial risk modeling, satellite shoreline extraction, and NOAA tide data pipelines with GeoPandas.</p><div class="price-row"><span class="price"><small>Founding</small>$19</span><a class="btn btn-teal btn-sm" href="https://azuhanjun.gumroad.com/l/lynhoq" target="_blank" rel="noopener">Buy on Gumroad</a></div></article>
+<article class="card reveal"><p class="tag">Pro bundle</p><h3>Web3 On-Chain Risk Analytics Pro</h3><p>Wallet risk scoring, anomaly detection, and on-chain feature engineering for DeFi and NFT data.</p><div class="price-row"><span class="price"><small>Founding</small>$19</span><a class="btn btn-teal btn-sm" href="https://azuhanjun.gumroad.com/l/stcavk" target="_blank" rel="noopener">Buy on Gumroad</a></div></article>
+</div></div></section>
+<section class="blk alt"><div class="wrap">
+<div class="head-row reveal"><div><p class="kicker">Services and pricing</p><h2>Fixed-scope engineering, <span class="serif">founding rates.</span></h2><p class="sub">Five service tiers from $49 to $199. Scope, deliverables, and price are agreed before work begins — no open-ended billing.</p></div><a class="btn btn-line" href="#/services">Compare service tiers →</a></div>
+<div class="ptable reveal">
+<div class="prow"><h3>ML Modeling and Forecasting</h3><p>Regression, classification, and time-series models with validation you can defend.</p><span class="price">$49</span><a class="btn btn-dark btn-sm" href="https://www.fiverr.com/s/YReb4vB" target="_blank" rel="noopener">Book</a></div>
+<div class="prow"><h3>Control Optimization and MPC</h3><p>Model predictive control and constrained optimization for energy and process systems.</p><span class="price">$79</span><a class="btn btn-dark btn-sm" href="https://www.fiverr.com/s/YReb4vB" target="_blank" rel="noopener">Book</a></div>
+<div class="prow"><h3>Geospatial Analytics and GIS</h3><p>Spatial risk, shoreline change, and environmental data pipelines.</p><span class="price">$149</span><a class="btn btn-dark btn-sm" href="https://azuhanjun.gumroad.com/l/lynhoq" target="_blank" rel="noopener">Book</a></div>
+<div class="prow"><h3>Web3 On-Chain Risk Analytics</h3><p>Wallet scoring and anomaly detection on live on-chain data.</p><span class="price">$199</span><a class="btn btn-dark btn-sm" href="https://azuhanjun.gumroad.com/l/stcavk" target="_blank" rel="noopener">Book</a></div>
+</div></div></section>
+<section class="blk dark"><div class="wrap">
+<div class="head-row reveal"><div><p class="kicker">Case evidence</p><h2>Numbers first, <span class="serif">claims second.</span></h2></div><a class="btn btn-ghost" href="#/cases">Read the cases →</a></div>
+<div class="grid3">
+<article class="card reveal"><p class="metric">-34.5%</p><h3>Smart building MPC</h3><p>Control error 0.03792 against a 0.05787 baseline in a thermal-dynamics model predictive control study.</p></article>
+<article class="card reveal"><p class="metric">R² 0.94</p><h3>Air-quality modeling</h3><p>LASSO regression reaching 0.94 train and 0.82 test R² on environmental sensor data.</p></article>
+<article class="card reveal"><p class="metric">GIS</p><h3>Spatial risk and shoreline</h3><p>GeoPandas pipelines combining satellite shoreline extraction with NOAA tide records.</p></article>
+</div>
+<div class="grid4" style="margin-top:52px">
+<div class="step reveal"><b>01</b><h3>Scope</h3><p>One page: problem, data, deliverable, price, deadline.</p></div>
+<div class="step reveal"><b>02</b><h3>Baseline</h3><p>A measurable baseline before any model is promised.</p></div>
+<div class="step reveal"><b>03</b><h3>Build</h3><p>Reproducible Python or R code with validation included.</p></div>
+<div class="step reveal"><b>04</b><h3>Ship</h3><p>Handoff with documentation and a live, checkable result.</p></div>
+</div></div></section>
+<section class="blk"><div class="wrap">
+<div class="grid2" style="align-items:center;gap:48px">
+<div class="reveal"><p class="kicker">China / Asia</p><h2>Built for China and Asia, <span class="serif">priced to start.</span></h2><p class="sub">AZU works async across Asia time zones, with English deliverables and founding prices that independent teams, labs, and startups in China and Asia can actually approve. Market-entry support covers localization feedback, channel fit, and payment-route planning.</p><div class="cta-row"><a class="btn btn-dark" href="https://azuhanjun.gumroad.com/l/rqlky" target="_blank" rel="noopener">China / Asia starter kit — $9</a><a class="btn btn-line" href="#/contact">Talk to AZU</a></div></div>
+<div class="grid2">
+<article class="card reveal"><p class="tag">Async first</p><h3>Asia time zones</h3><p>Written updates, reproducible artifacts, no meeting-heavy process.</p></article>
+<article class="card reveal"><p class="tag">English deliverables</p><h3>Code and docs</h3><p>Clean English documentation your whole team can review.</p></article>
+<article class="card reveal"><p class="tag">Founding pricing</p><h3>$5–$199</h3><p>Products and services priced for a first yes, not a procurement cycle.</p></article>
+<article class="card reveal"><p class="tag">Live proof</p><h3>Tokyo node</h3><p>This site and its health demo run in public. Check before you buy.</p></article>
+</div></div>
+<div style="margin-top:64px" class="reveal">
+<p class="kicker">FAQ</p><h2 style="margin-bottom:28px">Before you ask</h2>
+<details><summary>How are digital products delivered?</summary><p>Instantly through Gumroad after checkout. Each kit is a ready-to-run codebase with documentation, not a slide deck.</p></details>
+<details><summary>What does founding pricing mean?</summary><p>Early prices while the catalog grows: products at $5–$19 and services at $49–$199. The price you see at booking is the price you pay.</p></details>
+<details><summary>Can AZU work with teams in China and Asia?</summary><p>Yes. Work is async, deliverables are in English, and regional scope and payment route are confirmed before work begins.</p></details>
+<details><summary>How do I verify AZU before buying?</summary><p>Open the live health demo, browse the GitHub profile, and read the case numbers on this site. Everything checkable is linked.</p></details>
+</div>
+<div class="banner reveal" style="margin-top:56px"><div><h2>Ship the model. <span class="serif" style="font-family:var(--serif);font-style:italic;color:var(--teal2)">Keep the proof.</span></h2><p>Start with a $5–$19 kit, or book a fixed-scope service tier from $49.</p></div><div class="cta-row" style="margin-top:0"><a class="btn btn-teal" href="#/products">Browse products</a><a class="btn btn-ghost" href="/api/health">Live health demo</a></div></div>
+</div></section>
+</div>
+<!-- ============ PRODUCTS ============ -->
+<div class="page" data-page="products">
+<section class="page-hero"><div class="wrap"><p class="eyebrow">Digital products · Instant Gumroad delivery</p><h1>8 kits. <em>Ready to run.</em></h1><p class="lede">Starter kits and pro bundles for ML modeling, control optimization, geospatial analytics, Web3 risk, and China / Asia market entry. Founding prices, $5–$19.</p></div></section>
+<section class="blk"><div class="wrap">
+<div class="filters" role="group" aria-label="Filter products">
+<button class="chip on" data-filter="all">All 8</button><button class="chip" data-filter="ml">ML and data</button><button class="chip" data-filter="control">Control</button><button class="chip" data-filter="pro">Pro bundles</button><button class="chip" data-filter="asia">China / Asia</button>
+</div>
+<div class="grid3" id="product-grid">
+<article class="card product-card" data-cat="ml"><p class="tag">Kit 01 · Machine learning</p><h3>ML Modeling Starter Kit</h3><p>Python and R templates for regression, classification, and time-series forecasting with scikit-learn and XGBoost.</p><ul><li>Model templates and validation</li><li>Forecasting workflow</li></ul><div class="price-row"><span class="price"><small>Founding</small>$9</span><a class="btn btn-teal btn-sm" href="https://azuhanjun.gumroad.com/l/leqaw" target="_blank" rel="noopener">Buy on Gumroad</a></div></article>
+<article class="card product-card" data-cat="control"><p class="tag">Kit 02 · Control</p><h3>Control Optimization Starter Kit</h3><p>Model predictive control, PID tuning, and constrained optimization notebooks for energy and process systems.</p><ul><li>MPC formulation examples</li><li>PID tuning workflow</li></ul><div class="price-row"><span class="price"><small>Founding</small>$9</span><a class="btn btn-teal btn-sm" href="https://azuhanjun.gumroad.com/l/unvojv" target="_blank" rel="noopener">Buy on Gumroad</a></div></article>
+<article class="card product-card" data-cat="ml"><p class="tag">Kit 03 · Data science</p><h3>Data Science and Statistics Starter Kit</h3><p>Exploratory analysis, hypothesis testing, and reproducible reporting pipelines in Python and R.</p><ul><li>EDA and testing templates</li><li>Reproducible reports</li></ul><div class="price-row"><span class="price"><small>Founding</small>$9</span><a class="btn btn-teal btn-sm" href="https://azuhanjun.gumroad.com/l/sehws" target="_blank" rel="noopener">Buy on Gumroad</a></div></article>
+<article class="card product-card" data-cat="pro"><p class="tag">Kit 04 · Pro bundle</p><h3>Geospatial Analytics Pro Bundle</h3><p>Spatial risk modeling, satellite shoreline extraction, and NOAA tide data pipelines with GeoPandas.</p><ul><li>Spatial risk models</li><li>Shoreline and tide pipelines</li></ul><div class="price-row"><span class="price"><small>Founding</small>$19</span><a class="btn btn-teal btn-sm" href="https://azuhanjun.gumroad.com/l/lynhoq" target="_blank" rel="noopener">Buy on Gumroad</a></div></article>
+<article class="card product-card" data-cat="pro"><p class="tag">Kit 05 · Pro bundle</p><h3>Web3 On-Chain Risk Analytics Pro</h3><p>Wallet risk scoring, anomaly detection, and on-chain feature engineering for DeFi and NFT data.</p><ul><li>Wallet risk scoring</li><li>Anomaly detection</li></ul><div class="price-row"><span class="price"><small>Founding</small>$19</span><a class="btn btn-teal btn-sm" href="https://azuhanjun.gumroad.com/l/stcavk" target="_blank" rel="noopener">Buy on Gumroad</a></div></article>
+<article class="card product-card" data-cat="asia"><p class="tag">Kit 06 · China / Asia</p><h3>China / Asia Market Entry Starter Kit</h3><p>Localization feedback, channel fit, and payment-route checklists for selling digital products into China and Asia.</p><ul><li>Channel and payment checklists</li><li>Localization review frame</li></ul><div class="price-row"><span class="price"><small>Founding</small>$9</span><a class="btn btn-teal btn-sm" href="https://azuhanjun.gumroad.com/l/rqlky" target="_blank" rel="noopener">Buy on Gumroad</a></div></article>
+<article class="card product-card" data-cat="ml"><p class="tag">Kit 07 · Engineering</p><h3>Full-Stack ML Engineering Starter Kit</h3><p>End-to-end ML service scaffolding: data pipelines, model APIs, and deployment checklists.</p><ul><li>Model API scaffold</li><li>Deployment checklist</li></ul><div class="price-row"><span class="price"><small>Founding</small>$9</span><a class="btn btn-teal btn-sm" href="https://azuhanjun.gumroad.com/l/udiwnc" target="_blank" rel="noopener">Buy on Gumroad</a></div></article>
+<article class="card product-card" data-cat="ml"><p class="tag">Kit 08 · Mini-project</p><h3>Air Quality ML Mini-Project</h3><p>A compact, complete LASSO air-quality modeling project: data cleaning, feature selection, and honest test metrics.</p><ul><li>Complete worked project</li><li>Train and test reporting</li></ul><div class="price-row"><span class="price"><small>Founding</small>$5</span><a class="btn btn-teal btn-sm" href="https://azuhanjun.gumroad.com/l/nthnzo" target="_blank" rel="noopener">Buy on Gumroad</a></div></article>
+</div>
+<p class="note">All 8 products are delivered instantly by Gumroad. Prices shown are founding prices in USD. Signed AZU.</p>
+<div class="banner" style="margin-top:48px"><div><h2>Need it adapted to your data?</h2><p>Every kit pairs with a fixed-scope service tier, from $49.</p></div><a class="btn btn-teal" href="#/services">View services</a></div>
+</div></section>
+</div>
+<!-- ============ SERVICES ============ -->
+<div class="page" data-page="services">
+<section class="page-hero"><div class="wrap"><p class="eyebrow">Services · Fixed scope · Founding rates</p><h1>Engineering services, <em>priced up front.</em></h1><p class="lede">Five tiers from $49 to $199. You approve scope, deliverables, and price before work begins. Built for independent teams in China, Asia, and worldwide.</p></div></section>
+<section class="blk"><div class="wrap">
+<div class="ptable">
+<div class="prow"><h3>ML Modeling and Time-Series Forecasting</h3><p>Regression, classification, and forecasting models with train/test validation and a written readout.</p><span class="price"><small>Founding</small>$49</span><a class="btn btn-dark btn-sm" href="https://www.fiverr.com/s/YReb4vB" target="_blank" rel="noopener">Book on Fiverr</a></div>
+<div class="prow"><h3>Control Optimization and MPC</h3><p>Model predictive control design and constrained optimization for energy, building, and process systems.</p><span class="price"><small>Founding</small>$79</span><a class="btn btn-dark btn-sm" href="https://www.fiverr.com/s/YReb4vB" target="_blank" rel="noopener">Book on Fiverr</a></div>
+<div class="prow"><h3>Data Science and Statistical Analysis</h3><p>Exploratory analysis, hypothesis testing, and reproducible Python or R reporting pipelines.</p><span class="price"><small>Founding</small>$99</span><a class="btn btn-dark btn-sm" href="https://www.fiverr.com/s/YReb4vB" target="_blank" rel="noopener">Book on Fiverr</a></div>
+<div class="prow"><h3>Geospatial Analytics and GIS</h3><p>Spatial risk modeling, shoreline change analysis, and environmental data pipelines with GeoPandas.</p><span class="price"><small>Founding</small>$149</span><a class="btn btn-dark btn-sm" href="https://azuhanjun.gumroad.com/l/lynhoq" target="_blank" rel="noopener">Start via Gumroad</a></div>
+<div class="prow"><h3>Web3 On-Chain Risk Analytics</h3><p>Wallet risk scoring, anomaly detection, and on-chain feature engineering for DeFi and NFT datasets.</p><span class="price"><small>Founding</small>$199</span><a class="btn btn-dark btn-sm" href="https://azuhanjun.gumroad.com/l/stcavk" target="_blank" rel="noopener">Start via Gumroad</a></div>
+</div>
+<div class="grid2" style="margin-top:28px">
+<article class="card"><p class="tag">China / Asia advisory</p><h3>Selling into China and Asia</h3><p>Localization feedback, channel fit, and payment-route planning for digital products, based on the China / Asia Market Entry Starter Kit.</p><div class="price-row"><span class="price"><small>Starter kit</small>$9</span><a class="btn btn-teal btn-sm" href="https://azuhanjun.gumroad.com/l/rqlky" target="_blank" rel="noopener">Get the kit</a></div></article>
+<article class="card"><p class="tag">How pricing works</p><h3>Founding rates, honestly labeled</h3><p>Rates are low while the studio catalog grows. Scope is fixed in writing, regional payment route is confirmed first, and the quoted price does not move mid-project.</p><div class="price-row"><span class="price"><small>Range</small>$49–$199</span><a class="btn btn-line btn-sm" href="#/contact">Ask AZU</a></div></article>
+</div></div></section>
+<section class="blk dark"><div class="wrap">
+<p class="kicker">Delivery</p><h2 style="margin-bottom:36px">From scope to <span class="serif">shipped.</span></h2>
+<div class="grid4">
+<div class="step"><b>01</b><h3>Scope in writing</h3><p>Problem, data, deliverable, price, and deadline on one page.</p></div>
+<div class="step"><b>02</b><h3>Baseline first</h3><p>A measurable baseline, so improvement is a number, not an adjective.</p></div>
+<div class="step"><b>03</b><h3>Reproducible build</h3><p>Python or R code you can rerun, with validation included.</p></div>
+<div class="step"><b>04</b><h3>Documented handoff</h3><p>English documentation and a result you can check in public.</p></div>
+</div></div></section>
+</div>
+<!-- ============ CASES ============ -->
+<div class="page" data-page="cases">
+<section class="page-hero"><div class="wrap"><p class="eyebrow">Cases · Measured results</p><h1>Work with <em>numbers attached.</em></h1><p class="lede">Selected modeling and control studies. Metrics are reported with their baselines, and past project results are not a guarantee for a new dataset.</p></div></section>
+<section class="blk"><div class="wrap"><div class="grid3">
+<article class="card"><p class="metric">-34.5%</p><p class="tag">Control · MPC</p><h3>Smart building model predictive control</h3><p>Thermal-dynamics MPC cut control error to 0.03792 against a 0.05787 baseline, a 34.5% improvement, using constrained optimization with SciPy.</p><ul><li>Thermal dynamics model</li><li>Constrained MPC formulation</li><li>Baseline-reported error</li></ul></article>
+<article class="card"><p class="metric">R² 0.94</p><p class="tag">ML · Environment</p><h3>Air-quality LASSO modeling</h3><p>LASSO regression on environmental sensor data reached R² 0.94 on training data and 0.82 on held-out test data, with feature selection kept interpretable.</p><ul><li>Feature selection with LASSO</li><li>Honest train / test split</li><li>Reproducible pipeline</li></ul></article>
+<article class="card"><p class="metric">GIS</p><p class="tag">Geospatial · Risk</p><h3>Spatial risk and shoreline change</h3><p>GeoPandas pipelines combining satellite shoreline extraction with NOAA tide records to map spatial risk over time.</p><ul><li>Satellite shoreline extraction</li><li>NOAA tide data integration</li><li>Spatial risk mapping</li></ul></article>
+</div>
+<div class="banner" style="margin-top:52px"><div><h2>Your baseline could be next.</h2><p>Start with a kit, or book a fixed-scope tier and get a measured result.</p></div><div class="cta-row" style="margin-top:0"><a class="btn btn-teal" href="#/services">Book a service</a><a class="btn btn-ghost" href="#/products">Browse kits</a></div></div>
+</div></section>
+</div>
+<!-- ============ ABOUT ============ -->
+<div class="page" data-page="about">
+<section class="page-hero"><div class="wrap"><p class="eyebrow">About · Independent studio</p><h1>One studio. <em>Signed AZU.</em></h1><p class="lede">AZU is an independent ML modeling and control optimization studio. Practical delivery, technical rigor, and environmental focus — with code and models that ship live and stay checkable.</p></div></section>
+<section class="blk"><div class="wrap">
+<div class="grid3">
+<article class="card"><p class="tag">Value 01</p><h3>Practical delivery</h3><p>Ready-to-run kits and fixed-scope services. If it cannot be rerun, it is not delivered.</p></article>
+<article class="card"><p class="tag">Value 02</p><h3>Technical rigor</h3><p>Baselines before claims, held-out metrics, and reproducible Python and R workflows.</p></article>
+<article class="card"><p class="tag">Value 03</p><h3>Environmental focus</h3><p>Building energy control, air-quality modeling, and shoreline risk are core case work.</p></article>
+</div>
+<div class="grid2" style="margin-top:20px">
+<article class="card"><p class="tag">Stack</p><h3>Tools of the studio</h3><p>Python, R, scikit-learn, XGBoost, SciPy, and GeoPandas for modeling and control. Gumroad for products, Fiverr for services, GitHub for public code, and a Tokyo node serving this site.</p></article>
+<article class="card"><p class="tag">Brand</p><h3>Deep navy and teal</h3><p>The AZU identity pairs a deep navy canvas with teal signal color and warm paper — celestial precision, vector informatics, and quantitative geometry, kept restrained.</p></article>
+</div>
+<p class="note">Independent studio, English deliverables, async across Asia time zones. Signed AZU.</p>
+</div></section>
+</div>
+<!-- ============ CONTACT ============ -->
+<div class="page" data-page="contact">
+<section class="page-hero"><div class="wrap"><p class="eyebrow">Contact · Async first</p><h1>Start where <em>you already are.</em></h1><p class="lede">Buy a kit, book a service, inspect the code, or check the live node. Every route below is public and checkable before you spend anything.</p></div></section>
+<section class="blk"><div class="wrap"><div class="grid2">
+<article class="card"><p class="tag">Products</p><h3>Gumroad store</h3><p>All 8 digital products with instant delivery, $5–$19 founding prices.</p><div class="price-row"><span class="price">$5–$19</span><a class="btn btn-teal btn-sm" href="https://azuhanjun.gumroad.com/" target="_blank" rel="noopener">Open Gumroad</a></div></article>
+<article class="card"><p class="tag">Services</p><h3>Fiverr</h3><p>Book ML modeling, MPC, and data science tiers from $49 with fixed scope.</p><div class="price-row"><span class="price">$49+</span><a class="btn btn-dark btn-sm" href="https://www.fiverr.com/s/YReb4vB" target="_blank" rel="noopener">Open Fiverr</a></div></article>
+<article class="card"><p class="tag">Code</p><h3>GitHub</h3><p>Public repositories and this site source, under the AZU account.</p><div class="price-row"><span class="price">Open</span><a class="btn btn-line btn-sm" href="https://github.com/2002111hhj" target="_blank" rel="noopener">Open GitHub</a></div></article>
+<article class="card"><p class="tag">Live proof</p><h3>Tokyo node health demo</h3><p>The public health endpoint for the node serving this site. Check it before you buy.</p><div class="price-row"><span class="price">Live</span><a class="btn btn-line btn-sm" href="/api/health">Run health check</a></div></article>
+</div>
+<p class="note">China / Asia inquiries: start with the China / Asia Market Entry Starter Kit on Gumroad, then continue async. Signed AZU.</p>
+</div></section>
+</div>
 </main>
-
-<footer class="site-footer">
-  <div class="wrap">
-    <div class="footer-inner">
-      <div>
-        <p class="footer-name">AZU</p>
-        <p class="footer-line">ML modeling and control optimization engineer · environmental modeling researcher. Field data by day, shipped software — and on-chain dashboards — by night.</p>
-      </div>
-      <nav class="footer-links" aria-label="Elsewhere">
-        <a href="https://azuhanjun.gumroad.com/" target="_blank" rel="noopener">Gumroad</a>
-        <a href="https://github.com/2002111hhj" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://x.com/AZU_hanjun" target="_blank" rel="noopener">X</a>
-      </nav>
-    </div>
-    <div class="footer-base">
-      <span>© 2026 AZU</span>
-      <span>Built by hand — HTML, CSS, JavaScript. No template.</span>
-    </div>
-  </div>
+<footer>
+<div class="wrap">
+<div class="fgrid">
+<div class="fbrand"><a class="logo" href="#/home"><svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6 58 32 32 58 6 32Z" fill="none" stroke="#14b8a6" stroke-width="4"/><circle cx="32" cy="32" r="6" fill="#6bd8cb"/></svg><span>AZU<small>ML · CONTROL · ASIA</small></span></a><p>Independent ML modeling and control optimization studio. Products, services, and case evidence for China, Asia, and worldwide teams.</p></div>
+<div><h4>Site</h4><a href="#/home">Home</a><a href="#/products">Products</a><a href="#/services">Services</a><a href="#/cases">Cases</a><a href="#/about">About</a><a href="#/contact">Contact</a></div>
+<div><h4>Buy and book</h4><a href="https://azuhanjun.gumroad.com/" target="_blank" rel="noopener">Gumroad store</a><a href="https://www.fiverr.com/s/YReb4vB" target="_blank" rel="noopener">Fiverr services</a><a href="#/products">8 digital products</a><a href="#/services">Service pricing</a></div>
+<div><h4>Verify</h4><a href="https://github.com/2002111hhj" target="_blank" rel="noopener">GitHub</a><a href="/api/health">Live health demo</a><a href="#/cases">Case numbers</a></div>
+</div>
+<div class="fbot"><span>© <span id="year">2026</span> AZU · ML modeling and control optimization</span><span class="sig">AZU — Tokyo node · Signed AZU</span></div>
+</div>
 </footer>
-
-<noscript>
-  <style>
-    .reveal { opacity: 1 !important; transform: none !important; }
-    .draw-line { stroke-dashoffset: 0 !important; }
-    .work-chart .bar { transform: none !important; }
-    .work-chart .pt { opacity: 1 !important; }
-    .service-body { grid-template-rows: 1fr !important; }
-    .hero h1 .line > span, .hero-sub, .hero-cta, .hero-edu, .hero-panel-row { animation: none !important; }
-  </style>
-</noscript>
-
 <script>
-(function () {
-  'use strict';
-
-  var reduceMotion = false;
-  try {
-    reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  } catch (e) { reduceMotion = false; }
-  var finePointer = false;
-  try {
-    finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-  } catch (e) { finePointer = false; }
-
-  /* ---------- header + scroll progress ---------- */
-  (function () {
-    var header = document.getElementById('siteHeader');
-    var progress = document.getElementById('progress');
-    var ticking = false;
-    function update() {
-      ticking = false;
-      var y = window.scrollY || window.pageYOffset || 0;
-      if (header) header.classList.toggle('scrolled', y > 24);
-      if (progress) {
-        var max = document.documentElement.scrollHeight - window.innerHeight;
-        var t = max > 0 ? Math.min(1, Math.max(0, y / max)) : 0;
-        progress.style.transform = 'scaleX(' + t + ')';
-      }
-    }
-    window.addEventListener('scroll', function () {
-      if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
-    }, { passive: true });
-    update();
-  })();
-
-  /* ---------- marquee: duplicate track for a continuous loop ---------- */
-  (function () {
-    var track = document.getElementById('marqueeTrack');
-    if (track) track.innerHTML += track.innerHTML;
-  })();
-
-  /* ---------- starfield ---------- */
-  function starfield(canvas, opts) {
-    if (!canvas || !canvas.getContext) return null;
-    var ctx = canvas.getContext('2d');
-    if (!ctx) return null;
-    opts = opts || {};
-    var density = opts.density || 0.00016;   // stars per px^2
-    var shooting = opts.shooting !== false;
-    var W = 0, H = 0, stars = [], meteors = [], raf = null;
-    var mx = 0.5, my = 0.5, tx = 0.5, ty = 0.5; // parallax targets
-    var running = true, lastMeteor = 0;
-
-    function resize() {
-      var rect = canvas.parentElement.getBoundingClientRect();
-      W = Math.max(50, Math.round(rect.width));
-      H = Math.max(50, Math.round(rect.height));
-      var dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = Math.round(W * dpr);
-      canvas.height = Math.round(H * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      seed();
-      if (reduceMotion) draw(0);
-    }
-    function seed() {
-      var count = Math.round(W * H * density);
-      count = Math.max(60, Math.min(count, 420));
-      stars = [];
-      for (var i = 0; i < count; i++) {
-        var depth = Math.random();              // 0 far .. 1 near
-        stars.push({
-          x: Math.random() * W,
-          y: Math.random() * H,
-          r: 0.4 + depth * 1.5,
-          depth: depth,
-          base: 0.35 + Math.random() * 0.65,
-          phase: Math.random() * Math.PI * 2,
-          speed: 0.4 + Math.random() * 1.4,
-          warm: Math.random() < 0.14
-        });
-      }
-    }
-    function spawnMeteor(now) {
-      var sx = W * (0.25 + Math.random() * 0.65);
-      var sy = H * Math.random() * 0.35;
-      var ang = Math.PI * (0.78 + Math.random() * 0.08); // down-left
-      var sp = 620 + Math.random() * 380;                // px/s
-      meteors.push({
-        x: sx, y: sy,
-        vx: Math.cos(ang) * sp, vy: -Math.sin(ang) * sp * -1,
-        born: now, life: 900 + Math.random() * 500
-      });
-      lastMeteor = now;
-    }
-    function draw(now) {
-      ctx.clearRect(0, 0, W, H);
-      mx += (tx - mx) * 0.045;
-      my += (ty - my) * 0.045;
-      var ox = (mx - 0.5), oy = (my - 0.5);
-      for (var i = 0; i < stars.length; i++) {
-        var s = stars[i];
-        var tw = reduceMotion ? 1 : 0.72 + 0.28 * Math.sin(s.phase + now * 0.001 * s.speed);
-        var a = s.base * tw;
-        var px = s.x - ox * 26 * s.depth;
-        var py = s.y - oy * 16 * s.depth;
-        if (px < -3) px += W + 6; else if (px > W + 3) px -= W + 6;
-        if (py < -3) py += H + 6; else if (py > H + 3) py -= H + 6;
-        ctx.beginPath();
-        ctx.arc(px, py, s.r, 0, Math.PI * 2);
-        ctx.fillStyle = s.warm
-          ? 'rgba(255, 236, 200, ' + a.toFixed(3) + ')'
-          : 'rgba(226, 236, 250, ' + a.toFixed(3) + ')';
-        ctx.fill();
-        if (s.depth > 0.93) { // a few bright stars get a soft halo + cross sparkle
-          ctx.beginPath();
-          ctx.arc(px, py, s.r * 3.4, 0, Math.PI * 2);
-          ctx.fillStyle = 'rgba(190, 220, 255, ' + (a * 0.10).toFixed(3) + ')';
-          ctx.fill();
-          ctx.strokeStyle = 'rgba(226, 236, 250, ' + (a * 0.5).toFixed(3) + ')';
-          ctx.lineWidth = 1;
-          var L = 7 + 3 * tw;
-          ctx.beginPath();
-          ctx.moveTo(px - L, py); ctx.lineTo(px + L, py);
-          ctx.moveTo(px, py - L); ctx.lineTo(px, py + L);
-          ctx.stroke();
-        }
-      }
-      // meteors
-      for (var m = meteors.length - 1; m >= 0; m--) {
-        var mt = meteors[m];
-        var age = now - mt.born;
-        if (age > mt.life) { meteors.splice(m, 1); continue; }
-        var t = age / 1000;
-        var hx = mt.x + mt.vx * t;
-        var hy = mt.y + Math.abs(mt.vy) * t;
-        var fade = Math.sin(Math.PI * Math.min(1, age / mt.life));
-        var tail = 130;
-        var mag = Math.sqrt(mt.vx * mt.vx + mt.vy * mt.vy) || 1;
-        var ex = hx - (mt.vx / mag) * tail;
-        var ey = hy - (Math.abs(mt.vy) / mag) * tail;
-        var grad = ctx.createLinearGradient(hx, hy, ex, ey);
-        grad.addColorStop(0, 'rgba(240, 248, 255, ' + (0.9 * fade).toFixed(3) + ')');
-        grad.addColorStop(1, 'rgba(240, 248, 255, 0)');
-        ctx.strokeStyle = grad;
-        ctx.lineWidth = 1.8;
-        ctx.lineCap = 'round';
-        ctx.beginPath();
-        ctx.moveTo(hx, hy);
-        ctx.lineTo(ex, ey);
-        ctx.stroke();
-        ctx.beginPath();
-        ctx.arc(hx, hy, 1.9, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(255,255,255,' + (0.95 * fade).toFixed(3) + ')';
-        ctx.fill();
-      }
-    }
-    function loop(now) {
-      if (!running) { raf = null; return; }
-      if (shooting && !reduceMotion && now - lastMeteor > 3800 + Math.random() * 4200 && meteors.length < 2) {
-        spawnMeteor(now);
-      }
-      draw(now);
-      raf = window.requestAnimationFrame(loop);
-    }
-    function start() {
-      if (reduceMotion) { draw(0); return; }
-      if (!raf && running) raf = window.requestAnimationFrame(loop);
-    }
-
-    resize();
-    start();
-
-    if (typeof ResizeObserver !== 'undefined') {
-      var ro = new ResizeObserver(function () { resize(); });
-      ro.observe(canvas.parentElement);
-    } else {
-      window.addEventListener('resize', resize);
-    }
-    if (typeof IntersectionObserver !== 'undefined' && !reduceMotion) {
-      var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (en) {
-          running = en.isIntersecting;
-          if (running) start();
-        });
-      }, { threshold: 0.02 });
-      io.observe(canvas);
-    }
-    document.addEventListener('visibilitychange', function () {
-      running = !document.hidden;
-      if (running) start();
-    });
-
-    return {
-      setPointer: function (nx, ny) { tx = nx; ty = ny; }
-    };
-  }
-
-  var heroStars = starfield(document.getElementById('stars'), { density: 0.00017, shooting: true });
-  starfield(document.getElementById('stars2'), { density: 0.00013, shooting: false });
-
-  /* hero pointer: parallax + glow */
-  (function () {
-    var hero = document.querySelector('.hero');
-    var glow = document.getElementById('heroGlow');
-    if (!hero || !finePointer || reduceMotion) return;
-    var raf = null, px = 0, py = 0;
-    hero.addEventListener('pointermove', function (e) {
-      var rect = hero.getBoundingClientRect();
-      px = e.clientX - rect.left;
-      py = e.clientY - rect.top;
-      if (heroStars) heroStars.setPointer(px / rect.width, py / rect.height);
-      if (!raf) {
-        raf = window.requestAnimationFrame(function () {
-          raf = null;
-          if (glow) glow.style.transform = 'translate(' + (px - 280) + 'px,' + (py - 280) + 'px)';
-        });
-      }
-    }, { passive: true });
-  })();
-
-  /* ---------- magnetic buttons ---------- */
-  (function () {
-    if (!finePointer || reduceMotion) return;
-    var btns = document.querySelectorAll('.magnetic');
-    Array.prototype.forEach.call(btns, function (btn) {
-      btn.addEventListener('pointermove', function (e) {
-        var r = btn.getBoundingClientRect();
-        var dx = e.clientX - (r.left + r.width / 2);
-        var dy = e.clientY - (r.top + r.height / 2);
-        btn.style.transform = 'translate(' + dx * 0.16 + 'px,' + dy * 0.22 + 'px)';
-      }, { passive: true });
-      btn.addEventListener('pointerleave', function () {
-        btn.style.transition = 'transform .45s cubic-bezier(.22,.61,.36,1)';
-        btn.style.transform = '';
-        window.setTimeout(function () { btn.style.transition = ''; }, 460);
-      });
-    });
-  })();
-
-  /* ---------- scroll reveal (staggered) ---------- */
-  (function () {
-    var els = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
-    if (!els.length) return;
-    var counts = new Map();
-    els.forEach(function (el) {
-      var parent = el.parentElement;
-      var idx = counts.get(parent) || 0;
-      counts.set(parent, idx + 1);
-      el.style.transitionDelay = Math.min(idx * 80, 400) + 'ms';
-    });
-    if (typeof IntersectionObserver === 'undefined' || reduceMotion) {
-      els.forEach(function (el) { el.classList.add('is-visible'); });
-      return;
-    }
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (en.isIntersecting) {
-          en.target.classList.add('is-visible');
-          io.unobserve(en.target);
-        }
-      });
-    }, { rootMargin: '0px 0px -6% 0px', threshold: 0.06 });
-    els.forEach(function (el) { io.observe(el); });
-    window.setTimeout(function () {
-      els.forEach(function (el) { el.classList.add('is-visible'); });
-    }, 4500);
-  })();
-
-  /* ---------- count up ---------- */
-  (function () {
-    var nums = Array.prototype.slice.call(document.querySelectorAll('[data-count]'));
-    if (!nums.length) return;
-    function animate(el) {
-      var target = parseFloat(el.getAttribute('data-count'));
-      if (isNaN(target)) return;
-      if (reduceMotion) { el.textContent = String(target); return; }
-      var duration = 1600, start = null;
-      function step(ts) {
-        if (start === null) start = ts;
-        var t = Math.min(1, (ts - start) / duration);
-        var eased = 1 - Math.pow(1 - t, 4);
-        el.textContent = String(Math.round(target * eased));
-        if (t < 1) window.requestAnimationFrame(step);
-        else el.textContent = String(target);
-      }
-      window.requestAnimationFrame(step);
-    }
-    if (typeof IntersectionObserver === 'undefined') { nums.forEach(animate); return; }
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (en.isIntersecting) { animate(en.target); io.unobserve(en.target); }
-      });
-    }, { threshold: 0.4 });
-    nums.forEach(function (el) { io.observe(el); });
-  })();
-
-  /* ---------- services accordion ---------- */
-  (function () {
-    var rows = Array.prototype.slice.call(document.querySelectorAll('.service-row'));
-    rows.forEach(function (row) {
-      var btn = row.querySelector('.service-btn');
-      if (!btn) return;
-      btn.addEventListener('click', function () {
-        var willOpen = !row.classList.contains('open');
-        rows.forEach(function (r) {
-          r.classList.remove('open');
-          var b = r.querySelector('.service-btn');
-          if (b) b.setAttribute('aria-expanded', 'false');
-        });
-        if (willOpen) {
-          row.classList.add('open');
-          btn.setAttribute('aria-expanded', 'true');
-        }
-      });
-    });
-  })();
-
-  /* ---------- hero chart (dark panel) ---------- */
-  (function () {
-    var canvas = document.getElementById('viz');
-    if (!canvas || !canvas.getContext) return;
-    var ctx = canvas.getContext('2d');
-    if (!ctx) return;
-    var wrap = canvas.parentElement;
-    var tip = document.getElementById('vizTip');
-    var foot = document.getElementById('vizFoot');
-    if (!wrap) return;
-
-    var DATA = [
-      { w: 1, e: 18 }, { w: 1, e: 26 },
-      { w: 2, e: 22 }, { w: 2, e: 34 },
-      { w: 3, e: 30 }, { w: 3, e: 41 }, { w: 3, e: 52, label: true },
-      { w: 4, e: 44 }, { w: 4, e: 58 },
-      { w: 5, e: 50 }, { w: 5, e: 63 }, { w: 5, e: 71 },
-      { w: 6, e: 60 }, { w: 6, e: 74 },
-      { w: 7, e: 66 }, { w: 7, e: 79 }, { w: 7, e: 88, label: true },
-      { w: 8, e: 72 }, { w: 8, e: 86 },
-      { w: 9, e: 80 }, { w: 9, e: 93 },
-      { w: 10, e: 88 }, { w: 10, e: 101 },
-      { w: 11, e: 95 }, { w: 11, e: 108, label: true },
-      { w: 12, e: 102 }
-    ];
-    var PAD = { l: 46, r: 18, t: 18, b: 32 };
-    var XMIN = 0.5, XMAX = 12.5, YMIN = 0, YMAX = 120;
-    var FONT = '13px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
-    var ACCENT = '#2dd4bf';
-    var W = 0, H = 0, plotW = 0, plotH = 0;
-    var hovered = -1;
-    var progress = reduceMotion ? 1 : 0;
-    var startTime = 0;
-
-    var n = DATA.length, sx = 0, sy = 0, sxx = 0, sxy = 0, i;
-    for (i = 0; i < n; i++) {
-      sx += DATA[i].w; sy += DATA[i].e;
-      sxx += DATA[i].w * DATA[i].w; sxy += DATA[i].w * DATA[i].e;
-    }
-    var denom = n * sxx - sx * sx;
-    var slope = denom ? (n * sxy - sx * sy) / denom : 0;
-    var intercept = (sy - slope * sx) / n;
-
-    function clamp(v, lo, hi) { return v < lo ? lo : (v > hi ? hi : v); }
-    function xOf(w) { return PAD.l + ((w - XMIN) / (XMAX - XMIN)) * plotW; }
-    function yOf(v) { return PAD.t + plotH - ((v - YMIN) / (YMAX - YMIN)) * plotH; }
-
-    function layout() {
-      var rect = wrap.getBoundingClientRect();
-      W = Math.round(rect.width) || 320;
-      H = Math.round(rect.height) || 260;
-      var dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = Math.round(W * dpr);
-      canvas.height = Math.round(H * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      plotW = Math.max(24, W - PAD.l - PAD.r);
-      plotH = Math.max(24, H - PAD.t - PAD.b);
-    }
-
-    function draw() {
-      if (!W || !H) return;
-      plotW = Math.max(24, W - PAD.l - PAD.r);
-      plotH = Math.max(24, H - PAD.t - PAD.b);
-      ctx.clearRect(0, 0, W, H);
-
-      var xTicks = [1, 3, 5, 7, 9, 11];
-      var yTicks = [0, 30, 60, 90, 120];
-      var ti, x, y;
-
-      ctx.lineWidth = 1;
-      ctx.font = FONT;
-      ctx.textBaseline = 'middle';
-      ctx.textAlign = 'right';
-      for (ti = 0; ti < yTicks.length; ti++) {
-        y = yOf(yTicks[ti]);
-        ctx.beginPath();
-        ctx.moveTo(PAD.l, y);
-        ctx.lineTo(PAD.l + plotW, y);
-        ctx.strokeStyle = yTicks[ti] === 0 ? 'rgba(235,240,248,.22)' : 'rgba(235,240,248,.08)';
-        ctx.stroke();
-        ctx.fillStyle = 'rgba(220,230,245,.55)';
-        ctx.fillText(String(yTicks[ti]), PAD.l - 10, y);
-      }
-      for (ti = 0; ti < xTicks.length; ti++) {
-        x = xOf(xTicks[ti]);
-        ctx.beginPath();
-        ctx.moveTo(x, PAD.t);
-        ctx.lineTo(x, PAD.t + plotH);
-        ctx.strokeStyle = 'rgba(235,240,248,.05)';
-        ctx.stroke();
-      }
-      ctx.beginPath();
-      ctx.moveTo(PAD.l, PAD.t);
-      ctx.lineTo(PAD.l, PAD.t + plotH);
-      ctx.strokeStyle = 'rgba(235,240,248,.22)';
-      ctx.stroke();
-
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'top';
-      ctx.fillStyle = 'rgba(220,230,245,.55)';
-      for (ti = 0; ti < xTicks.length; ti++) {
-        ctx.fillText('W' + xTicks[ti], xOf(xTicks[ti]), PAD.t + plotH + 10);
-      }
-
-      // area under trend (very subtle)
-      var lineT = reduceMotion ? 1 : clamp((progress - 0.2) / 0.8, 0, 1);
-      if (lineT > 0) {
-        var yStart = intercept + slope * 1;
-        var yEnd = intercept + slope * 12;
-        ctx.save();
-        ctx.beginPath();
-        ctx.rect(0, 0, PAD.l + plotW * lineT + 2, H);
-        ctx.clip();
-        ctx.beginPath();
-        ctx.moveTo(xOf(1), yOf(yStart));
-        ctx.lineTo(xOf(12), yOf(yEnd));
-        ctx.lineTo(xOf(12), yOf(0));
-        ctx.lineTo(xOf(1), yOf(0));
-        ctx.closePath();
-        ctx.fillStyle = 'rgba(45, 212, 191, .07)';
-        ctx.fill();
-        ctx.beginPath();
-        ctx.moveTo(xOf(1), yOf(yStart));
-        ctx.lineTo(xOf(12), yOf(yEnd));
-        ctx.strokeStyle = ACCENT;
-        ctx.lineWidth = 2.2;
-        ctx.lineCap = 'round';
-        ctx.stroke();
-        ctx.restore();
-      }
-
-      for (i = 0; i < n; i++) {
-        var pt = DATA[i];
-        var threshold = (i / n) * 0.55;
-        var alpha = clamp((progress - threshold) / 0.45, 0, 1);
-        if (alpha <= 0) continue;
-        var px = xOf(pt.w), py = yOf(pt.e);
-        ctx.beginPath();
-        ctx.arc(px, py, 4.2, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(45, 212, 191, ' + (0.62 * alpha).toFixed(3) + ')';
-        ctx.fill();
-        if (pt.label && alpha > 0.85 && i !== hovered) {
-          ctx.font = FONT;
-          ctx.fillStyle = 'rgba(220,230,245,.72)';
-          ctx.textAlign = 'center';
-          ctx.textBaseline = 'bottom';
-          ctx.fillText(String(pt.e), px, py - 10);
-        }
-      }
-
-      if (hovered >= 0 && hovered < n) {
-        var hp = DATA[hovered];
-        var hx = xOf(hp.w), hy = yOf(hp.e);
-        ctx.save();
-        ctx.beginPath();
-        ctx.setLineDash([3, 5]);
-        ctx.moveTo(hx, PAD.t);
-        ctx.lineTo(hx, PAD.t + plotH);
-        ctx.strokeStyle = 'rgba(45,212,191,.35)';
-        ctx.lineWidth = 1;
-        ctx.stroke();
-        ctx.restore();
-        ctx.beginPath();
-        ctx.arc(hx, hy, 10, 0, Math.PI * 2);
-        ctx.strokeStyle = 'rgba(45,212,191,.55)';
-        ctx.lineWidth = 1.5;
-        ctx.stroke();
-        ctx.beginPath();
-        ctx.arc(hx, hy, 4.8, 0, Math.PI * 2);
-        ctx.fillStyle = ACCENT;
-        ctx.fill();
-        ctx.font = FONT;
-        ctx.fillStyle = '#eef2f8';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'bottom';
-        ctx.fillText(String(hp.e), hx, hy - 16);
-      }
-    }
-
-    function updateTip() {
-      if (hovered < 0 || hovered >= n) {
-        if (tip) tip.style.opacity = '0';
-        if (foot) foot.textContent = 'Interactive preview · sample dataset';
-        return;
-      }
-      var pt = DATA[hovered];
-      if (tip) {
-        tip.innerHTML = '<span class="tip-k">Week ' + pt.w + '</span><span class="tip-v">' + pt.e + ' entries</span>';
-        var tw = tip.offsetWidth || 110;
-        var th = tip.offsetHeight || 46;
-        var px = xOf(pt.w), py = yOf(pt.e);
-        var left = Math.min(Math.max(px, tw / 2 + 2), W - tw / 2 - 2);
-        var top = py - th - 16;
-        if (top < 0) top = py + 18;
-        if (top + th > H) top = Math.max(0, H - th - 4);
-        tip.style.left = left + 'px';
-        tip.style.top = top + 'px';
-        tip.style.opacity = '1';
-      }
-      if (foot) foot.textContent = 'Week ' + pt.w + ' · ' + pt.e + ' entries';
-    }
-
-    function onMove(e) {
-      if (!W || !H) return;
-      var rect = canvas.getBoundingClientRect();
-      var mx2 = e.clientX - rect.left;
-      var my2 = e.clientY - rect.top;
-      var best = -1, bestDist = 28 * 28;
-      for (var j = 0; j < n; j++) {
-        var dx = xOf(DATA[j].w) - mx2;
-        var dy = yOf(DATA[j].e) - my2;
-        var d = dx * dx + dy * dy;
-        if (d < bestDist) { bestDist = d; best = j; }
-      }
-      if (best !== hovered) {
-        hovered = best;
-        updateTip();
-        draw();
-      }
-    }
-    function clearHover() {
-      if (hovered === -1) return;
-      hovered = -1;
-      updateTip();
-      draw();
-    }
-    canvas.addEventListener('pointermove', onMove, { passive: true });
-    canvas.addEventListener('pointerdown', onMove, { passive: true });
-    canvas.addEventListener('pointerleave', clearHover, { passive: true });
-    canvas.addEventListener('pointercancel', clearHover, { passive: true });
-
-    function tick(ts) {
-      if (!startTime) startTime = ts;
-      var t = reduceMotion ? 1 : clamp((ts - startTime) / 1600, 0, 1);
-      progress = 1 - Math.pow(1 - t, 3);
-      draw();
-      if (t < 1) window.requestAnimationFrame(tick);
-    }
-
-    window.requestAnimationFrame(function () {
-      layout();
-      if (reduceMotion) { progress = 1; draw(); }
-      else window.requestAnimationFrame(tick);
-    });
-
-    if (typeof ResizeObserver !== 'undefined') {
-      var ro = new ResizeObserver(function () {
-        layout(); draw();
-        if (hovered >= 0) updateTip();
-      });
-      ro.observe(wrap);
-    } else {
-      window.addEventListener('resize', function () {
-        layout(); draw();
-        if (hovered >= 0) updateTip();
-      });
-    }
-  })();
-
+(function(){
+var titles={home:'AZU — ML Modeling and Control Optimization',products:'Products — AZU',services:'Services and Pricing — AZU',cases:'Cases — AZU',about:'About — AZU',contact:'Contact — AZU'};
+function route(){
+var h=(location.hash||'#/home').replace('#/','').split('?')[0];
+if(!titles[h])h='home';
+document.querySelectorAll('.page').forEach(function(p){p.classList.toggle('on',p.getAttribute('data-page')===h);});
+document.querySelectorAll('nav.main a').forEach(function(a){var on=a.getAttribute('data-route')===h;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+document.title=titles[h];
+var nav=document.getElementById('mainnav');nav.classList.remove('open');
+document.getElementById('burger').setAttribute('aria-expanded','false');
+window.scrollTo(0,0);reveal();
+}
+function reveal(){
+var els=document.querySelectorAll('.page.on .reveal:not(.in)');
+if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in');});return;}
+var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});},{threshold:.12});
+els.forEach(function(e){io.observe(e);});
+}
+document.getElementById('burger').addEventListener('click',function(){
+var nav=document.getElementById('mainnav');var open=nav.classList.toggle('open');
+this.setAttribute('aria-expanded',open?'true':'false');
+});
+document.querySelectorAll('.chip').forEach(function(chip){
+chip.addEventListener('click',function(){
+document.querySelectorAll('.chip').forEach(function(c){c.classList.remove('on');});
+chip.classList.add('on');
+var f=chip.getAttribute('data-filter');
+document.querySelectorAll('#product-grid .card').forEach(function(card){
+card.classList.toggle('hide',f!=='all'&&card.getAttribute('data-cat')!==f);
+});
+});
+});
+document.getElementById('year').textContent=new Date().getFullYear();
+if(window.fetch&&location.protocol.indexOf('http')===0){
+fetch('/api/health').then(function(r){if(r.ok)document.getElementById('health-label').textContent='Tokyo node · live';}).catch(function(){});
+}
+window.addEventListener('hashchange',route);
+route();
 })();
 </script>
-<div id=azu-tokyo-node style="font:13px system-ui;text-align:center;padding:14px;background:#0b1220;color:#cbd5e1">AZU - Tokyo node - <a style="color:#7dd3fc" href="/api/health">Live demo health</a> - <a style="color:#7dd3fc" href="https://azuhanjun.gumroad.com/">Gumroad</a></div></body>
+</body>
 </html>
