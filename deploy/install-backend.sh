@@ -11,6 +11,18 @@ SRC_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 install -d -o azu -g azu /opt/azu-api /var/lib/azu-api
 install -m 644 "$SRC_DIR/backend/app.py" /opt/azu-api/app.py
 install -m 644 "$SRC_DIR/backend/requirements.txt" /opt/azu-api/requirements.txt
+install -d /usr/local/sbin
+for f in "$SRC_DIR"/scripts/azu-*.sh "$SRC_DIR"/scripts/azu-*.py; do
+  [ -f "$f" ] && install -m 755 "$f" "/usr/local/sbin/$(basename "$f")"
+done
+# Static SEO files into site root (does not overwrite index.html here;
+# index.html ships via the existing Tokyo pull from main).
+if [ -d /var/www/azu ]; then
+  [ -f "$SRC_DIR/static/robots.txt" ] && install -m 644 "$SRC_DIR/static/robots.txt" /var/www/azu/robots.txt
+  [ -f "$SRC_DIR/static/sitemap.xml" ] && install -m 644 "$SRC_DIR/static/sitemap.xml" /var/www/azu/sitemap.xml
+fi
+[ -f "$SRC_DIR/deploy/logrotate-azu" ] && install -m 644 "$SRC_DIR/deploy/logrotate-azu" /etc/logrotate.d/azu
+[ -f "$SRC_DIR/deploy/nginx-azu-zones.conf" ] && install -m 644 "$SRC_DIR/deploy/nginx-azu-zones.conf" /etc/nginx/conf.d/azu-zones.conf
 
 if [ ! -x /opt/azu-api/.venv/bin/python ]; then
   python3 -m venv /opt/azu-api/.venv
@@ -26,7 +38,8 @@ fi
 
 install -m 644 "$SRC_DIR/deploy/azu-api.service" /etc/systemd/system/azu-api.service
 systemctl daemon-reload
-systemctl enable --now azu-api
+systemctl enable azu-api
+systemctl restart azu-api
 sleep 2
 curl -fsS http://127.0.0.1:8001/api/health
 echo
