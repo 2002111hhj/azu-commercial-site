@@ -136,7 +136,7 @@ footer h4{font-family:var(--sans);letter-spacing:.02em;text-transform:none;font-
 <a class="logo" href="#/home" aria-label="AZU home"><svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6 58 32 32 58 6 32Z" fill="none" stroke="#14b8a6" stroke-width="4"/><circle cx="32" cy="32" r="6" fill="#6bd8cb"/></svg><span>AZU<small>ML · CONTROL · ASIA</small></span></a>
 <button class="burger" id="burger" aria-expanded="false" aria-controls="mainnav">Menu</button>
 <nav class="main" id="mainnav" aria-label="Primary"><a href="#/home" data-route="home">Home</a><a href="#/products" data-route="products">Products</a><a href="#/services" data-route="services">Services</a><a href="#/cases" data-route="cases">Cases</a><a href="#/about" data-route="about">About</a><a href="#/contact" data-route="contact">Contact</a></nav>
-<div class="hcta"><button class="music" id="music" aria-pressed="false" title="Quiet Piano: sparse original piano melody, very soft strings, no lyrics. Opt-in only.">♪ Music</button><span class="status"><span class="dot"></span><span id="health-label">Tokyo node</span></span><a class="btn btn-teal btn-sm" href="https://azuhanjun.gumroad.com/" target="_blank" rel="noopener">Gumroad store</a></div>
+<div class="hcta"><button class="music" id="music" aria-pressed="false" title="Quiet Piano: sparse original piano melody with a bright sunshine tail, very soft strings, no lyrics. Opt-in only.">♪ Music</button><span class="status"><span class="dot"></span><span id="health-label">Tokyo node</span></span><a class="btn btn-teal btn-sm" href="https://azuhanjun.gumroad.com/" target="_blank" rel="noopener">Gumroad store</a></div>
 </div></header>
 <main id="app">
 <div class="page" data-page="home">
@@ -333,31 +333,35 @@ document.querySelectorAll('.chip').forEach(function(chip){chip.addEventListener(
 document.getElementById('year').textContent=new Date().getFullYear();
 if(window.fetch&&location.protocol.indexOf('http')===0){fetch('/api/health').then(function(r){if(r.ok)document.getElementById('health-label').textContent='Tokyo node · live';}).catch(function(){});}
 /* Quiet Piano: original sparse melody, gentle piano-ballad atmosphere only.
-   One piano-like voice + very weak string pad. No drums, guitar or music box.
-   Default off, no autoplay, no audio file. Signed AZU. */
+   Quiet nostalgic opening, then a bright sunshine tail: melody rises into
+   D major, timbre clears, pad opens slightly, then settles back to the start.
+   One piano-like voice + very weak string pad. No drums, guitar, music box
+   or lyrics. Default off, no autoplay, no audio file. Signed AZU. */
 var ctx=null,master=null,timer=null,nodes=[],musicOn=false,gen=0;
-var BEAT=60/66,LOOP=16*BEAT;
-var PADS=[[146.83,220,329.63],[123.47,185,293.66],[98,146.83,185],[110,164.81,196]];
-var NOTES=[[0.5,440,1],[1.5,329.63,1.5],[4,293.66,1],[5,329.63,0.75],[5.75,369.99,1.25],[8,440,1.25],[9.25,493.88,0.75],[10,369.99,1.5],[12,329.63,1],[13,293.66,2]];
-function piano(freq,t,dur){
+var BEAT=60/66,LOOP=24*BEAT;
+var PADS=[[146.83,220,329.63],[123.47,185,293.66],[98,146.83,185],[110,164.81,196],[146.83,185,293.66],[110,164.81,277.18]];
+var NOTES=[[0.5,440,1],[1.5,329.63,1.5],[4,293.66,1],[5,329.63,0.75],[5.75,369.99,1.25],[8,440,1.25],[9.25,493.88,0.75],[10,369.99,1.5],[12,329.63,1],[13,293.66,2],[16,293.66,0.75],[16.75,369.99,0.75],[17.5,440,0.75],[18.25,493.88,0.5],[18.75,587.33,1.25],[20,554.37,0.75],[20.75,493.88,0.75],[21.5,440,0.75],[22.25,369.99,0.5],[22.75,293.66,1.1]];
+function piano(freq,t,dur,bright){
  var o=ctx.createOscillator(),g=ctx.createGain(),f=ctx.createBiquadFilter();
- o.type='triangle';o.frequency.value=freq;f.type='lowpass';f.frequency.value=1800;f.Q.value=0.7;
- g.gain.setValueAtTime(0.0001,t);g.gain.linearRampToValueAtTime(0.14,t+0.008);
- g.gain.exponentialRampToValueAtTime(0.045,t+0.35);
- g.gain.setValueAtTime(0.045,Math.max(t+0.36,t+dur-0.02));
- g.gain.exponentialRampToValueAtTime(0.0001,t+dur+0.18);
- o.connect(f);f.connect(g);g.connect(master);o.start(t);o.stop(t+dur+0.25);nodes.push(o);
+ var peak=bright?0.16:0.13;
+ o.type='triangle';o.frequency.value=freq;f.type='lowpass';f.frequency.value=bright?2600:1750;f.Q.value=0.7;
+ g.gain.setValueAtTime(0.0001,t);g.gain.linearRampToValueAtTime(peak,t+(bright?0.008:0.02));
+ g.gain.exponentialRampToValueAtTime(peak*0.32,t+0.35);
+ g.gain.setValueAtTime(peak*0.32,Math.max(t+0.36,t+dur-0.02));
+ g.gain.exponentialRampToValueAtTime(0.0001,t+dur+(bright?0.18:0.25));
+ o.connect(f);f.connect(g);g.connect(master);o.start(t);o.stop(t+dur+0.3);nodes.push(o);
 }
-function pad(freq,t){
+function pad(freq,t,bright){
  var o=ctx.createOscillator(),g=ctx.createGain(),f=ctx.createBiquadFilter();
- o.type='sawtooth';o.frequency.value=freq;f.type='lowpass';f.frequency.value=700;f.Q.value=0.5;
- g.gain.setValueAtTime(0.0001,t);g.gain.linearRampToValueAtTime(0.006,t+0.9);
- g.gain.setValueAtTime(0.006,t+4*BEAT-0.2);g.gain.exponentialRampToValueAtTime(0.0001,t+4*BEAT+1.2);
+ var peak=bright?0.0075:0.0055;
+ o.type='sawtooth';o.frequency.value=freq;f.type='lowpass';f.frequency.value=bright?950:680;f.Q.value=0.5;
+ g.gain.setValueAtTime(0.0001,t);g.gain.linearRampToValueAtTime(peak,t+0.9);
+ g.gain.setValueAtTime(peak,t+4*BEAT-0.2);g.gain.exponentialRampToValueAtTime(0.0001,t+4*BEAT+1.2);
  o.connect(f);f.connect(g);g.connect(master);o.start(t);o.stop(t+4*BEAT+1.4);nodes.push(o);
 }
 function scheduleLoop(start){
- for(var bar=0;bar<4;bar++)PADS[bar].forEach(function(fr){pad(fr,start+bar*4*BEAT);});
- NOTES.forEach(function(n){piano(n[1],start+n[0]*BEAT,n[2]*BEAT);});
+ for(var bar=0;bar<6;bar++)(function(b){PADS[b].forEach(function(fr){pad(fr,start+b*4*BEAT,b>=4);});})(bar);
+ NOTES.forEach(function(n){piano(n[1],start+n[0]*BEAT,n[2]*BEAT,n[0]>=16);});
 }
 function stopMusic(btn){
  gen++;musicOn=false;if(timer){clearTimeout(timer);timer=null;}
