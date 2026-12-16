@@ -69,6 +69,14 @@ CATEGORIES = ("ml", "web3", "gis", "games", "video", "templates")
 # INSERT OR IGNORE: later admin edits in the DB are never overwritten.
 SEED_PRODUCTS = [{'slug': 'ml-data-science-bundle', 'name': 'ML and Data Science Works Bundle', 'category': 'ml', 'price_usd': 19, 'purchase_url': 'https://azuhanjun.gumroad.com/l/lynhoq', 'platform': 'Gumroad', 'sort_order': 10, 'blurb': 'Sixteen ML modeling and data science works.', 'tag': 'Flagship · ML & Data · 16 works'}, {'slug': 'shoreprint-global', 'name': 'Shoreprint Global', 'category': 'gis', 'price_usd': 9, 'purchase_url': 'https://azuhanjun.gumroad.com/l/unvojv', 'platform': 'Gumroad', 'sort_order': 20, 'blurb': 'Global shoreline change data from satellite and tide records.', 'tag': 'GIS & Research'}, {'slug': 'scientific-data-gis-bundle', 'name': 'Scientific Data and GIS Bundle', 'category': 'gis', 'price_usd': 9, 'purchase_url': 'https://azuhanjun.gumroad.com/l/rqlky', 'platform': 'Gumroad', 'sort_order': 30, 'blurb': 'Three scientific data and geospatial works.', 'tag': 'GIS & Research · 3 works'}, {'slug': 'web3-crypto-tools-bundle', 'name': 'Web3 and Crypto Tools Bundle', 'category': 'web3', 'price_usd': 19, 'purchase_url': 'https://azuhanjun.gumroad.com/l/stcavk', 'platform': 'Gumroad', 'sort_order': 40, 'blurb': 'Eight Web3 and crypto analytics tools.', 'tag': 'Web3 · 8 works'}, {'slug': 'games-algorithms-dev-tools', 'name': 'Games, Algorithms and Dev Tools Bundle', 'category': 'games', 'price_usd': 9, 'purchase_url': 'https://azuhanjun.gumroad.com/l/udiwnc', 'platform': 'Gumroad', 'sort_order': 50, 'blurb': 'Thirty games, solvers and developer tools.', 'tag': 'Games & Tools · 30 works'}, {'slug': 'makefun-games-solvers', 'name': 'make.fun Games and Solvers', 'category': 'games', 'price_usd': 9, 'purchase_url': 'https://azuhanjun.gumroad.com/l/sehws', 'platform': 'Gumroad', 'sort_order': 60, 'blurb': 'Browser games, algorithm solvers and interactive tools.', 'tag': 'Games & Tools'}, {'slug': 'canyon-waterfall', 'name': 'Canyon Waterfall — 30s Demo', 'category': 'video', 'price_usd': 9, 'purchase_url': 'https://azuhanjun.gumroad.com/l/leqaw', 'platform': 'Gumroad', 'sort_order': 70, 'blurb': 'A 30-second cinematic waterfall video product with shareable result card.', 'tag': 'Video'}, {'slug': 'scientific-figure-templates', 'name': 'Scientific Figure Templates', 'category': 'templates', 'price_usd': 5, 'purchase_url': 'https://azuhanjun.gumroad.com/l/nthnzo', 'platform': 'Gumroad', 'sort_order': 80, 'blurb': 'Publication-ready scientific figure templates.', 'tag': 'Templates'}]
 SEED_SERVICES = [{'slug': 'ml-modeling-forecasting', 'title': 'ML Modeling and Forecasting', 'blurb': 'Regression, classification and time-series models with train/test validation and a written readout.', 'price_usd': 49, 'platform_url': None, 'platform': 'Fiverr / Contra', 'sort_order': 10}, {'slug': 'control-optimization-mpc', 'title': 'Control Optimization and MPC', 'blurb': 'Model predictive control and constrained optimization for energy, building and process systems.', 'price_usd': 79, 'platform_url': None, 'platform': 'Fiverr / Contra', 'sort_order': 20}, {'slug': 'data-analysis-visualization', 'title': 'Data Analysis and Visualization', 'blurb': 'Exploratory analysis, statistics and reproducible Python or R reporting pipelines.', 'price_usd': 99, 'platform_url': None, 'platform': 'Fiverr / Contra', 'sort_order': 30}, {'slug': 'china-asia-bridge', 'title': 'China / Asia Market Bridge', 'blurb': 'Localization feedback, channel fit and payment-route planning for digital products and tools.', 'price_usd': 99, 'platform_url': None, 'platform': 'Fiverr / Contra', 'sort_order': 40}, {'slug': 'geospatial-gis', 'title': 'Geospatial Analytics and GIS', 'blurb': 'Spatial risk, shoreline change and environmental data pipelines.', 'price_usd': 149, 'platform_url': None, 'platform': 'Fiverr / Contra', 'sort_order': 50}, {'slug': 'web3-crypto-analytics', 'title': 'Web3 and Crypto Analytics', 'blurb': 'On-chain analytics tools and risk scoring on live data.', 'price_usd': 199, 'platform_url': None, 'platform': 'Fiverr / Contra', 'sort_order': 60}]
+SEED_MENUS = [
+    {"slug": "home", "label": "Home", "url": "#/home", "sort_order": 10},
+    {"slug": "products", "label": "Products", "url": "#/products", "sort_order": 20},
+    {"slug": "services", "label": "Services", "url": "#/services", "sort_order": 30},
+    {"slug": "cases", "label": "Cases", "url": "#/cases", "sort_order": 40},
+    {"slug": "about", "label": "About", "url": "#/about", "sort_order": 50},
+    {"slug": "contact", "label": "Contact", "url": "#/contact", "sort_order": 60},
+]
 PRODUCTS = SEED_PRODUCTS  # backwards-compatible name
 
 
@@ -132,6 +140,12 @@ def init_db() -> None:
                 sort_order INTEGER NOT NULL DEFAULT 100,
                 status TEXT NOT NULL DEFAULT 'active', updated_at TEXT
             );
+            CREATE TABLE IF NOT EXISTS menus (
+                slug TEXT PRIMARY KEY, label TEXT NOT NULL, url TEXT NOT NULL,
+                sort_order INTEGER NOT NULL DEFAULT 100,
+                status TEXT NOT NULL DEFAULT 'active',
+                version INTEGER NOT NULL DEFAULT 1, updated_at TEXT
+            );
             CREATE TABLE IF NOT EXISTS audit_log (
                 id INTEGER PRIMARY KEY AUTOINCREMENT, created_at TEXT NOT NULL,
                 entity TEXT NOT NULL, slug TEXT NOT NULL, field TEXT NOT NULL,
@@ -141,7 +155,7 @@ def init_db() -> None:
         )
         conn.execute("CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value TEXT NOT NULL)")
         conn.execute("INSERT OR IGNORE INTO meta(key,value) VALUES('catalog_version','1')")
-        conn.execute("INSERT OR IGNORE INTO meta(key,value) VALUES('schema_version','2')")
+        conn.execute("INSERT OR IGNORE INTO meta(key,value) VALUES('schema_version','3')")
         for table in ("products", "services"):
             cols = {r[1] for r in conn.execute(f"PRAGMA table_info({table})")}
             if "version" not in cols:
@@ -154,6 +168,8 @@ def init_db() -> None:
             conn.execute("INSERT OR IGNORE INTO products(slug,name,category,price_usd,purchase_url,platform,sort_order,status,blurb,tag) VALUES(?,?,?,?,?,?,?,?,?,?)",(it["slug"],it["name"],it["category"],it["price_usd"],it["purchase_url"],it["platform"],it["sort_order"],"active",it["blurb"],it["tag"]))
         for it in SEED_SERVICES:
             conn.execute("INSERT OR IGNORE INTO services(slug,title,blurb,price_usd,platform_url,platform,sort_order,status) VALUES(?,?,?,?,?,?,?,?)",(it["slug"],it["title"],it["blurb"],it["price_usd"],it["platform_url"],it["platform"],it["sort_order"],"active"))
+        for it in SEED_MENUS:
+            conn.execute("INSERT OR IGNORE INTO menus(slug,label,url,sort_order,status) VALUES(?,?,?,?,?)",(it["slug"],it["label"],it["url"],it["sort_order"],"active"))
 
 
 def _hash(value: str) -> str:
@@ -239,7 +255,7 @@ def list_products(request: Request, category: str | None = None):
 @app.get("/api/products/{slug}")
 def get_product(slug: str):
     with db() as conn:
-        row = conn.execute("SELECT * FROM products WHERE slug=?", (slug,)).fetchone()
+        row = conn.execute("SELECT * FROM products WHERE slug=? AND status='active'", (slug,)).fetchone()
     if row is None:
         raise HTTPException(status_code=404, detail="product not found")
     return dict(row)
@@ -257,6 +273,21 @@ def list_services(request: Request):
     payload = {"count": len(items), "services": items,
             "note": "Founding one-time prices. Booking and payment stay on the platform."}
     _catalog_cache["services"] = (time.time(), payload, version)
+    return _catalog_response(payload, version, request)
+
+
+@app.get("/api/menus")
+def list_menus(request: Request):
+    hit = _catalog_cache.get("menus")
+    if hit and time.time() - hit[0] < CATALOG_CACHE_SECONDS:
+        return _catalog_response(hit[1], hit[2], request)
+    with db() as conn:
+        items = [dict(r) for r in conn.execute(
+            "SELECT slug,label,url,sort_order,status,version,updated_at FROM menus"
+            " WHERE status='active' ORDER BY sort_order, slug").fetchall()]
+        version = _catalog_version(conn)
+    payload = {"count": len(items), "menus": items}
+    _catalog_cache["menus"] = (time.time(), payload, version)
     return _catalog_response(payload, version, request)
 
 
@@ -514,11 +545,189 @@ def patch_service(slug: str, patch: ServicePatch,
     return {"ok": True, "service": _apply_patch("services", slug, patch)}
 
 
+
+_SLUG_RE = r"^[a-z0-9][a-z0-9-]{1,63}$"
+
+
+def _menu_url_ok(v: str) -> str:
+    v = (v or "").strip()
+    if v.startswith("https://") and len(v) <= 500 and " " not in v:
+        return v
+    if v.startswith("#/") and len(v) <= 120 and all(c.isalnum() or c in "-_/?=&" for c in v[2:]):
+        return v
+    raise ValueError("url must start with https:// or #/")
+
+
+class ProductCreate(BaseModel):
+    slug: str = Field(pattern=_SLUG_RE)
+    name: str = Field(min_length=1, max_length=160)
+    category: str
+    price_usd: float = Field(ge=0, le=100000)
+    purchase_url: str | None = Field(default=None, max_length=500)
+    platform: str | None = Field(default="Gumroad", max_length=60)
+    sort_order: int = Field(default=100, ge=0, le=10000)
+    status: str = Field(default="active", pattern=r"^(active|hidden)$")
+    blurb: str = Field(default="", max_length=500)
+    tag: str = Field(default="", max_length=120)
+
+    @field_validator("category")
+    @classmethod
+    def _cat(cls, v):
+        if v not in CATEGORIES:
+            raise ValueError("category must be one of " + "/".join(CATEGORIES))
+        return v
+
+    @field_validator("purchase_url")
+    @classmethod
+    def _url(cls, v):
+        if v is not None and v != "" and not v.startswith("https://"):
+            raise ValueError("purchase_url must start with https://")
+        return v or None
+
+
+class ServiceCreate(BaseModel):
+    slug: str = Field(pattern=_SLUG_RE)
+    title: str = Field(min_length=1, max_length=160)
+    blurb: str = Field(default="", max_length=500)
+    price_usd: float = Field(ge=0, le=100000)
+    platform_url: str | None = Field(default=None, max_length=500)
+    platform: str | None = Field(default=None, max_length=60)
+    sort_order: int = Field(default=100, ge=0, le=10000)
+    status: str = Field(default="active", pattern=r"^(active|hidden)$")
+
+    @field_validator("platform_url")
+    @classmethod
+    def _url(cls, v):
+        if v is not None and v != "" and not v.startswith("https://"):
+            raise ValueError("platform_url must start with https://")
+        return v or None
+
+
+class MenuCreate(BaseModel):
+    slug: str = Field(pattern=_SLUG_RE)
+    label: str = Field(min_length=1, max_length=40)
+    url: str = Field(min_length=2, max_length=500)
+    sort_order: int = Field(default=100, ge=0, le=10000)
+    status: str = Field(default="active", pattern=r"^(active|hidden)$")
+
+    @field_validator("label")
+    @classmethod
+    def _label(cls, v):
+        v = v.strip()
+        if not v:
+            raise ValueError("label cannot be empty")
+        return v
+
+    @field_validator("url")
+    @classmethod
+    def _url(cls, v):
+        return _menu_url_ok(v)
+
+
+class MenuPatch(BaseModel):
+    label: str | None = Field(default=None, min_length=1, max_length=40)
+    url: str | None = Field(default=None, min_length=2, max_length=500)
+    sort_order: int | None = Field(default=None, ge=0, le=10000)
+    status: str | None = Field(default=None, pattern=r"^(active|hidden)$")
+
+    @field_validator("label")
+    @classmethod
+    def _label(cls, v):
+        if v is not None:
+            v = v.strip()
+            if not v:
+                raise ValueError("label cannot be empty")
+        return v
+
+    @field_validator("url")
+    @classmethod
+    def _url(cls, v):
+        return _menu_url_ok(v) if v is not None else v
+
+
+def _admin_list(table: str, status: str) -> dict:
+    if status not in ("all", "active", "hidden"):
+        raise HTTPException(status_code=422, detail="status must be all, active or hidden")
+    q = f"SELECT * FROM {table}"
+    args: tuple = ()
+    if status != "all":
+        q += " WHERE status=?"; args = (status,)
+    q += " ORDER BY sort_order, slug"
+    with db() as conn:
+        items = [dict(r) for r in conn.execute(q, args).fetchall()]
+        version = _catalog_version(conn)
+    return {"count": len(items), table: items, "catalog_version": version}
+
+
+def _create_row(table: str, data: dict) -> dict:
+    now = datetime.now(timezone.utc).isoformat()
+    cols = list(data.keys())
+    with db() as conn:
+        exists = conn.execute(f"SELECT slug FROM {table} WHERE slug=?", (data["slug"],)).fetchone()
+        if exists:
+            raise HTTPException(status_code=409, detail="slug already exists")
+        conn.execute(
+            f"INSERT INTO {table}({','.join(cols)},updated_at) VALUES({','.join('?' * len(cols))},?)",
+            tuple(data[c] for c in cols) + (now,))
+        conn.execute(
+            "INSERT INTO audit_log(created_at,entity,slug,field,old_value,new_value) VALUES(?,?,?,?,?,?)",
+            (now, table, data["slug"], "__create__", None,
+             json.dumps({k: data[k] for k in cols if k != "slug"}, ensure_ascii=False)[:1000]))
+        version = _bump_catalog_version(conn)
+        row = conn.execute(f"SELECT * FROM {table} WHERE slug=?", (data["slug"],)).fetchone()
+    result = dict(row); result["catalog_version"] = version
+    return result
+
+
+@app.get("/api/admin/products")
+def admin_products(status: str = "all", x_admin_token: str | None = Header(default=None)):
+    _require_admin(x_admin_token)
+    return _admin_list("products", status)
+
+
+@app.get("/api/admin/services")
+def admin_services(status: str = "all", x_admin_token: str | None = Header(default=None)):
+    _require_admin(x_admin_token)
+    return _admin_list("services", status)
+
+
+@app.get("/api/admin/menus")
+def admin_menus(status: str = "all", x_admin_token: str | None = Header(default=None)):
+    _require_admin(x_admin_token)
+    return _admin_list("menus", status)
+
+
+@app.post("/api/admin/products", status_code=201)
+def create_product(item: ProductCreate, x_admin_token: str | None = Header(default=None)):
+    _require_admin(x_admin_token)
+    return {"ok": True, "product": _create_row("products", item.model_dump())}
+
+
+@app.post("/api/admin/services", status_code=201)
+def create_service(item: ServiceCreate, x_admin_token: str | None = Header(default=None)):
+    _require_admin(x_admin_token)
+    return {"ok": True, "service": _create_row("services", item.model_dump())}
+
+
+@app.post("/api/admin/menus", status_code=201)
+def create_menu(item: MenuCreate, x_admin_token: str | None = Header(default=None)):
+    _require_admin(x_admin_token)
+    return {"ok": True, "menu": _create_row("menus", item.model_dump())}
+
+
+@app.patch("/api/admin/menus/{slug}")
+def patch_menu(slug: str, patch: MenuPatch,
+               x_admin_token: str | None = Header(default=None)):
+    _require_admin(x_admin_token)
+    return {"ok": True, "menu": _apply_patch("menus", slug, patch)}
+
+
 _EXPORT_TABLES = {
     "leads": "SELECT id,created_at,name,contact,project_type,budget,deadline,message,notify_status FROM leads ORDER BY id",
     "products": "SELECT * FROM products ORDER BY sort_order, slug",
     "services": "SELECT * FROM services ORDER BY sort_order, slug",
     "audit_log": "SELECT * FROM audit_log ORDER BY id",
+    "menus": "SELECT * FROM menus ORDER BY sort_order, slug",
 }
 
 
