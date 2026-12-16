@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Hash routes (#/products etc.) are not separate crawlable URLs.
+     Only the canonical root is listed honestly; real paths are P1. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://azu.qd.je/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+</urlset>
