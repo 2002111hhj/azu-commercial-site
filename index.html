@@ -17,8 +17,6 @@
 <meta name="twitter:description" content="57 shipped works. Models, control, data pipelines and tools that ship live. Signed AZU.">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"AZU","url":"https://azu.qd.je/","description":"ML modeling and control optimization. 57 shipped works.","areaServed":["China","Asia","Global"],"priceRange":"$5-$199"}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23060a13'/%3E%3Cpath d='M32 10 54 32 32 54 10 32Z' fill='none' stroke='%2314b8a6' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%2314b8a6'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@500;600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
 <style>
 /* AZU Precision Control: Stitch design system, Pomelli brand DNA, Flow hero motif.
    Deep navy and teal, warm paper. Component and utility layers inlined for the Tokyo
@@ -84,6 +82,52 @@ footer{background:var(--night);color:var(--dim);border-top:1px solid var(--lined
 .azu-admin-row .azu-head{grid-column:1/-1;color:var(--dim);font-size:13px}.azu-admin-row .azu-head code{color:var(--teal2)}
 .azu-admin h3{color:var(--teal2);margin:22px 0 12px;font-family:var(--disp)}
 @media(max-width:760px){.azu-form-grid{grid-template-columns:1fr}.azu-field--full{grid-column:auto}.azu-admin-row{grid-template-columns:1fr}}
+
+/* P1 de-AI pass: system sans, flat panels, real numbers, restrained accent. Signed AZU. */
+:root{--sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;--disp:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;--serif:Georgia,'Times New Roman',serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--paper:#f6f6f4;--line:#e2e2de}
+body{font-size:16.5px}
+.logo{font-family:var(--sans);letter-spacing:.02em}.logo small{font-family:var(--sans);font-size:10px;letter-spacing:.08em}
+.status,.music{font-family:var(--sans);font-size:12.5px;letter-spacing:0}
+.btn-teal{background:#0f766e;box-shadow:none}.btn-teal:hover{background:#0b5f58}
+.hero,.page-hero{background:#0b1324}.hero:before,.page-hero:before{background:none;mask-image:none}
+section.dark{background:#0b1324}.banner{background:#0b1324}
+.eyebrow,.kicker{font-family:var(--sans);font-size:13.5px;letter-spacing:.02em;text-transform:none;font-weight:600}
+.eyebrow:before,.kicker:before{display:none}
+h1{font-family:var(--sans);font-weight:700;letter-spacing:-.02em}h1 em{font-family:var(--serif);font-weight:500}
+.console{background:#0e1a2e;box-shadow:none}.console-head{font-family:var(--sans);letter-spacing:.02em;font-size:13px}
+.kpi{background:#122238}.code{display:none}
+.stack-strip span{font-family:var(--sans);font-size:13.5px;background:#fff}
+.card{background:#fbfbfa}.card:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(11,19,36,.10);border-color:#0f766e}
+.tag{font-family:var(--sans);font-size:12.5px;letter-spacing:.02em;text-transform:none;font-weight:600}
+.price small{font-family:var(--sans);letter-spacing:.02em;text-transform:none;font-size:11.5px}
+.step b{font-family:var(--sans);letter-spacing:0;font-size:15px}
+footer h4{font-family:var(--sans);letter-spacing:.02em;text-transform:none;font-size:14px}
+.fbot{font-family:var(--sans)}
+/* product cover: real mini bar-chart visual, no stock image, no gradient */
+.cover{height:104px;border:1px solid var(--line);border-radius:12px;background:#eef1ee;display:flex;align-items:flex-end;gap:7px;padding:14px 16px;margin-bottom:18px;overflow:hidden}
+.cover i{flex:1;background:#0f766e;border-radius:3px 3px 0 0;min-height:8px;transition:height .6s var(--ease)}
+.cover i:nth-child(2n){background:#9db8ad}.cover i:nth-child(3n){background:#334155}
+.card:hover .cover i{filter:brightness(1.12)}
+.product-card.flagship{border:2px solid #0f766e;background:#fff}
+.includes{list-style:none;margin:12px 0 0;font-size:14px;color:var(--ink2)}
+.includes li{padding:3px 0 3px 20px;position:relative}.includes li:before{content:'✓';position:absolute;left:0;color:#0f766e;font-weight:700}
+.who{font-size:13.5px;color:var(--muted);margin-top:10px}
+.paynote{font-size:12.5px;color:var(--muted);margin-top:10px}
+.buy-btn{min-height:44px;padding:11px 18px}
+/* chart draw + trajectory */
+.chart .draw{stroke-dasharray:900;stroke-dashoffset:900;animation:draw 2.2s var(--ease) .2s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.page.on{animation:pagein .38s var(--ease)}@keyframes pagein{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.reveal{transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.proof b{font-variant-numeric:tabular-nums}
+.azu-admin select{font:inherit;font-size:16px;color:var(--star);background:#06111f;border:1px solid rgba(148,163,184,.35);border-radius:10px;padding:12px 13px;width:100%;box-sizing:border-box}
+.azu-create{border:1px dashed rgba(148,163,184,.45);border-radius:12px;padding:14px;margin:0 0 16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;align-items:end}
+.azu-create h4{grid-column:1/-1;color:#fff;margin:0}
+.badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:700;background:#134e4a;color:#5eead4}
+.badge.hidden{background:#3f3f46;color:#d4d4d8}
+@media(max-width:720px){.buy-btn{width:100%;justify-content:center}.price-row{flex-wrap:wrap}.cover{height:88px}}
+@media(prefers-reduced-motion:reduce){.chart .draw{animation:none;stroke-dashoffset:0}.card:hover{transform:none}}
+.azu-form,.azu-admin{background:#0e1a2e}.eyebrow,.kicker,.tag,.price small,footer h4{text-transform:none}
 </style>
 </head>
 <body>
@@ -92,19 +136,19 @@ footer{background:var(--night);color:var(--dim);border-top:1px solid var(--lined
 <a class="logo" href="#/home" aria-label="AZU home"><svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6 58 32 32 58 6 32Z" fill="none" stroke="#14b8a6" stroke-width="4"/><circle cx="32" cy="32" r="6" fill="#6bd8cb"/></svg><span>AZU<small>ML · CONTROL · ASIA</small></span></a>
 <button class="burger" id="burger" aria-expanded="false" aria-controls="mainnav">Menu</button>
 <nav class="main" id="mainnav" aria-label="Primary"><a href="#/home" data-route="home">Home</a><a href="#/products" data-route="products">Products</a><a href="#/services" data-route="services">Services</a><a href="#/cases" data-route="cases">Cases</a><a href="#/about" data-route="about">About</a><a href="#/contact" data-route="contact">Contact</a></nav>
-<div class="hcta"><button class="music" id="music" aria-pressed="false" title="Memory of Home: soft piano and strings, no lyrics. Opt-in background music.">♪ Music</button><span class="status"><span class="dot"></span><span id="health-label">Tokyo node</span></span><a class="btn btn-teal btn-sm" href="https://azuhanjun.gumroad.com/" target="_blank" rel="noopener">Gumroad store</a></div>
+<div class="hcta"><button class="music" id="music" aria-pressed="false" title="Quiet Piano: sparse original piano melody, very soft strings, no lyrics. Opt-in only.">♪ Music</button><span class="status"><span class="dot"></span><span id="health-label">Tokyo node</span></span><a class="btn btn-teal btn-sm" href="https://azuhanjun.gumroad.com/" target="_blank" rel="noopener">Gumroad store</a></div>
 </div></header>
 <main id="app">
 <div class="page" data-page="home">
 <section class="hero"><div class="wrap"><div class="hero-grid">
 <div><p class="eyebrow">57 shipped works · NeurIPS 2024 workshop · AISTATS 2026</p>
 <h1>ML modeling and control optimization <em>that ships live.</em></h1>
-<p class="lede">AZU builds ML models, control optimization, scientific data pipelines, games and solvers — models and tools used by real people, with numbers you can check before you buy.</p>
-<div class="cta-row"><a class="btn btn-teal" href="#/products">Browse 8 products →</a><a class="btn btn-ghost" href="#/services">Services and pricing</a></div>
-<div class="proof"><div><b>57</b><span>Shipped works</span></div><div><b>8</b><span>Gumroad products $5–$19</span></div><div><b>-34.5%</b><span>MPC control error</span></div><div><b>3</b><span>Founding service slots</span></div></div></div>
-<div class="console" aria-label="AZU system panel"><div class="console-head"><span>AZU // SYSTEM PANEL</span><span class="live"><span class="dot"></span>OPERATIONAL</span></div>
+<p class="lede">Buy the working bundles behind 57 shipped projects, or book a fixed-scope modeling slot. Every claim on this page links to a number, a live demo, or a product you can open first.</p>
+<div class="cta-row"><a class="btn btn-teal" href="#/products">Browse products, $5–$19</a><a class="btn btn-ghost" href="#/contact">Ask AZU before you buy</a></div><p class="paynote" style="color:var(--dim)">One-time founding prices. Checkout and delivery on Gumroad, Fiverr or Contra — this site never takes your card.</p>
+<div class="proof"><div><b data-count="57">57</b><span>Shipped works</span></div><div><b data-count="8">8</b><span>Gumroad products $5–$19</span></div><div><b>-34.5%</b><span>MPC control error</span></div><div><b>3</b><span>Founding service slots</span></div></div></div>
+<div class="console" aria-label="AZU system panel"><div class="console-head"><span>Measured results, not slogans</span><span class="live"><span class="dot"></span>Live on Tokyo node</span></div>
 <div class="kpis"><div class="kpi"><b>0.03792</b><span>MPC control error, vs 0.05787 baseline</span></div><div class="kpi"><b>57<i> works</i></b><span>Live in production</span></div><div class="kpi"><b>R² 0.94<i>/0.82</i></b><span>Air-quality LASSO, train / test</span></div><div class="kpi"><b>Tokyo</b><span>Public node, live health demo</span></div></div>
-<svg class="chart" viewBox="0 0 520 150" role="img" aria-label="Model error converging below baseline"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0f766e"/><stop offset="1" stop-color="#6bd8cb"/></linearGradient></defs><g stroke="rgba(140,190,220,.14)"><path d="M0 37H520M0 75H520M0 112H520"/></g><path d="M0 58 C120 52 260 60 520 54" fill="none" stroke="#5f7488" stroke-width="2" stroke-dasharray="6 6"/><path d="M0 34 C90 40 150 92 240 108 C340 126 430 118 520 122" fill="none" stroke="url(#g1)" stroke-width="3.5" stroke-linecap="round"/><circle cx="520" cy="122" r="5" fill="#6bd8cb"/><text x="8" y="48" fill="#8fa6b8" font-family="monospace" font-size="11">baseline 0.05787</text><text x="392" y="108" fill="#6bd8cb" font-family="monospace" font-size="11">AZU MPC 0.03792</text></svg>
+<svg class="chart" viewBox="0 0 520 150" role="img" aria-label="Model error converging below baseline"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0f766e"/><stop offset="1" stop-color="#6bd8cb"/></linearGradient></defs><g stroke="rgba(140,190,220,.14)"><path d="M0 37H520M0 75H520M0 112H520"/></g><path d="M0 58 C120 52 260 60 520 54" fill="none" stroke="#5f7488" stroke-width="2" stroke-dasharray="6 6"/><path class="draw" d="M0 34 C90 40 150 92 240 108 C340 126 430 118 520 122" fill="none" stroke="#14b8a6" stroke-width="3.5" stroke-linecap="round"/><circle r="5" fill="#f59e0b"><animateMotion dur="3.2s" repeatCount="indefinite" path="M0 34 C90 40 150 92 240 108 C340 126 430 118 520 122"/></circle><circle cx="520" cy="122" r="5" fill="#6bd8cb"/><text x="8" y="48" fill="#8fa6b8" font-family="sans-serif" font-size="11">baseline 0.05787</text><text x="392" y="108" fill="#6bd8cb" font-family="sans-serif" font-size="11">AZU MPC 0.03792</text></svg>
 <div class="code"><span class="c"># reproducible by default</span>
 <span class="k">from</span> azu <span class="k">import</span> model, control, ship
 result = control.mpc(model.fit(data))
@@ -112,7 +156,7 @@ ship.live(result)  <span class="c"># signed AZU</span></div></div>
 </div></div></section>
 <div class="wrap"><div class="stack-strip"><span>Python</span><span>R</span><span>scikit-learn</span><span>XGBoost</span><span>SciPy</span><span>GeoPandas</span><span>NOAA data</span><span>make.fun</span><span>Gumroad</span><span>GitHub</span><span>Fiverr</span></div></div>
 <section class="blk"><div class="wrap">
-<div class="head-row reveal"><div><p class="kicker">Selected work</p><h2>Live, playable, <span class="serif">checkable.</span></h2><p class="sub">Three public works you can open right now, before spending anything.</p></div><a class="btn btn-dark" href="#/cases">All case evidence →</a></div>
+<div class="head-row reveal"><div><p class="kicker">Selected work</p><h2>Open these before you spend anything</h2><p class="sub">Three public works you can open right now, before spending anything.</p></div><a class="btn btn-dark" href="#/cases">All case evidence →</a></div>
 <div class="grid3">
 <article class="card reveal"><p class="tag">Live demo</p><h3>Canyon Waterfall</h3><p>A 30-second browser demo with a shareable result card.</p><div class="price-row"><span class="price">Live</span><a class="btn btn-teal btn-sm" href="#/products">View the product</a></div></article>
 <article class="card reveal"><p class="tag">Data product</p><h3>Shoreprint Global</h3><p>Global shoreline change from satellite and tide data, sold as a Gumroad data product.</p><div class="price-row"><span class="price">$9</span><a class="btn btn-teal btn-sm" href="https://azuhanjun.gumroad.com/l/unvojv" target="_blank" rel="noopener">Buy on Gumroad</a></div></article>
@@ -147,7 +191,7 @@ ship.live(result)  <span class="c"># signed AZU</span></div></div>
 <details><summary>What does founding pricing mean?</summary><p>Early prices while the catalog grows: products $5–$19, services $49–$199, three founding slots. The quoted price does not move mid-project.</p></details>
 <details><summary>Can AZU work with teams in China and Asia?</summary><p>Yes. Async work, English deliverables, regional scope and payment route confirmed before work begins.</p></details>
 <details><summary>How do I verify AZU before buying?</summary><p>Play the Canyon Waterfall demo, open make.fun, browse GitHub, and run the live health check.</p></details></div>
-<div class="banner reveal" style="margin-top:56px"><div><h2>Ship the model. Keep the proof.</h2><p>Start with a $5–$19 product, or claim a founding service slot from $49.</p></div><div class="cta-row" style="margin-top:0"><a class="btn btn-teal" href="#/products">Browse products</a><a class="btn btn-ghost" href="/api/health">Live health demo</a></div></div>
+<div class="banner reveal" style="margin-top:56px"><div><h2>Start with one bundle, $5–$19.</h2><p>Instant Gumroad delivery, one-time founding price, no subscription. Or book a fixed-scope service slot from $49.</p></div><div class="cta-row" style="margin-top:0"><a class="btn btn-teal" href="#/products">Browse products</a><a class="btn btn-ghost" href="/api/health">Live health demo</a></div></div>
 </div></section></div>
 <div class="page" data-page="products">
 <section class="page-hero"><div class="wrap"><p class="eyebrow">Digital products · Instant Gumroad delivery</p><h1>8 products. <em>57 works behind them.</em></h1><p class="lede">Bundles and tools from shipped work, founding prices $5–$19.</p></div></section>
@@ -200,7 +244,7 @@ ship.live(result)  <span class="c"># signed AZU</span></div></div>
 <article class="card"><p class="tag">Value 03</p><h3>Environmental focus</h3><p>Building energy control, air quality and shoreline risk are core case work.</p></article></div>
 <div class="grid2" style="margin-top:20px">
 <article class="card"><p class="tag">Research</p><h3>NeurIPS 2024 · AISTATS 2026</h3><p>Workshop and conference research behind the modeling and control practice.</p></article>
-<article class="card"><p class="tag">Brand and music</p><h3>Deep navy, teal, soft piano</h3><p>Brand identity in deep navy and teal. Optional background music, Memory of Home: soft piano and strings, simple melody, no lyrics — press Music in the header.</p></article></div>
+<article class="card"><p class="tag">Brand and music</p><h3>Deep navy, teal, soft piano</h3><p>Brand identity in deep navy and teal. Optional background music, Quiet Piano: a sparse original piano melody over very soft strings, no lyrics. It stays off until you press Music in the header.</p></article></div>
 <p class="note">Independent studio, English deliverables, async across Asia time zones. Signed AZU.</p></div></section></div>
 <div class="page" data-page="contact">
 <section class="page-hero"><div class="wrap"><p class="eyebrow">Contact · Async first</p><h1>Start where <em>you already are.</em></h1><p class="lede">Send the project form, buy a product, inspect the code, or check the live node. AZU aims to reply within 24 hours.</p></div></section>
@@ -230,16 +274,43 @@ ship.live(result)  <span class="c"># signed AZU</span></div></div>
 <section class="page-hero"><div class="wrap"><p class="eyebrow">Admin · AZU only</p><h1>Edit prices <em>and links.</em></h1><p class="lede">Changes save to the Tokyo database and show on the public pages immediately. Token stays in this browser tab session only.</p></div></section>
 <section class="blk"><div class="wrap"><div class="azu-admin">
 <div class="azu-field"><label for="azu-admin-token">Admin token</label><input id="azu-admin-token" type="password" autocomplete="off" placeholder="Paste admin token"></div>
-<p style="margin:14px 0"><button class="btn btn-teal btn-sm" id="azu-admin-load" type="button">Load products and services</button></p>
+<p style="margin:14px 0"><button class="btn btn-teal btn-sm" id="azu-admin-load" type="button">Load products, services and menus</button></p>
 <p id="azu-admin-status" class="azu-status" role="status" aria-live="polite"></p>
 <h3>Products</h3><div id="azu-admin-products"></div>
 <h3>Services</h3><div id="azu-admin-services"></div>
+<h3>Add a product</h3>
+<div class="azu-create" id="azu-create-product"><h4>New product</h4>
+<div class="azu-field"><label>Slug (lowercase, hyphens)<input data-c="slug" type="text" placeholder="my-new-bundle"></label></div>
+<div class="azu-field"><label>Title<input data-c="name" type="text" placeholder="Product title"></label></div>
+<div class="azu-field"><label>Price USD<input data-c="price_usd" type="number" min="0" step="0.01" placeholder="9"></label></div>
+<div class="azu-field"><label>Buy link (https)<input data-c="purchase_url" type="url" placeholder="https://..."></label></div>
+<div class="azu-field"><label>Category<select data-c="category"><option value="ml">ML &amp; Data</option><option value="web3">Web3</option><option value="gis">GIS &amp; Research</option><option value="games">Games &amp; Tools</option><option value="video">Video</option><option value="templates">Templates</option></select></label></div>
+<div class="azu-field"><label>Sort order<input data-c="sort_order" type="number" min="0" step="1" value="100"></label></div>
+<div class="azu-field"><label>Short description<input data-c="blurb" type="text" placeholder="What the buyer gets"></label></div>
+<button class="btn btn-teal btn-sm" type="button" data-create="products">Add product</button><p class="azu-status" data-create-status role="status"></p></div>
+<h3>Add a service</h3>
+<div class="azu-create" id="azu-create-service"><h4>New service</h4>
+<div class="azu-field"><label>Slug (lowercase, hyphens)<input data-c="slug" type="text" placeholder="my-new-service"></label></div>
+<div class="azu-field"><label>Title<input data-c="title" type="text" placeholder="Service title"></label></div>
+<div class="azu-field"><label>Price USD<input data-c="price_usd" type="number" min="0" step="0.01" placeholder="49"></label></div>
+<div class="azu-field"><label>Booking link (https, optional)<input data-c="platform_url" type="url" placeholder="https://..."></label></div>
+<div class="azu-field"><label>Sort order<input data-c="sort_order" type="number" min="0" step="1" value="100"></label></div>
+<div class="azu-field"><label>Short description<input data-c="blurb" type="text" placeholder="Deliverable and scope"></label></div>
+<button class="btn btn-teal btn-sm" type="button" data-create="services">Add service</button><p class="azu-status" data-create-status role="status"></p></div>
+<h3>Navigation menus</h3><div id="azu-admin-menus"></div>
+<div class="azu-create" id="azu-create-menu"><h4>Add a menu item</h4>
+<div class="azu-field"><label>Slug (lowercase, hyphens)<input data-c="slug" type="text" placeholder="blog"></label></div>
+<div class="azu-field"><label>Label (max 40 chars)<input data-c="label" type="text" maxlength="40" placeholder="Blog"></label></div>
+<div class="azu-field"><label>Link (#/page or https)<input data-c="url" type="text" placeholder="#/cases or https://..."></label></div>
+<div class="azu-field"><label>Sort order<input data-c="sort_order" type="number" min="0" step="1" value="100"></label></div>
+<button class="btn btn-teal btn-sm" type="button" data-create="menus">Add menu item</button><p class="azu-status" data-create-status role="status"></p></div>
 <h3>Export data</h3><p class="azu-lede">Downloads use the admin token above. Leads export contains contact details — store it privately.</p>
 <p style="display:flex;gap:10px;flex-wrap:wrap">
 <button class="btn btn-line btn-sm" type="button" data-export="leads:csv">Leads CSV</button>
 <button class="btn btn-line btn-sm" type="button" data-export="leads:json">Leads JSON</button>
 <button class="btn btn-line btn-sm" type="button" data-export="products:csv">Products CSV</button>
 <button class="btn btn-line btn-sm" type="button" data-export="services:csv">Services CSV</button>
+<button class="btn btn-line btn-sm" type="button" data-export="menus:csv">Menus CSV</button>
 <button class="btn btn-line btn-sm" type="button" data-export="audit_log:csv">Audit CSV</button></p>
 </div></div></section></div>
 </main>
@@ -261,16 +332,50 @@ document.getElementById('burger').addEventListener('click',function(){var open=d
 document.querySelectorAll('.chip').forEach(function(chip){chip.addEventListener('click',function(){document.querySelectorAll('.chip').forEach(function(c){c.classList.remove('on');});chip.classList.add('on');var f=chip.getAttribute('data-filter');document.querySelectorAll('#product-grid .card').forEach(function(card){card.classList.toggle('hide',f!=='all'&&card.getAttribute('data-cat')!==f);});});});
 document.getElementById('year').textContent=new Date().getFullYear();
 if(window.fetch&&location.protocol.indexOf('http')===0){fetch('/api/health').then(function(r){if(r.ok)document.getElementById('health-label').textContent='Tokyo node · live';}).catch(function(){});}
-/* Memory of Home: original opt-in background music. Soft piano melody and string pad,
-   simple repeating four bars, no lyrics. Synthesized live, no audio file, no autoplay. */
-var ctx=null,timer=null,step=0;
-var chords=[[174.61,220,261.63,329.63],[164.81,196,246.94,293.66],[146.83,174.61,220,261.63],[130.81,164.81,196,246.94]];
-var melody=[523.25,0,493.88,440,0,392,440,0,349.23,0,392,440,523.25,0,493.88,0];
-function tone(freq,time,dur,type,vol){var o=ctx.createOscillator(),g=ctx.createGain(),f=ctx.createBiquadFilter();o.type=type;o.frequency.value=freq;f.type='lowpass';f.frequency.value=type==='sawtooth'?900:2400;g.gain.setValueAtTime(0,time);g.gain.linearRampToValueAtTime(vol,time+0.08);g.gain.exponentialRampToValueAtTime(0.0001,time+dur);o.connect(f);f.connect(g);g.connect(ctx.destination);o.start(time);o.stop(time+dur+0.1);}
-function bar(){var t=ctx.currentTime+0.05,ch=chords[step%4];ch.forEach(function(n){tone(n,t,3.8,'sawtooth',0.012);tone(n*2,t,3.8,'sine',0.006);});for(var i=0;i<4;i++){var m=melody[(step%4)*4+i];if(m)tone(m,t+i*0.91,1.7,'triangle',0.055);}step++;}
+/* Quiet Piano: original sparse melody, gentle piano-ballad atmosphere only.
+   One piano-like voice + very weak string pad. No drums, guitar or music box.
+   Default off, no autoplay, no audio file. Signed AZU. */
+var ctx=null,master=null,timer=null,nodes=[],musicOn=false,gen=0;
+var BEAT=60/66,LOOP=16*BEAT;
+var PADS=[[146.83,220,329.63],[123.47,185,293.66],[98,146.83,185],[110,164.81,196]];
+var NOTES=[[0.5,440,1],[1.5,329.63,1.5],[4,293.66,1],[5,329.63,0.75],[5.75,369.99,1.25],[8,440,1.25],[9.25,493.88,0.75],[10,369.99,1.5],[12,329.63,1],[13,293.66,2]];
+function piano(freq,t,dur){
+ var o=ctx.createOscillator(),g=ctx.createGain(),f=ctx.createBiquadFilter();
+ o.type='triangle';o.frequency.value=freq;f.type='lowpass';f.frequency.value=1800;f.Q.value=0.7;
+ g.gain.setValueAtTime(0.0001,t);g.gain.linearRampToValueAtTime(0.14,t+0.008);
+ g.gain.exponentialRampToValueAtTime(0.045,t+0.35);
+ g.gain.setValueAtTime(0.045,Math.max(t+0.36,t+dur-0.02));
+ g.gain.exponentialRampToValueAtTime(0.0001,t+dur+0.18);
+ o.connect(f);f.connect(g);g.connect(master);o.start(t);o.stop(t+dur+0.25);nodes.push(o);
+}
+function pad(freq,t){
+ var o=ctx.createOscillator(),g=ctx.createGain(),f=ctx.createBiquadFilter();
+ o.type='sawtooth';o.frequency.value=freq;f.type='lowpass';f.frequency.value=700;f.Q.value=0.5;
+ g.gain.setValueAtTime(0.0001,t);g.gain.linearRampToValueAtTime(0.006,t+0.9);
+ g.gain.setValueAtTime(0.006,t+4*BEAT-0.2);g.gain.exponentialRampToValueAtTime(0.0001,t+4*BEAT+1.2);
+ o.connect(f);f.connect(g);g.connect(master);o.start(t);o.stop(t+4*BEAT+1.4);nodes.push(o);
+}
+function scheduleLoop(start){
+ for(var bar=0;bar<4;bar++)PADS[bar].forEach(function(fr){pad(fr,start+bar*4*BEAT);});
+ NOTES.forEach(function(n){piano(n[1],start+n[0]*BEAT,n[2]*BEAT);});
+}
+function stopMusic(btn){
+ gen++;musicOn=false;if(timer){clearTimeout(timer);timer=null;}
+ nodes.forEach(function(o){try{o.stop();}catch(e){}});nodes=[];
+ if(master)master.gain.linearRampToValueAtTime(0.0001,ctx.currentTime+0.12);
+ if(ctx)ctx.suspend();
+ btn.classList.remove('playing');btn.setAttribute('aria-pressed','false');btn.textContent='\u266a Music';
+}
 document.getElementById('music').addEventListener('click',function(){
-if(timer){clearInterval(timer);timer=null;if(ctx)ctx.suspend();this.classList.remove('playing');this.setAttribute('aria-pressed','false');this.textContent='♪ Music';return;}
-if(!ctx)ctx=new (window.AudioContext||window.webkitAudioContext)();ctx.resume();bar();timer=setInterval(bar,3640);this.classList.add('playing');this.setAttribute('aria-pressed','true');this.textContent='♪ Playing';});
+ var btn=this;
+ if(musicOn){stopMusic(btn);return;}
+ if(!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)();master=ctx.createGain();master.gain.value=0.75;master.connect(ctx.destination);}
+ var myGen=++gen;ctx.resume();master.gain.setValueAtTime(0.75,ctx.currentTime);
+ musicOn=true;btn.classList.add('playing');btn.setAttribute('aria-pressed','true');btn.textContent='\u266a Playing';
+ var next=ctx.currentTime+0.06;scheduleLoop(next);
+ (function tick(){if(!musicOn||myGen!==gen)return;next+=LOOP;
+  timer=setTimeout(function(){if(!musicOn||myGen!==gen)return;scheduleLoop(next);tick();},Math.max(50,(next-ctx.currentTime-0.25)*1000));})();
+});
 window.addEventListener('hashchange',route);
 /* AZU P0: lead form, privacy-light events, catalog from API with fallback,
    hidden admin price/link editor. DeepSeek build, lulu reviewed. Signed AZU. */
@@ -288,9 +393,12 @@ function renderProducts(list){
  var sorted=list.slice().sort(function(a,b){return(a.sort_order||100)-(b.sort_order||100);});
  grid.innerHTML=sorted.map(function(p){
   var buy=p.purchase_url&&p.purchase_url.indexOf('https://')===0
-   ?'<a class="btn btn-teal btn-sm" href="'+esc(p.purchase_url)+'" target="_blank" rel="noopener">Buy on '+esc(p.platform||'Gumroad')+'</a>'
-   :'<a class="btn btn-line btn-sm" href="#/contact">Ask AZU</a>';
-  return '<article class="card product-card" data-cat="'+esc(p.category)+'"><p class="tag">'+esc(p.tag||p.category)+'</p><h3>'+esc(p.name)+'</h3><p>'+esc(p.blurb||'')+'</p><div class="price-row"><span class="price"><small>Founding · one-time</small>'+price(p.price_usd)+'</span>'+buy+'</div></article>';
+   ?'<a class="btn btn-teal btn-sm buy-btn" href="'+esc(p.purchase_url)+'" target="_blank" rel="noopener">Buy on '+esc(p.platform||'Gumroad')+'</a>'
+   :'<a class="btn btn-line btn-sm buy-btn" href="#/contact">Ask AZU</a>';
+  var bars=[38,55,44,70,58,86,64,96].map(function(h,i){return '<i style="height:'+((h+((p.sort_order||0)%13)+i*3)%92+18)+'%"></i>';}).join('');
+  var inc={'ml':'Model code, data notes and validation readout','web3':'Tool code, sample inputs and run notes','gis':'Data files, method notes and figures','games':'Playable builds, solver code and notes','video':'30-second video file, ready to share','templates':'Template code, example figures and guide'}[p.category]||'Files and run notes';
+  var who={'ml':'For ML learners and small data teams','web3':'For crypto analysts and builders','gis':'For GIS and environmental researchers','games':'For game and algorithm hobbyists','video':'For creators who need a short visual','templates':'For researchers preparing figures'}[p.category]||'For independent builders';
+  return '<article class="card product-card'+(p.sort_order===10?' flagship':'')+'" data-cat="'+esc(p.category)+'"><div class="cover" aria-hidden="true">'+bars+'</div><p class="tag">'+esc(p.tag||p.category)+'</p><h3>'+esc(p.name)+'</h3><p>'+esc(p.blurb||'')+'</p><ul class="includes"><li>'+esc(inc)+'</li><li>Instant delivery after checkout</li></ul><p class="who">'+esc(who)+'</p><div class="price-row"><span class="price"><small>Founding, one-time, USD</small>'+price(p.price_usd)+'</span>'+buy+'</div><p class="paynote">Secure checkout on '+esc(p.platform||'Gumroad')+'. No subscription.</p></article>';
  }).join('');
  var on=document.querySelector('.chip.on');if(on)on.click();
 }
@@ -301,7 +409,7 @@ function renderServices(list){
   var book=s.platform_url&&s.platform_url.indexOf('https://')===0
    ?'<a class="btn btn-dark btn-sm" href="'+esc(s.platform_url)+'" target="_blank" rel="noopener">Book on '+esc(s.platform||'platform')+'</a>'
    :'<a class="btn btn-dark btn-sm" href="#/contact">Ask AZU</a>';
-  return '<div class="prow"><h3>'+esc(s.title)+'</h3><p>'+esc(s.blurb||'')+'</p><span class="price"><small>Founding · one-time</small>'+price(s.price_usd)+'</span>'+book+'</div>';
+  return '<div class="prow"><h3>'+esc(s.title)+'</h3><p>'+esc(s.blurb||'')+'<br><span class="who">Written scope first. Typical first delivery 1-2 weeks for small scopes. One revision round in scope.</span></p><span class="price"><small>Founding, one-time, USD</small>'+price(s.price_usd)+'</span>'+book+'</div>';
  }).join('');
 }
 function loadCatalog(){
@@ -309,6 +417,33 @@ function loadCatalog(){
  if(location.protocol.indexOf('http')!==0)return;
  fetch('/api/products').then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){if(j.products&&j.products.length)renderProducts(j.products);}).catch(function(){});
  fetch('/api/services').then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){if(j.services&&j.services.length)renderServices(j.services);}).catch(function(){});
+}
+
+/* Count-up proof numbers, respects reduced motion. */
+(function(){
+ var els=document.querySelectorAll('[data-count]');if(!els.length)return;
+ if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ els.forEach(function(el){var target=Number(el.getAttribute('data-count')),t0=null;
+  function step(ts){if(!t0)t0=ts;var k=Math.min(1,(ts-t0)/1100);el.textContent=Math.round(target*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(step);}
+  requestAnimationFrame(step);});
+})();
+/* Navigation from /api/menus with built-in fallback. Mobile uses same nav. */
+var FALLBACK_MENUS=[{slug:'home',label:'Home',url:'#/home',sort_order:10},{slug:'products',label:'Products',url:'#/products',sort_order:20},{slug:'services',label:'Services',url:'#/services',sort_order:30},{slug:'cases',label:'Cases',url:'#/cases',sort_order:40},{slug:'about',label:'About',url:'#/about',sort_order:50},{slug:'contact',label:'Contact',url:'#/contact',sort_order:60}];
+function safeMenuUrl(u){u=String(u||'');return (u.indexOf('https://')===0||u.indexOf('#/')===0)?u:'#/home';}
+function renderMenus(list){
+ var nav=document.getElementById('mainnav');if(!nav||!list||!list.length)return;
+ var sorted=list.slice().sort(function(a,b){return(a.sort_order||100)-(b.sort_order||100);});
+ nav.innerHTML=sorted.map(function(m){
+  var url=safeMenuUrl(m.url),route=url.indexOf('#/')===0?url.slice(2).split('?')[0]:'';
+  var ext=url.indexOf('https://')===0?' target="_blank" rel="noopener"':'';
+  return '<a href="'+esc(url)+'"'+(route?' data-route="'+esc(route)+'"':'')+ext+'>'+esc(m.label)+'</a>';
+ }).join('');
+ route();
+}
+renderMenus(FALLBACK_MENUS);
+if(location.protocol.indexOf('http')===0){
+ fetch('/api/menus').then(function(r){if(!r.ok)throw 0;return r.json();})
+  .then(function(j){if(j.menus&&j.menus.length)renderMenus(j.menus);}).catch(function(){});
 }
 loadCatalog();
 /* Lead form */
@@ -350,7 +485,7 @@ loadCatalog();
  function row(kind,it){
   var title=kind==='products'?it.name:it.title,url=kind==='products'?it.purchase_url:it.platform_url;
   return '<div class="azu-admin-row" data-kind="'+kind+'" data-slug="'+esc(it.slug)+'">'
-   +'<div class="azu-head"><code>'+esc(it.slug)+'</code> · '+esc(kind==='products'?it.category:(it.platform||''))+'</div>'
+   +'<div class="azu-head"><code>'+esc(it.slug)+'</code> · '+esc(kind==='products'?it.category:(it.platform||''))+' <span class="badge'+(it.status==='hidden'?' hidden':'')+'">'+esc(it.status||'active')+'</span></div>'
    +'<div class="azu-field"><label>Title<input data-f="title" type="text" value="'+esc(title)+'"></label></div>'
    +'<div class="azu-field"><label>Price USD<input data-f="price" type="number" min="0" step="0.01" value="'+esc(it.price_usd)+'"></label></div>'
    +'<div class="azu-field"><label>Link (https)<input data-f="url" type="url" value="'+esc(url||'')+'" placeholder="https://..."></label></div>'
@@ -358,21 +493,43 @@ loadCatalog();
    +'<div class="azu-field"><label>Status (active/hidden)<input data-f="status" type="text" value="'+esc(it.status||'active')+'"></label></div>'
    +'<div class="azu-field"><label>Sort order<input data-f="sort" type="number" min="0" step="1" value="'+esc(it.sort_order)+'"></label></div>'
    +'<button class="btn btn-teal btn-sm" type="button" data-save>Save</button>'
+   +'<button class="btn btn-line btn-sm" type="button" data-toggle>'+(it.status==='hidden'?'Restore':'Disable')+'</button>'
    +'<p class="azu-status" data-row-status role="status"></p></div>';
+ }
+ function menuRow(m){
+  return '<div class="azu-admin-row" data-kind="menus" data-slug="'+esc(m.slug)+'">'
+   +'<div class="azu-head"><code>'+esc(m.slug)+'</code> <span class="badge'+(m.status==='hidden'?' hidden':'')+'">'+esc(m.status||'active')+'</span></div>'
+   +'<div class="azu-field"><label>Label<input data-f="label" type="text" maxlength="40" value="'+esc(m.label)+'"></label></div>'
+   +'<div class="azu-field"><label>Link (#/page or https)<input data-f="url" type="text" value="'+esc(m.url)+'"></label></div>'
+   +'<div class="azu-field"><label>Status (active/hidden)<input data-f="status" type="text" value="'+esc(m.status||'active')+'"></label></div>'
+   +'<div class="azu-field"><label>Sort order<input data-f="sort" type="number" min="0" step="1" value="'+esc(m.sort_order)+'"></label></div>'
+   +'<button class="btn btn-teal btn-sm" type="button" data-save-menu>Save</button>'
+   +'<button class="btn btn-line btn-sm" type="button" data-toggle>'+(m.status==='hidden'?'Restore':'Disable')+'</button>'
+   +'<p class="azu-status" data-row-status role="status"></p></div>';
+ }
+ function adminFetch(path){
+  return fetch(path,{headers:{'X-Admin-Token':tokenInput.value.trim()},cache:'no-store'})
+   .then(function(r){if(r.status===401)throw new Error('401');if(!r.ok)throw new Error(String(r.status));return r.json();});
  }
  function load(){
   var token=tokenInput.value.trim();
   if(!token){setStatus('Paste the admin token first.','is-error');return;}
   try{sessionStorage.setItem('azu_admin_token',token);}catch(e){}
   setStatus('Loading...');
-  Promise.all([
-   fetch('/api/products').then(function(r){return r.json();}),
-   fetch('/api/services').then(function(r){return r.json();})
-  ]).then(function(res){
+  Promise.all([adminFetch('/api/admin/products'),adminFetch('/api/admin/services'),adminFetch('/api/admin/menus')])
+  .then(function(res){
    document.getElementById('azu-admin-products').innerHTML=(res[0].products||[]).map(function(p){return row('products',p);}).join('');
    document.getElementById('azu-admin-services').innerHTML=(res[1].services||[]).map(function(s){return row('services',s);}).join('');
-   setStatus('Loaded. Edit price or link, then Save each row.','is-ok');
-  }).catch(function(){setStatus('Load failed. Check the connection and retry.','is-error');});
+   document.getElementById('azu-admin-menus').innerHTML=(res[2].menus||[]).map(menuRow).join('');
+   setStatus('Loaded, including hidden items. Edit, add, disable or restore, then Save.','is-ok');
+  }).catch(function(e){
+   if(e.message==='401'){try{sessionStorage.removeItem('azu_admin_token');}catch(x){}setStatus('Token rejected (401). Re-enter the admin token.','is-error');}
+   else setStatus('Load failed ('+e.message+'). Check the connection and retry.','is-error');
+  });
+ }
+ function refreshPublic(){
+  loadCatalog();
+  fetch('/api/menus').then(function(r){return r.json();}).then(function(j){if(j.menus)renderMenus(j.menus);}).catch(function(){});
  }
  loadBtn.addEventListener('click',load);
  document.addEventListener('click',function(e){
@@ -400,11 +557,72 @@ loadCatalog();
    .then(function(r){return r.json().catch(function(){return{};}).then(function(j){return{status:r.status,j:j};});})
    .then(function(res){
     btn.disabled=false;
-    if(res.status===200){rset('Saved. Public pages now use the new value.','is-ok');loadCatalog();}
+    if(res.status===200){rset('Saved. Public pages now use the new value.','is-ok');refreshPublic();load();}
     else if(res.status===401){try{sessionStorage.removeItem('azu_admin_token');}catch(e){}rset('Token rejected (401). Re-enter the admin token.','is-error');}
     else rset('Save failed ('+res.status+'): '+((res.j&&res.j.error)||'check price and https link.'),'is-error');
    })
    .catch(function(){btn.disabled=false;rset('Network error. Nothing was saved; retry.','is-error');});
+ });
+
+ document.addEventListener('click',function(e){
+  var btn=e.target&&e.target.closest?e.target.closest('[data-toggle]'):null;if(!btn)return;
+  var rowEl=btn.closest('.azu-admin-row'),kind=rowEl.getAttribute('data-kind'),slug=rowEl.getAttribute('data-slug');
+  var rs=rowEl.querySelector('[data-row-status]');
+  var next=btn.textContent.trim()==='Restore'?'active':'hidden';
+  btn.disabled=true;rs.textContent='Saving...';
+  fetch('/api/admin/'+kind+'/'+encodeURIComponent(slug),{method:'PATCH',
+   headers:{'Content-Type':'application/json','X-Admin-Token':tokenInput.value.trim()},
+   body:JSON.stringify({status:next})})
+   .then(function(r){if(!r.ok)throw new Error(String(r.status));return r.json();})
+   .then(function(){rs.textContent=next==='hidden'?'Disabled. It no longer shows in public.':'Restored. It shows in public again.';rs.className='azu-status is-ok';refreshPublic();load();})
+   .catch(function(err){btn.disabled=false;rs.textContent='Failed ('+err.message+'). Nothing changed.';rs.className='azu-status is-error';});
+ });
+ document.addEventListener('click',function(e){
+  var btn=e.target&&e.target.closest?e.target.closest('[data-save-menu]'):null;if(!btn)return;
+  var rowEl=btn.closest('.azu-admin-row'),slug=rowEl.getAttribute('data-slug');
+  var rs=rowEl.querySelector('[data-row-status]');
+  var label=rowEl.querySelector('[data-f="label"]').value.trim();
+  var url=rowEl.querySelector('[data-f="url"]').value.trim();
+  var statusV=rowEl.querySelector('[data-f="status"]').value.trim();
+  var sortV=Number(rowEl.querySelector('[data-f="sort"]').value);
+  function rset(m,cls){rs.textContent=m;rs.className='azu-status'+(cls?' '+cls:'');}
+  if(!label||label.length>40){rset('Label must be 1-40 characters.','is-error');return;}
+  if(url.indexOf('https://')!==0&&url.indexOf('#/')!==0){rset('Link must start with #/ or https://','is-error');return;}
+  if(statusV!=='active'&&statusV!=='hidden'){rset('Status must be active or hidden.','is-error');return;}
+  if(!isFinite(sortV)||sortV<0){rset('Sort order must be 0 or more.','is-error');return;}
+  btn.disabled=true;rset('Saving...');
+  fetch('/api/admin/menus/'+encodeURIComponent(slug),{method:'PATCH',
+   headers:{'Content-Type':'application/json','X-Admin-Token':tokenInput.value.trim()},
+   body:JSON.stringify({label:label,url:url,status:statusV,sort_order:sortV})})
+   .then(function(r){if(!r.ok)throw new Error(String(r.status));return r.json();})
+   .then(function(){rset('Saved. Navigation updated.','is-ok');refreshPublic();load();})
+   .catch(function(err){btn.disabled=false;rset('Save failed ('+err.message+'). Check label and link.','is-error');});
+ });
+ document.addEventListener('click',function(e){
+  var btn=e.target&&e.target.closest?e.target.closest('[data-create]'):null;if(!btn)return;
+  var kind=btn.getAttribute('data-create'),box=btn.closest('.azu-create');
+  var st=box.querySelector('[data-create-status]');
+  function set(m,cls){st.textContent=m;st.className='azu-status'+(cls?' '+cls:'');}
+  if(!tokenInput.value.trim()){setStatus('Paste the admin token first.','is-error');return;}
+  var body={};
+  box.querySelectorAll('[data-c]').forEach(function(el){
+   var k=el.getAttribute('data-c'),v=el.value.trim();
+   if(k==='price_usd'||k==='sort_order')body[k]=Number(v);else if(v!=='')body[k]=v;
+  });
+  if(!/^[a-z0-9][a-z0-9-]{1,63}$/.test(body.slug||'')){set('Slug must be lowercase letters, numbers and hyphens.','is-error');return;}
+  btn.disabled=true;set('Adding...');
+  fetch('/api/admin/'+kind,{method:'POST',
+   headers:{'Content-Type':'application/json','X-Admin-Token':tokenInput.value.trim()},
+   body:JSON.stringify(body)})
+   .then(function(r){return r.json().catch(function(){return{};}).then(function(j){return{status:r.status,j:j};});})
+   .then(function(res){
+    btn.disabled=false;
+    if(res.status===201){set('Added. It is live in public now.','is-ok');box.querySelectorAll('input').forEach(function(i){if(i.getAttribute('data-c')!=='sort_order')i.value='';});refreshPublic();load();}
+    else if(res.status===409)set('That slug already exists. Pick another slug.','is-error');
+    else if(res.status===401)set('Token rejected (401). Re-enter the admin token.','is-error');
+    else set('Add failed ('+res.status+'): '+((res.j&&res.j.error)||'check fields, price and https link.'),'is-error');
+   })
+   .catch(function(){btn.disabled=false;set('Network error. Nothing was added; retry.','is-error');});
  });
  document.addEventListener('click',function(e){
   var btn=e.target&&e.target.closest?e.target.closest('[data-export]'):null;if(!btn)return;
